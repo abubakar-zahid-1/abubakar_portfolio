@@ -58,7 +58,7 @@
 })();
 </script>
 <link rel="preload" href="fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
-<style>@font-face{font-family:'Onest';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/onest-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Onest';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/onest-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}</style>
+<style>@font-face{font-family:'Onest';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/onest-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
 <style>
 /* Layout: full-bleed hero (light + charcoal dark mode) — greeting + flip-calendar skills top-left, card bottom-left, cut-out portrait anchored right on the status hairline. */
 :root{
@@ -203,8 +203,8 @@ body.ready .line>span{transform:none;opacity:1}
   }
 }
 
-/* small screens: clock on the left, menu on the right, the pull cord hangs between them */
-@media (max-width:1199.98px){.hdr nav{display:none}.hdr__right{flex:1;justify-content:space-between}.menu-btn{order:-1}}
+/* small screens: menu on the left, clock on the right with clear lane for the pull cord */
+@media (max-width:1199.98px){.hdr nav{display:none}.hdr__right{flex:1;justify-content:space-between}.menu-btn{order:-1}.hdr__right .clock{margin-right:2.9rem}}
 
 .nav button{display:block}
 .nav button>span{display:inline-flex;align-items:center;gap:.25rem;opacity:.8}
@@ -214,7 +214,9 @@ body.ready .line>span{transform:none;opacity:1}
 .clock{display:flex;flex:none;white-space:nowrap;align-items:center;gap:.75rem;padding:.6rem .9rem;font-size:.875rem;color:rgba(var(--fg-rgb),.7)}
 .clock__ds{display:none;font-weight:500}
 
-@media (max-width:767.98px){.clock{gap:.5rem;padding:.55rem .8rem;font-size:.8125rem}.clock__date,.clock__sep{display:none}.clock .clock__time{min-width:0}}
+@media (max-width:767.98px){.clock{gap:.45rem;padding:.5rem .78rem;font-size:.8125rem}.clock__date,.clock__sep{display:none}.clock .clock__time{min-width:0}}
+@media (max-width:639.98px){.hdr__right .clock{margin-right:2.65rem;padding:.48rem .7rem;font-size:.78rem;gap:.38rem}}
+@media (max-width:359.98px){.hdr__right .clock{margin-right:2.45rem;padding:.44rem .6rem;font-size:.73rem}}
 /* phones and tablets: menu on the left, local time on the right */
 @media (max-width:1199.98px){.menu-btn{order:-1}}
 .clock__lbl{color:rgba(var(--fg-rgb),.66)}
@@ -257,10 +259,17 @@ body.ready .fig{opacity:1;transform:translate(-50%,0)}
 /* the ability card: a small tag on the photo, and the card itself in a full-screen layer */
 .fig__card{position:absolute;left:8%;bottom:16%;z-index:3;display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 1rem;border-radius:999px;
   border:1px solid rgba(255,255,255,.22);background:rgba(26,24,24,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#F3EEEC;
-  font:600 .8125rem/1 'Onest',ui-sans-serif,system-ui,sans-serif;letter-spacing:.01em;cursor:pointer;box-shadow:0 10px 24px -12px rgba(0,0,0,.6);
+  font:600 .8125rem/1 'Onest',ui-sans-serif,system-ui,sans-serif;letter-spacing:.01em;cursor:pointer;box-shadow:0 10px 24px -12px rgba(0,0,0,.6);white-space:nowrap;
   transition:transform .35s cubic-bezier(.16,1,.3,1),background .25s}
 @media (max-width:1023.98px){.fig__card{bottom:7%;left:4%}}
-.fig:hover .fig__card,.fig__card:focus-visible{transform:translateY(-3px);background:rgba(26,24,24,.88)}
+@media (max-width:639.98px){
+  .hero{--fig-h:clamp(18.5rem,49svh,23rem)}
+  .fig{max-width:88vw}
+  .fig__card{left:50%;transform:translateX(-50%);bottom:6%;min-height:42px;padding:0 .95rem;font-size:.8rem}
+  .fig:hover .fig__card,.fig__card:focus-visible{transform:translateX(-50%) translateY(-3px)}
+}
+@media (min-width:640px){.fig:hover .fig__card,.fig__card:focus-visible{transform:translateY(-3px);background:rgba(26,24,24,.88)}}
+.fig__card:hover,.fig__card:focus-visible{background:rgba(26,24,24,.88)}
 .holo{position:fixed;inset:0;z-index:118;background:#050404;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
 .holo.on{opacity:1;visibility:visible;transition:opacity .35s ease}
 /* the card's frame stays invisible until it draws the very same loader, then it simply takes over */
@@ -311,17 +320,15 @@ body.ready .fig{opacity:1;transform:translate(-50%,0)}
    and only the sheet moves, so a frame costs a transform rather than a repaint */
 .hc__foil,.hc__sheen,.hc__glare{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .hc__foil::before,.hc__sheen::before,.hc__glare::before{content:'';position:absolute;display:block}
-.hc__foil{mix-blend-mode:color-dodge;opacity:calc(.2 + var(--lift) * .22);
-  -webkit-mask-image:url(card/body.webp);mask-image:url(card/body.webp);-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.hc__foil{mix-blend-mode:color-dodge;opacity:calc(.16 + var(--lift) * .2)}
 .hc__foil::before{inset:-12% -80%;transform:translate3d(calc(var(--px) * -22%),0,0);
-  background:linear-gradient(112deg,transparent 28%,rgba(255,104,170,.4) 40%,rgba(255,214,120,.46) 48%,rgba(120,226,255,.4) 56%,transparent 68%)}
-.hc__back .hc__foil{-webkit-mask-image:none;mask-image:none;mix-blend-mode:screen;opacity:calc(.2 + var(--lift) * .22)}
+  background:linear-gradient(112deg,transparent 28%,rgba(255,104,170,.35) 40%,rgba(255,214,120,.4) 48%,rgba(120,226,255,.35) 56%,transparent 68%)}
+.hc__back .hc__foil{mix-blend-mode:screen;opacity:calc(.2 + var(--lift) * .22)}
 .hc__back .hc__foil::before{background:linear-gradient(108deg,transparent 30%,rgba(196,142,86,.3) 43%,rgba(255,221,166,.42) 50%,rgba(178,134,92,.3) 57%,transparent 70%)}
-/* the gilt: only the gold and cream catch this one, through a mask cut from the card itself */
-.hc__sheen{mix-blend-mode:screen;opacity:calc(.34 + var(--lift) * .34);
-  -webkit-mask-image:url(card/sheen.webp);mask-image:url(card/sheen.webp);-webkit-mask-size:100% 100%;mask-size:100% 100%}
+/* the gilt: warm specular sweep across the card */
+.hc__sheen{mix-blend-mode:screen;opacity:calc(.22 + var(--lift) * .26)}
 .hc__sheen::before{inset:0 -100%;transform:translate3d(calc(var(--px) * 26%),0,0);
-  background:linear-gradient(100deg,transparent 41%,rgba(255,243,212,1) 49%,rgba(255,224,164,.42) 55%,transparent 62%)}
+  background:linear-gradient(100deg,transparent 42%,rgba(255,243,212,.55) 49%,rgba(255,224,164,.22) 55%,transparent 62%)}
 .hc__glare{mix-blend-mode:soft-light}
 .hc__glare::before{inset:-50%;transform:translate3d(calc(var(--px) * 23%),calc(var(--py) * 21%),0);
   background:radial-gradient(21% 16% at 50% 44%,rgba(255,251,238,.55),rgba(255,248,230,.12) 44%,transparent 72%)}
@@ -340,6 +347,40 @@ body.ready .fig{opacity:1;transform:translate(-50%,0)}
 .fig canvas{pointer-events:none}
 
 .hero__content{position:relative;z-index:20;display:flex;flex-direction:column;gap:2rem;padding-top:7rem;padding-bottom:calc(var(--fig-h) + 1.25rem)}
+@media (max-width:639.98px){
+  .hero__content{gap:1.35rem;padding-top:5.75rem;padding-bottom:calc(var(--fig-h) + .85rem)}
+  .hero__left{gap:1.25rem}
+  .hero__left .eyebrow{font-size:.78rem;line-height:1.35;padding-right:2.75rem}
+  .hero__left .h1{font-size:clamp(2.15rem,9.5vw,2.625rem)}
+  .ctas{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem!important;width:100%}
+  .ctas .pill{width:100%;display:block}
+  .ctas .pill__in{width:100%;justify-content:center;padding:.62rem .75rem;font-size:.8125rem;min-height:44px;gap:.38rem}
+  .ctas .pill--arrow .pill__in{justify-content:space-between;padding:.26rem .28rem .26rem 1rem}
+  .ctas .pill__badge{width:2rem;height:2rem;font-size:.9rem}
+  .hero__bar{font-size:.72rem}
+  .holo__lite{padding:3.75rem .75rem 1rem;gap:.8rem}
+  .hc{width:min(88vw,calc(74svh * .69),26rem);aspect-ratio:1040/1540}
+  .hc__front{padding:.88rem!important;border-radius:14px!important}
+  .hc__back{padding:1.15rem!important;border-radius:14px!important}
+  .hc__hdr{padding-bottom:.38rem!important;margin-bottom:.48rem!important}
+  .hc__hdr h3{font-size:1rem!important;line-height:1.15}
+  .hc__hdr span{font-size:.63rem!important;line-height:1.25;display:block}
+  .hc__photo{flex:0 0 auto!important;height:clamp(115px,23svh,165px)!important;margin-bottom:.48rem!important}
+  .hc__pcap{font-size:.58rem!important;line-height:1.2!important;padding:.34rem .5rem!important;white-space:normal;text-align:center}
+  .hc__skills{gap:.22rem!important;justify-content:space-evenly!important}
+  .hc__skill-row{font-size:.65rem!important;margin-bottom:1.5px!important}
+  .hc__skill-bar{height:4px!important}
+  .hc__badges{margin-top:.48rem!important;padding-top:.45rem!important;gap:.45rem!important}
+  .hc__badge-box{padding:.35rem .3rem!important;border-radius:8px!important}
+  .hc__badge-val{font-size:.92rem!important}
+  .hc__badge-lbl{font-size:.58rem!important}
+  .hc__back-monogram{width:56px!important;height:56px!important;font-size:1.35rem!important;margin-bottom:.75rem!important}
+  .hc__back-meta{padding:.7rem!important;gap:.45rem!important;margin-bottom:.85rem!important;font-size:.72rem!important}
+}
+@media (max-width:359.98px){
+  .ctas .pill__in{font-size:.75rem;padding:.55rem .5rem}
+  .ctas .pill--arrow .pill__in{padding:.24rem .24rem .24rem .75rem}
+}
 @media (min-width:1024px){
   .hero__content{display:grid;min-height:calc(100lvh - var(--bar-h));grid-template-columns:repeat(12,1fr);align-content:center;gap:2.5rem;padding-top:7rem;padding-bottom:4rem}
 }
@@ -836,32 +877,34 @@ html:not([data-mode="dark"]) .spill{mix-blend-mode:normal;background:linear-grad
 
 /* phones: the wall pins in place and scrolling walks you along it, one door at a time */
 @media (max-width:639.98px){
-  .doors{padding-top:0;overflow:clip;height:calc(100svh + 3 * 55svh)}
-  .doors__pin{--uw:min(56vw,calc((100svh - 31rem) / 2.25));--ug:calc(50vw - var(--uw) / 2 + .75rem);position:sticky;top:0;height:100svh;padding-top:4.75rem;display:flex;flex-direction:column;justify-content:flex-start;background:inherit;overflow:clip}
+  .doors{padding-top:0;overflow:clip;height:calc(100svh + 5 * 45svh)}
+  .doors__pin{--uw:min(54vw,calc((100svh - 24rem) / 2.25));--ug:calc(50vw - var(--uw) / 2 + .75rem);position:sticky;top:0;height:100svh;padding-top:4.5rem;display:flex;flex-direction:column;justify-content:flex-start;background:inherit;overflow:clip}
   .doors__floor{height:3.25rem}
-  .doors__wall{gap:1rem;align-items:stretch}
+  .doors__wall{gap:.65rem;align-items:stretch}
   .doors__row{display:flex;gap:var(--ug);overflow:visible;padding-inline:calc(50% - var(--uw) / 2);margin-inline:-1.25rem;width:calc(100% + 2.5rem);
-    padding-top:2rem;margin-top:-1rem;transition:none;will-change:transform}
+    padding-top:1.35rem;margin-top:-.65rem;transition:none;will-change:transform}
   .doors__row::after{left:0;right:auto;width:700vw}
   .unit{flex:0 0 var(--uw);max-width:none}
-  
-  .doors.reveal 
   .unit::before{display:none}
-  .dinfo{position:relative;left:auto!important;top:auto!important;width:auto!important;max-width:100%;margin:.9rem 0 0;padding-top:1rem;border-top:1px solid rgba(var(--fg-rgb),.1);
-    text-align:left;min-height:10.5rem;opacity:1;transform:none}
-  .dinfo .dinfo__h{font-size:1.5rem;line-height:1.1;margin-bottom:.35rem}
-  .dinfo .dinfo__t{margin-bottom:.85rem;font-size:.625rem;letter-spacing:.08em;line-height:1.4}
-  .dinfo .dinfo__p{font-size:.875rem;line-height:1.35;gap:.45rem}
-  .dinfo .dinfo__p li{gap:.6rem}
-  .dinfo .dinfo__p li::before{width:.95rem;height:.95rem;background-size:.55rem}
+  .dinfo{position:relative;left:auto!important;top:auto!important;width:100%!important;max-width:100%;margin:.3rem 0 0;padding:.7rem 0 0;
+    border:0;border-top:1px solid rgba(var(--fg-rgb),.12);border-radius:0;background:transparent!important;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none!important;
+    text-align:left;min-height:0;opacity:1;transform:none}
+  html[data-mode="dark"] .dinfo{background:transparent!important;border-color:rgba(var(--fg-rgb),.14);box-shadow:none!important}
+  .dinfo .dinfo__h{font-size:1.35rem;line-height:1.12;margin-bottom:.25rem}
+  .dinfo .dinfo__t{margin-bottom:.55rem;font-size:.65rem;letter-spacing:.07em;line-height:1.35}
+  .dinfo .dinfo__p{font-size:.8125rem;line-height:1.32;gap:.3rem}
+  .dinfo .dinfo__p li{align-items:flex-start;gap:.5rem}
+  .dinfo .dinfo__p li::before{width:.85rem;height:.85rem;margin-top:.12rem;background-size:.5rem}
   .doors__dots{display:flex;gap:.4rem;margin:.25rem 0 0}
   .doors.compact .dinfo__p{display:none}
   .doors.compact .dinfo{min-height:0}
+  .doors.compact .dinfo .dinfo__t{margin-bottom:0}
   .doors__dots i{width:.4rem;height:.4rem;border-radius:999px;background:rgba(var(--fg-rgb),.2);transition:width .35s cubic-bezier(.16,1,.3,1),background .35s}
   .doors__dots i.on{width:1.3rem;background:var(--foreground)}
   .doors__hint{display:none}
-  .paint{font-size:2.15rem;max-width:none;white-space:nowrap;align-self:flex-start;text-align:left;margin:.25rem 0 .5rem}
+  .paint{font-size:clamp(1.75rem,8.5vw,2.15rem);max-width:none;white-space:normal;align-self:flex-start;text-align:left;margin:.15rem 0 .25rem;padding-right:2.4rem}
 }
+@media (hover:none),(pointer:coarse){.door-cursor{display:none!important}}
 
 /* "Click to enter" badge that replaces the cursor over a door */
 @media (hover:hover) and (pointer:fine){ .doorway{cursor:none} }
@@ -903,9 +946,10 @@ html:not([data-mode="dark"]) .spill{mix-blend-mode:normal;background:linear-grad
 .close-btn{display:inline-flex;align-items:center;gap:.5rem;border:1px solid rgba(255,255,255,.15);border-radius:var(--radius-control);padding:.5rem 1rem;font-size:.75rem;font-weight:500;text-transform:uppercase;letter-spacing:.05em;color:rgba(255,255,255,.7);transition:border-color .25s,color .25s}
 .close-btn:hover{border-color:rgba(255,255,255,.4);color:#fff}
 .close-btn svg{font-size:.875rem}
-.navm__nav{flex:1;display:flex;flex-direction:column;justify-content:center}
+.navm__nav{flex:1;display:flex;flex-direction:column;justify-content:center;overflow-y:auto}
 .navm__nav ul{display:flex;flex-direction:column;gap:.25rem}
 .navm__item{display:flex;align-items:baseline;gap:1rem;width:100%;padding-block:.5rem;text-align:left;font-size:2.25rem;font-weight:600;letter-spacing:-.02em;transform:translateY(1rem);opacity:0;transition:all .5s ease-out;transition-delay:var(--d,0ms)}
+@media (max-width:639.98px){.navm__item{font-size:clamp(1.5rem,6.5vw,2.15rem);padding-block:.36rem}}
 .navm.open .navm__item{transform:none;opacity:1}
 .navm__item small{font-size:1rem;font-weight:400;color:rgba(255,255,255,.3);transition:color .3s}
 .navm__item span{color:rgba(255,255,255,.7);transition:color .3s}
@@ -940,6 +984,7 @@ html:not([data-mode="dark"]) .spill{mix-blend-mode:normal;background:linear-grad
 .mform textarea{resize:none}
 .mform input:focus,.mform textarea:focus{border-color:rgba(var(--fg-rgb),.3);background:var(--panel)}
 .mform__bot{margin-top:.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+@media (max-width:479.98px){.mform__bot{flex-direction:column;align-items:stretch}.mform__bot .pill{width:100%}.mform__bot .pill__in{width:100%;justify-content:space-between}}
 .mform__bot small{font-size:.75rem;color:rgba(var(--fg-rgb),.45)}
 .msuccess{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1rem;padding-block:2rem}
 .msuccess__badge{width:3.5rem;height:3.5rem;display:grid;place-items:center;border-radius:9999px;background:var(--ink);color:var(--accent-from);font-size:1.5rem}
@@ -982,7 +1027,13 @@ body{margin:0}
 @media (min-width:768px){.sf__cols{grid-template-columns:2fr 1fr 1fr}}
 .sf__cols h3{margin-bottom:1rem;font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(var(--sf-rgb),.66)}
 .sf__cols ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.6rem}
-@media (pointer:coarse),(max-width:767.98px){.sf__cols ul{gap:0}.sf__cols button,.sf__cols a,.sf__bot button{min-height:44px;min-width:44px;display:inline-flex;align-items:center}.sf__cols li.st{min-height:32px;display:flex;align-items:center}}
+@media (pointer:coarse),(max-width:767.98px){.sf__cols ul{gap:0}.sf__cols button,.sf__cols a,.sf__bot button{min-height:44px;min-width:44px;display:inline-flex;align-items:center}.sf__cols li.st{min-height:32px;display:flex;align-items:center;gap:.35rem}}
+@media (max-width:639.98px){
+  .sf__in{padding:4rem 1.25rem 2rem}
+  .sf__cols{margin-top:3rem;gap:1.75rem 1.25rem}
+  .sf__cols .work{grid-template-columns:1fr;gap:0}
+  .sf__bot{flex-direction:column;align-items:flex-start;gap:.4rem;padding-bottom:.5rem}
+}
 .sf__cols button,.sf__cols a{padding:0;border:0;background:none;color:rgba(var(--sf-rgb),.85);font:inherit;font-size:.9375rem;font-weight:500;cursor:pointer;text-align:left;text-decoration:none;transition:color .2s}
 .sf__cols button:hover,.sf__cols a:hover{color:#fff}
 .sf__cols li.st{font-size:.9375rem;color:rgba(var(--sf-rgb),.85)}
@@ -1479,7 +1530,8 @@ setTimeout(function() {
     const upd = () => { raf = 0;
       const max = document.documentElement.scrollHeight - innerHeight, y = scrollY;
       const bot = document.querySelector('.sf__bot');  // the footer has its own 'Back to top', so step aside once it's on screen
-      tt.classList.toggle('show', y > innerHeight * .9 && !(bot && bot.getBoundingClientRect().top < innerHeight - 8));
+      const overlayOpen = !!document.querySelector('#modal:not([hidden]), #navm:not([hidden]), #holo:not([hidden]), #resumeModal:not([hidden]), .wallv.on');
+      tt.classList.toggle('show', !overlayOpen && y > innerHeight * .9 && !(bot && bot.getBoundingClientRect().top < innerHeight + 24));
       tt.style.setProperty('--p', max > 0 ? Math.min(1, y / max).toFixed(4) : 0);
       const r = tt.getBoundingClientRect();
       tt.style.pointerEvents = 'none';
@@ -1548,83 +1600,83 @@ setTimeout(function() {
     <span class="hc__in">
       <span class="hc__face hc__front" style="background:#111012; border: 2px solid rgba(212,163,115,0.45); border-radius: 18px; display:flex; flex-direction:column; padding: 1.4rem; color: #f4efe9;">
         <!-- Header -->
-        <div style="border-bottom:1px solid rgba(212,163,115,0.25); padding-bottom: 0.6rem; margin-bottom: 0.8rem;">
+        <div class="hc__hdr" style="border-bottom:1px solid rgba(212,163,115,0.25); padding-bottom: 0.6rem; margin-bottom: 0.8rem;">
           <h3 style="font-size: 1.25rem; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 2px 0; color: #fff;">Abubakar Z.</h3>
           <span style="font-size: 0.72rem; color: #d4a373; font-weight: 600;">Lead SEO & Organic Growth Strategist | B2B Lead Specialist</span>
         </div>
 
         <!-- Portrait Window -->
-        <div style="position:relative; width: 100%; height: 38%; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.12); margin-bottom: 0.9rem; background: #1a181b;">
-          <img src="/assets/img/abubakar_portrait.jpg" alt="Abubakar Z." style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; display:block;" />
-          <div style="position:absolute; bottom: 0; inset-inline: 0; background: linear-gradient(0deg, rgba(17,16,18,0.92) 0%, transparent 100%); padding: 0.4rem 0.8rem; font-size: 0.72rem; font-weight: 600; color: #d4a373;">Lead SEO & Organic Growth Strategist | B2B Lead Specialist</div>
+        <div class="hc__photo" style="position:relative; width: 100%; height: 38%; flex: 0 0 auto; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.12); margin-bottom: 0.9rem; background: #1a181b;">
+          <img src="/assets/img/abubakar_portrait.jpg" alt="Abubakar Z." style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; display:block;" />
+          <div class="hc__pcap" style="position:absolute; bottom: 0; inset-inline: 0; background: linear-gradient(0deg, rgba(17,16,18,0.92) 0%, transparent 100%); padding: 0.4rem 0.8rem; font-size: 0.72rem; font-weight: 600; color: #d4a373;">Lead SEO & Organic Growth Strategist | B2B Lead Specialist</div>
         </div>
 
         <!-- Skills Breakdown -->
-        <div style="flex:1; display:flex; flex-direction:column; justify-content:space-around; gap: 0.35rem;">
+        <div class="hc__skills" style="flex:1; display:flex; flex-direction:column; justify-content:space-around; gap: 0.35rem;">
           <div>
-            <div style="display:flex; justify-content:space-between; font-size: 0.76rem; font-weight: 600; margin-bottom: 2px;">
+            <div class="hc__skill-row" style="display:flex; justify-content:space-between; font-size: 0.76rem; font-weight: 600; margin-bottom: 2px;">
               <span>SEO & Organic Growth</span><span style="color:#60a5fa;">95%</span>
             </div>
-            <div style="height: 5px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;">
+            <div class="hc__skill-bar" style="height: 5px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;">
               <div style="width: 95%; height: 100%; background: linear-gradient(90deg, #3b82f6, #60a5fa); border-radius: 4px;"></div>
             </div>
           </div>
 
           <div>
-            <div style="display:flex; justify-content:space-between; font-size: 0.76rem; font-weight: 600; margin-bottom: 2px;">
+            <div class="hc__skill-row" style="display:flex; justify-content:space-between; font-size: 0.76rem; font-weight: 600; margin-bottom: 2px;">
               <span>B2B Lead Generation & CRM</span><span style="color:#34d399;">90%</span>
             </div>
-            <div style="height: 5px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;">
+            <div class="hc__skill-bar" style="height: 5px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;">
               <div style="width: 90%; height: 100%; background: linear-gradient(90deg, #10b981, #34d399); border-radius: 4px;"></div>
             </div>
           </div>
 
           <div>
-            <div style="display:flex; justify-content:space-between; font-size: 0.76rem; font-weight: 600; margin-bottom: 2px;">
+            <div class="hc__skill-row" style="display:flex; justify-content:space-between; font-size: 0.76rem; font-weight: 600; margin-bottom: 2px;">
               <span>AI Tools & Prompt Engineering</span><span style="color:#c084fc;">90%</span>
             </div>
-            <div style="height: 5px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;">
+            <div class="hc__skill-bar" style="height: 5px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;">
               <div style="width: 90%; height: 100%; background: linear-gradient(90deg, #a855f7, #c084fc); border-radius: 4px;"></div>
             </div>
           </div>
 
           <div>
-            <div style="display:flex; justify-content:space-between; font-size: 0.76rem; font-weight: 600; margin-bottom: 2px;">
+            <div class="hc__skill-row" style="display:flex; justify-content:space-between; font-size: 0.76rem; font-weight: 600; margin-bottom: 2px;">
               <span>Snake Game & Canvas WebSockets</span><span style="color:#4ade80;">90%</span>
             </div>
-            <div style="height: 5px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;">
+            <div class="hc__skill-bar" style="height: 5px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;">
               <div style="width: 90%; height: 100%; background: linear-gradient(90deg, #22c55e, #4ade80); border-radius: 4px;"></div>
             </div>
           </div>
 
           <div>
-            <div style="display:flex; justify-content:space-between; font-size: 0.76rem; font-weight: 600; margin-bottom: 2px;">
+            <div class="hc__skill-row" style="display:flex; justify-content:space-between; font-size: 0.76rem; font-weight: 600; margin-bottom: 2px;">
               <span>WordPress Catalogue Ops</span><span style="color:#fb923c;">85%</span>
             </div>
-            <div style="height: 5px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;">
+            <div class="hc__skill-bar" style="height: 5px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;">
               <div style="width: 85%; height: 100%; background: linear-gradient(90deg, #f97316, #fb923c); border-radius: 4px;"></div>
             </div>
           </div>
 
           <div>
-            <div style="display:flex; justify-content:space-between; font-size: 0.76rem; font-weight: 600; margin-bottom: 2px;">
+            <div class="hc__skill-row" style="display:flex; justify-content:space-between; font-size: 0.76rem; font-weight: 600; margin-bottom: 2px;">
               <span>Automation & Python Bots</span><span style="color:#f43f5e;">85%</span>
             </div>
-            <div style="height: 5px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;">
+            <div class="hc__skill-bar" style="height: 5px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;">
               <div style="width: 85%; height: 100%; background: linear-gradient(90deg, #e11d48, #fb7185); border-radius: 4px;"></div>
             </div>
           </div>
         </div>
 
         <!-- Impact Badges: 4 Years Working Experience -->
-        <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; margin-top: 0.8rem; padding-top: 0.6rem; border-top: 1px solid rgba(212,163,115,0.25); text-align:center;">
-          <div style="background:rgba(255,255,255,0.05); padding: 0.5rem 0.4rem; border-radius: 10px; border: 1px solid rgba(212,163,115,0.2);">
-            <div style="font-size:1.15rem; font-weight:800; color:#d4a373;">4+ Yrs</div>
-            <div style="font-size:0.68rem; color:#bbb; font-weight:500;">Working Experience</div>
+        <div class="hc__badges" style="display:grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; margin-top: 0.8rem; padding-top: 0.6rem; border-top: 1px solid rgba(212,163,115,0.25); text-align:center;">
+          <div class="hc__badge-box" style="background:rgba(255,255,255,0.05); padding: 0.5rem 0.4rem; border-radius: 10px; border: 1px solid rgba(212,163,115,0.2);">
+            <div class="hc__badge-val" style="font-size:1.15rem; font-weight:800; color:#d4a373;">4+ Yrs</div>
+            <div class="hc__badge-lbl" style="font-size:0.68rem; color:#bbb; font-weight:500;">Working Experience</div>
           </div>
-          <div style="background:rgba(255,255,255,0.05); padding: 0.5rem 0.4rem; border-radius: 10px; border: 1px solid rgba(212,163,115,0.2);">
-            <div style="font-size:1.15rem; font-weight:800; color:#d4a373;">+40%</div>
-            <div style="font-size:0.68rem; color:#bbb; font-weight:500;">Organic Traffic Lift</div>
+          <div class="hc__badge-box" style="background:rgba(255,255,255,0.05); padding: 0.5rem 0.4rem; border-radius: 10px; border: 1px solid rgba(212,163,115,0.2);">
+            <div class="hc__badge-val" style="font-size:1.15rem; font-weight:800; color:#d4a373;">+40%</div>
+            <div class="hc__badge-lbl" style="font-size:0.68rem; color:#bbb; font-weight:500;">Organic Traffic Lift</div>
           </div>
         </div>
 
@@ -1633,13 +1685,13 @@ setTimeout(function() {
 
       <!-- Back of Card: Title updated, Companies, Location completely removed -->
       <span class="hc__face hc__back" style="background: #111012; border: 2px solid rgba(212,163,115,0.45); border-radius: 18px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding: 2rem; text-align:center; color: #f4efe9;">
-        <div style="width: 76px; height: 76px; border-radius: 50%; border: 2px solid #d4a373; display:flex; align-items:center; justify-content:center; font-size: 1.8rem; font-weight: 900; color: #d4a373; margin-bottom: 1.2rem; background: radial-gradient(circle, rgba(212,163,115,0.25) 0%, transparent 70%); box-shadow: 0 0 25px rgba(212,163,115,0.3);">
+        <div class="hc__back-monogram" style="width: 76px; height: 76px; border-radius: 50%; border: 2px solid #d4a373; display:flex; align-items:center; justify-content:center; font-size: 1.8rem; font-weight: 900; color: #d4a373; margin-bottom: 1.2rem; background: radial-gradient(circle, rgba(212,163,115,0.25) 0%, transparent 70%); box-shadow: 0 0 25px rgba(212,163,115,0.3);">
           AZ
         </div>
         <h3 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 0.2rem; color: #fff;">Abubakar Z.</h3>
         <p style="font-size: 0.8rem; color: #d4a373; font-weight: 600; margin-bottom: 1.2rem; max-width: 290px; line-height: 1.35;">Lead SEO & Organic Growth Strategist | B2B Lead Specialist</p>
         
-        <div style="width: 100%; max-width: 285px; font-size: 0.78rem; text-align: left; display:flex; flex-direction:column; gap: 0.65rem; background: rgba(255,255,255,0.04); padding: 1rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); margin-bottom: 1.5rem;">
+        <div class="hc__back-meta" style="width: 100%; max-width: 285px; font-size: 0.78rem; text-align: left; display:flex; flex-direction:column; gap: 0.65rem; background: rgba(255,255,255,0.04); padding: 1rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); margin-bottom: 1.5rem;">
           <div><span style="color:#888;">Companies:</span> <b>Keenly Digital, Employ Scout, East Hire</b></div>
           <div><span style="color:#888;">Email:</span> <b>abubakar.careers@gmail.com</b></div>
         </div>
@@ -1699,9 +1751,11 @@ window.EMAILJS_CONFIG = {
   templateId: "template_xhmap8o",
   publicKey: "jBQa8SOyn1ZPALEZL"
 };
-fetch('/api/emailjs-config').then(r => r.json()).then(cfg => {
-  if (cfg && cfg.publicKey) window.EMAILJS_CONFIG = cfg;
-}).catch(() => {});
+if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+  fetch('/api/emailjs-config').then(r => r.ok ? r.json() : null).then(cfg => {
+    if (cfg && cfg.publicKey) window.EMAILJS_CONFIG = cfg;
+  }).catch(() => {});
+}
 
 const COLOUR_SRC = "/assets/img/abubakar_color.webp";   // revealed under the cursor
 const $ = (s, r = document) => r.querySelector(s);
@@ -2179,20 +2233,19 @@ const toggleMode = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
     const rem = parseFloat(getComputedStyle(root).fontSize) || 16;
     const vw = innerWidth, vh = innerHeight;
     let offset;                          // anchor distance from the viewport's right edge
-    if (vw >= 1024){ offset = 4.25 * rem; L = Math.min(270, Math.max(190, vh * .3)); EXT_MAX = 72; thick = 3.7; knobS = 1.3; }
-    else if (vw >= 640){ offset = 5.9 * rem; L = Math.min(220, Math.max(160, vh * .2)); EXT_MAX = 62; thick = 3.4; knobS = 1.2; }
-    else { offset = 5.7 * rem; L = 70; EXT_MAX = 54; thick = 3.1; knobS = 1.1; }
+    if (vw >= 1200){ offset = 4.25 * rem; L = Math.min(270, Math.max(190, vh * .3)); EXT_MAX = 72; thick = 3.7; knobS = 1.3; }
+    else if (vw >= 640){ offset = 1.65 * rem; L = Math.min(130, Math.max(95, vh * .12)); EXT_MAX = 56; thick = 3.2; knobS = 1.1; }
+    else { offset = Math.max(24, 1.5 * rem); L = 52; EXT_MAX = 48; thick = 2.9; knobS = 0.95; }
     HIDDEN = EXT_MAX + 18;
     W = Math.min(vw, 340);
     H = Math.round(L + EXT_MAX + 170);
     wrap.style.height = H + 'px';
     dpr = Math.min(devicePixelRatio || 1, 2);
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    // small screens: hang just left of the local-time badge
+    // desktop: hang right beside the local-time badge; small screens: stay in dedicated right lane clear of clock
     const ck = document.querySelector('.hdr .clock');
-    if (ck && ck.offsetWidth){
-      // desktop: hang right beside the local-time badge; small screens: near the right edge (over the badge is fine)
-      offset = vw >= 1200 ? Math.max(1.2 * rem, vw - ck.getBoundingClientRect().right - 1.4 * rem) : 2.4 * rem;
+    if (ck && ck.offsetWidth && vw >= 1200){
+      offset = Math.max(1.2 * rem, vw - ck.getBoundingClientRect().right - 1.4 * rem);
     }
     const newAx = W - offset;
     const total = L + HIDDEN;
@@ -2731,8 +2784,8 @@ const toggleMode = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
     };
     sec.classList.remove('compact');
     let w = fit();
-    if (w < 150){ sec.classList.add('compact'); w = fit(); }
-    mPin.style.setProperty('--uw', Math.max(110, w).toFixed(1) + 'px');
+    if (w < 162){ sec.classList.add('compact'); w = fit(); }
+    mPin.style.setProperty('--uw', Math.max(115, w).toFixed(1) + 'px');
     mApply();
   }
   mSize(); addEventListener('resize', mSize); document.fonts?.ready.then(mSize);
@@ -2780,6 +2833,7 @@ const toggleMode = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
     warm(i);
     const settle = () => {
       if (Math.abs(pageYOffset - top) > 24 && performance.now() - t0 < 1500) return requestAnimationFrame(settle);
+      if (MOB.matches && Math.abs(mCur - mTarget()) > 0.08 && performance.now() - t0 < 1500) return requestAnimationFrame(settle);
       if (!ready[i] && performance.now() - t0 < 4000) return requestAnimationFrame(settle);
       setTimeout(() => enter(i), 0);
     };
@@ -3269,14 +3323,34 @@ try {
 
 
 <!-- ============ Resume Preview Modal ============ -->
+<style>
+  #rmPanel{max-width:960px;width:95vw;max-height:94dvh;padding:1.5rem;display:flex;flex-direction:column;background:var(--panel);color:var(--foreground);border:1px solid var(--line);border-radius:24px;box-shadow:0 40px 80px rgba(0,0,0,.6)}
+  .rm__head{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;padding-bottom:.8rem;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:.8rem}
+  .rm__actions{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+  .rm__viewer{flex:1;min-height:72vh;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#1f2430;display:flex;flex-direction:column}
+  .rm__viewer object,.rm__viewer iframe{width:100%;height:100%;min-height:72vh;border:none;display:block;flex:1}
+  .rm__mobnote{display:none}
+  @media (max-width:639.98px){
+    #resumeModal{padding:.65rem;align-items:flex-end}
+    #rmPanel{width:100%;max-width:100%;max-height:90dvh;padding:1rem;border-radius:1.25rem;overflow-y:auto;overflow-x:hidden}
+    .rm__head{flex-direction:column;align-items:flex-start;gap:.75rem;padding-right:2.75rem;position:relative;margin-bottom:.75rem;padding-bottom:.75rem}
+    #rmClose{position:absolute!important;top:0!important;right:0!important;margin-left:0!important}
+    .rm__actions{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+    .rm__actions a.pill{width:100%;display:block;padding:0!important}
+    .rm__actions a.pill .pill__in{width:100%;justify-content:center;padding:.58rem .6rem;font-size:.78rem;min-height:42px}
+    .rm__viewer{min-height:52dvh}
+    .rm__viewer object,.rm__viewer iframe{min-height:52dvh}
+    .rm__mobnote{display:block;margin-top:.6rem;font-size:.74rem;color:var(--muted);text-align:center;line-height:1.4}
+  }
+</style>
 <div class="modal" id="resumeModal" role="dialog" aria-modal="true" aria-labelledby="rmTitle" hidden>
-  <div class="modal__panel" id="rmPanel" style="max-width: 960px; width: 95vw; max-height: 94vh; padding: 1.5rem; display: flex; flex-direction: column; background: var(--bg); border: 1px solid var(--line); border-radius: 24px; box-shadow: 0 40px 80px rgba(0,0,0,0.6);">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--line); flex-wrap: wrap; gap: 0.8rem;">
+  <div class="modal__panel" id="rmPanel">
+    <div class="rm__head">
       <div>
-        <h2 id="rmTitle" style="font-size: 1.25rem; font-weight: 800; margin: 0; color: var(--fg);">Abubakar Z. — Official Resume (CV)</h2>
-        <p style="font-size: 0.82rem; color: var(--fg-muted); margin: 0.2rem 0 0 0;">Lead SEO & Organic Growth Strategist | B2B Lead Specialist</p>
+        <h2 id="rmTitle" style="font-size: 1.25rem; font-weight: 800; margin: 0; color: var(--foreground);">Abubakar Z. — Official Resume (CV)</h2>
+        <p style="font-size: 0.82rem; color: var(--muted); margin: 0.2rem 0 0 0;">Lead SEO & Organic Growth Strategist | B2B Lead Specialist</p>
       </div>
-      <div style="display: flex; align-items: center; gap: 0.6rem;">
+      <div class="rm__actions">
         <a href="/assets/docs/Abubakar_Z_Resume.pdf" download="Abubakar_Z_Resume.pdf" class="pill pill--dark" style="font-size: 0.82rem; padding: 0.45rem 1rem; text-decoration: none;">
           <span class="pill__in">Download PDF ↓</span>
         </a>
@@ -3288,13 +3362,14 @@ try {
         </button>
       </div>
     </div>
-    <div style="flex: 1; min-height: 72vh; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #374151;">
-      <object data="/assets/docs/Abubakar_Z_Resume.pdf#toolbar=1&view=FitH" type="application/pdf" style="width: 100%; height: 100%; min-height: 72vh; border: none; display: block;">
-        <iframe src="/assets/docs/Abubakar_Z_Resume.pdf#toolbar=1&view=FitH" style="width: 100%; height: 100%; min-height: 72vh; border: none; display: block;" title="Abubakar Z. Resume PDF">
+    <div class="rm__viewer">
+      <object data="/assets/docs/Abubakar_Z_Resume.pdf#toolbar=1&view=FitH" type="application/pdf">
+        <iframe src="/assets/docs/Abubakar_Z_Resume.pdf#toolbar=1&view=FitH" title="Abubakar Z. Resume PDF">
           <p style="padding: 2rem; color: #fff; text-align: center;">Your browser does not support embedded PDFs. <a href="/assets/docs/Abubakar_Z_Resume.pdf" download="Abubakar_Z_Resume.pdf" style="color: #60a5fa; text-decoration: underline;">Download Abubakar's Resume here</a>.</p>
         </iframe>
       </object>
     </div>
+    <p class="rm__mobnote">Tip: On mobile devices, tap <strong>Open New Tab ↗</strong> or <strong>Download PDF ↓</strong> for full-page zoomable reading.</p>
   </div>
 </div>
 

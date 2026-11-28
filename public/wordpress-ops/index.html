@@ -605,6 +605,208 @@ body {
   border: none;
   cursor: pointer;
 }
+@keyframes swayMobile {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, calc(var(--fy) * 0.28), 0) rotate(calc(var(--fr) * 0.3));
+  }
+}
+@media (max-width: 767.98px) {
+  .top-bar {
+    padding: 0.65rem 1rem;
+    gap: 0.5rem;
+  }
+  .back-btn, .hire-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+    min-height: 38px;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.82rem;
+  }
+  .room-badge {
+    font-size: 0.72rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  .card-art {
+    height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    background: #0f131c;
+    padding: 0;
+  }
+  .card-badge {
+    order: -1;
+    position: static;
+    align-self: flex-start;
+    margin: 0.72rem 0.9rem 0.42rem;
+    font-size: 0.68rem;
+    padding: 0.28rem 0.65rem;
+    background: rgba(255, 255, 255, 0.92);
+    color: #141312;
+    border-color: rgba(255, 255, 255, 0.25);
+  }
+  [data-mode="dark"] .card-badge {
+    background: rgba(24, 24, 27, 0.9);
+    color: #f4f4f5;
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+  .card-img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    display: block;
+  }
+  .hang-card:hover .card-img {
+    transform: scale(1.02);
+  }
+}
+@media (max-width: 639.98px) {
+  .top-bar .room-badge {
+    display: none;
+  }
+  .room-hero {
+    padding: 2rem 1rem 1.25rem;
+  }
+  .eyebrow {
+    font-size: 0.75rem;
+    margin-bottom: 0.55rem;
+  }
+  .room-title {
+    font-size: clamp(1.85rem, 8vw, 2.5rem);
+    margin-bottom: 0.85rem;
+  }
+  .room-tagline {
+    font-size: 0.96rem;
+    margin-bottom: 1.65rem;
+  }
+  .metrics-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+  .stat-pill {
+    padding: 0.95rem 0.8rem;
+    border-radius: 14px;
+  }
+  .stat-num {
+    font-size: clamp(1.45rem, 6vw, 1.85rem);
+  }
+  .stat-lbl {
+    font-size: 0.75rem;
+    line-height: 1.3;
+  }
+  .room-hero .btn-hire {
+    font-size: 0.88rem !important;
+    padding: 0.75rem 1.2rem !important;
+    max-width: 100%;
+    justify-content: center;
+  }
+  .gallery-section {
+    padding: 2.25rem 1rem 3.25rem;
+  }
+  .gallery-lead {
+    margin-bottom: 2rem;
+  }
+  .gallery-lead h3 {
+    font-size: 1.35rem;
+  }
+  .gallery-lead p {
+    font-size: 0.88rem;
+  }
+  .gallery-track {
+    gap: 2.6rem;
+    padding-top: 32px;
+  }
+  .hang-cord {
+    top: -32px;
+    height: 32px;
+  }
+  .hang-card {
+    width: 100%;
+    max-width: 390px;
+    animation-name: swayMobile;
+  }
+  .hang-card:hover .hang-inner {
+    transform: translateY(-4px);
+  }
+  .card-content {
+    padding: 1.15rem 1.2rem 1.25rem;
+  }
+  .card-title {
+    font-size: 1.15rem;
+  }
+  .card-summary {
+    font-size: 0.86rem;
+    margin-bottom: 0.95rem;
+  }
+  .testimonial-section {
+    margin: 1.5rem 1rem 2.75rem;
+    padding: 1.6rem 1.2rem;
+    border-radius: 18px;
+  }
+  .quote-text {
+    font-size: 1.02rem;
+  }
+  .room-footer {
+    padding: 2rem 1rem 3rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.2rem;
+  }
+  .case-modal {
+    padding: 0.75rem;
+    align-items: flex-end;
+  }
+  .case-sheet {
+    padding: 1.5rem 1.2rem 1.75rem;
+    border-radius: 22px;
+    max-height: 88dvh;
+  }
+  .case-close {
+    top: 0.95rem;
+    right: 0.95rem;
+    width: 40px;
+    height: 40px;
+  }
+  .case-title {
+    padding-right: 2.6rem;
+    font-size: 1.35rem;
+  }
+  .case-lead {
+    font-size: 0.95rem;
+    margin-bottom: 1.4rem;
+  }
+  .case-metrics-grid {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+    margin-bottom: 1.4rem;
+  }
+  .case-footer {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+  .case-footer .btn-hire {
+    width: 100%;
+    justify-content: center;
+  }
+}
+@media (max-width: 374.98px) {
+  .top-bar {
+    padding: 0.58rem 0.75rem;
+  }
+  .back-btn, .hire-btn {
+    padding: 0.42rem 0.72rem;
+    font-size: 0.76rem;
+  }
+}
 </style>
 
 <link rel="canonical" href="https://abubakar-z-portfolio.netlify.app/wordpress-ops/" />
@@ -727,7 +929,7 @@ body {
         </div>
         <div class="hang-inner">
           <div class="card-art">
-            <img src="/assets/img/project-bot.svg" alt="" class="card-img" />
+            <img src="/assets/img/project-bot.svg?v=2" alt="" class="card-img" />
             <div class="card-badge">Technical Performance</div>
           </div>
           <div class="card-content">

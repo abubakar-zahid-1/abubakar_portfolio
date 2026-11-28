@@ -24,8 +24,8 @@
   <text x="110" y="390" fill="#ffffff" font-family="monospace" font-size="14">[METRIC] Total API / Service Cost: $0.00 (Zero Overhead)</text>
 
   <!-- Zero cost badge -->
-  <rect x="470" y="420" width="220" height="60" rx="8" fill="#ff5722"/>
-  <text x="580" y="458" fill="#ffffff" font-family="'Roboto', sans-serif" font-size="18" font-weight="700" text-anchor="middle">$0 API COST • ZERO EXPENSE</text>
+  <rect x="380" y="420" width="315" height="58" rx="8" fill="#ff5722"/>
+  <text x="537.5" y="454" fill="#ffffff" font-family="'Roboto', sans-serif" font-size="14" font-weight="700" text-anchor="middle">$0 API COST • ZERO EXPENSE</text>
 
   <text x="80" y="90" fill="#ffffff" font-family="'Roboto', sans-serif" font-size="28" font-weight="700">Cloudflare-Bypass Quora Bot</text>
   <text x="80" y="120" fill="#ff5722" font-family="'Roboto', sans-serif" font-size="15" font-weight="500">Autonomous Python Scripting &amp; Anti-Bot Stealth</text>
