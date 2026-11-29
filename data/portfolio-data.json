@@ -11,7 +11,7 @@
     "email": "abubakar.careers@gmail.com",
     "location": "Jallo, Batapur, Lahore, Punjab, Pakistan",
     "linkedIn": "https://www.linkedin.com/in/abubakar-z-6173a5324/",
-    "bio": "I am a results-driven Digital Marketing Executive with hands-on experience in SEO, content optimization, lead generation, WordPress management, and AI-powered marketing workflows. Proven ability to increase organic traffic by up to 40% and improve brand visibility by 70-90% through data-driven strategies and community marketing. My expertise includes building targeted prospect lists, managing CRM pipelines, and leveraging AI tools like ChatGPT, Claude, and Gemini to optimize business growth and acquire high-quality B2B prospects.",
+    "bio": "Hands-on Digital Marketing & Technical Growth professional experienced in SEO, B2B sales & lead generation, WordPress operations, and practical AI & Python automation. Currently studying BS in Computer Science (BSCS) at Virtual University of Pakistan while leading SEO and organic acquisition at Keenly Digital.",
     "heroPhoto": "/assets/img/hero-avatar.jpg",
     "aboutPhoto": "/assets/img/about-photo.jpg",
     "resumePath": "/assets/docs/Abubakar_Z_Resume.pdf"
@@ -19,23 +19,23 @@
   "stats": [
     {
       "label": "Years Experience",
-      "value": 2,
+      "value": 3,
       "suffix": "+"
     },
     {
-      "label": "Campaigns Executed",
-      "value": 15,
-      "suffix": "+"
+      "label": "Core Tracks",
+      "value": 6,
+      "suffix": ""
     },
     {
-      "label": "Organic Traffic Lift",
-      "value": 40,
-      "suffix": "%"
+      "label": "Live Multiplayer App",
+      "value": 1,
+      "suffix": ""
     },
     {
-      "label": "Happy Clients & Partners",
-      "value": 20,
-      "suffix": "+"
+      "label": "BS Computer Science",
+      "value": "VU",
+      "suffix": ""
     }
   ],
   "services": [
@@ -157,11 +157,11 @@
       "category": "SEO & Digital Marketing",
       "filter": "seo",
       "image": "/assets/img/project-seo.svg",
-      "summary": "Led complete technical SEO audits, keyword gap analysis, and content strategy resulting in a 40% organic traffic surge and top-ranking keywords in competitive certification niches.",
+      "summary": "Technical SEO audits, keyword gap analysis, topical content silos, and Product/FAQ schema work for certification brands (Cert Empire & Cert Mage).",
       "metrics": [
-        "+40% Organic Traffic Growth",
-        "Top 3 SERP Placements",
-        "25+ High-Intent Keywords Ranked"
+        "Technical Crawl Hygiene",
+        "Topical Silo Structure",
+        "Commercial Intent Mapping"
       ],
       "tools": [
         "Ahrefs",
@@ -177,11 +177,11 @@
       "category": "B2B Lead Generation",
       "filter": "leadgen",
       "image": "/assets/img/project-leadgen.svg",
-      "summary": "Engineered prospect database systems and personalized cold outreach cadences targeting US/global IT and staffing clients. Utilized A/B testing to cut bounce rates by 60-70% and elevate conversion by 30-40%.",
+      "summary": "Targeted ICP prospect list building via Sales Navigator, Apollo.io & SalesQL paired with email verification, DNS checks, and cold outreach cadences.",
       "metrics": [
-        "60-70% Email Bounce Reduction",
-        "30-40% Performance Lift",
-        "Thousands of Verified B2B Leads"
+        "Verified ICP Databases",
+        "SPF/DKIM/DMARC Hygiene",
+        "CRM Stage Qualification"
       ],
       "tools": [
         "Apollo.io",
@@ -196,11 +196,11 @@
       "category": "Brand Authority",
       "filter": "growth",
       "image": "/assets/img/project-quora.svg",
-      "summary": "Formulated a knowledge-base community marketing initiative on Quora, publishing value-packed answers that elevated brand visibility by 80% and channeled qualified organic referral buyers.",
+      "summary": "Google-indexed question discovery and value-first technical breakdown publishing to capture recurring search-driven referral visibility.",
       "metrics": [
-        "80% Brand Visibility Increase",
-        "High Referral Conversion",
-        "Dominant Organic Search Footprint"
+        "Google SERP Thread Discovery",
+        "Helpful Citation Hygiene",
+        "Steady Referral Visibility"
       ],
       "tools": [
         "Quora",
@@ -211,21 +211,21 @@
     },
     {
       "id": "quora-automation-bot",
-      "title": "Cloudflare-Bypass Quora Automation Bot",
+      "title": "QuoraBot Pro — Python & Playwright Automation Tool",
       "category": "Automation & Bots",
       "filter": "automation",
       "image": "/assets/img/project-bot.svg",
-      "summary": "Engineered an intelligent automation bot capable of multi-profile session management, automated upvoting, and downvoting with human-like randomness. Seamlessly bypasses Cloudflare security at zero API cost.",
+      "summary": "Custom Python + Playwright desktop browser workflow checking Google SERP indexation, isolating multi-profile sessions, and logging activity cleanly.",
       "metrics": [
-        "Zero API Cost Overhead",
-        "Cloudflare Shield Bypass",
-        "100% Automated Multi-Account Engine"
+        "Python + Playwright",
+        "SERP Index Verification",
+        "Session Isolation"
       ],
       "tools": [
         "Python",
-        "Headless Automation",
-        "Session Spoofing",
-        "Anti-Detect"
+        "Playwright",
+        "SERP Checks",
+        "Session Management"
       ]
     },
     {
@@ -234,11 +234,11 @@
       "category": "Content Operations",
       "filter": "seo",
       "image": "/assets/img/project-wordpress.svg",
-      "summary": "Standardized and restructured e-commerce and product pages, tags, taxonomies, and FAQ schema across enterprise WordPress installations, multiplying indexation rates.",
+      "summary": "Organized vendor taxonomy hierarchies, clean exam URL structures, custom metadata fields, and FAQ schema across WordPress catalogues.",
       "metrics": [
-        "Hundreds of Products Structured",
-        "Rich Snippets Enabled",
-        "Streamlined Editorial SOPs"
+        "Vendor → Exam Hierarchy",
+        "Valid Product/FAQ JSON-LD",
+        "Editorial QA Checklists"
       ],
       "tools": [
         "WordPress",
@@ -249,15 +249,15 @@
     },
     {
       "id": "ai-marketing-workflows",
-      "title": "Autonomous AI Marketing Engine",
+      "title": "Multi-Model AI & Research Pipelines",
       "category": "AI & Workflows",
       "filter": "automation",
       "image": "/assets/img/project-ai.svg",
-      "summary": "Integrated Claude, GPT-4, and Gemini into daily marketing workflows—automating competitor intelligence, generating data-backed content outlines, and personalizing outreach drafts at scale.",
+      "summary": "Combined Claude, ChatGPT, Gemini, and Grok with structured Python batch scripts to speed up SERP research briefs and outbound CSV normalization.",
       "metrics": [
-        "4x Faster Brief Generation",
-        "Enhanced Content Quality",
-        "Scalable Outbound Pipeline"
+        "SERP Brief Workflows",
+        "CSV Contact Normalization",
+        "Human Editorial QA"
       ],
       "tools": [
         "Claude 3.7/3.5",
@@ -272,11 +272,11 @@
       "category": "Web App & Realtime Systems",
       "filter": "automation",
       "image": "/assets/img/project-bot.svg",
-      "summary": "Engineered a real-time multiplayer browser game using HTML5 Canvas, JavaScript, and Ably Realtime WebSockets. Features live synchronized rooms and low-latency matchmaking across separate devices.",
+      "summary": "Built and deployed a real-time multiplayer browser game at gameabubakar.netlify.app using HTML5 Canvas, JavaScript, and Ably Real-Time WebSockets.",
       "metrics": [
-        "Real-Time Multi-Device Play",
-        "Ably WebSockets Sync",
-        "Live on Netlify"
+        "6-Character Live Rooms",
+        "Ably Pub/Sub Sync",
+        "Desktop + Touch D-Pad"
       ],
       "tools": [
         "JavaScript",
@@ -310,13 +310,13 @@
   "experience": [
     {
       "company": "Keenly Digital",
-      "role": "Digital Marketing Executive",
+      "role": "Team Lead — SEO & Growth",
       "period": "Jan 2025 - Present",
       "location": "Lahore, Pakistan",
       "points": [
-        "Led SEO initiatives for Cert Empire and Cert Mage via keyword research, competitor analysis, technical audits, and content strategy.",
-        "Increased organic traffic by 40% and elevated keyword rankings across competitive niches.",
-        "Led Quora marketing initiatives, increasing visibility and engagement by 80% while driving qualified referral traffic."
+        "Led technical SEO audits, keyword gap research, and topical content silos across certification portals (Cert Empire & Cert Mage).",
+        "Implemented structured Product & FAQ schema markup and internal link architectures to improve commercial search visibility.",
+        "Developed Quora brand authority systems and practical AI-assisted brief workflows using ChatGPT, Claude, Gemini, and Grok."
       ]
     },
     {
@@ -325,8 +325,8 @@
       "period": "Oct 2024 - Jan 2025",
       "location": "Lahore, Pakistan",
       "points": [
-        "Generated qualified B2B leads through LinkedIn Sales Navigator, Apollo, SalesQL, and CRM platforms.",
-        "Built targeted prospect lists, executed outbound campaigns, and bolstered client acquisition metrics."
+        "Built targeted B2B prospect lists using LinkedIn Sales Navigator, Apollo.io, and SalesQL.",
+        "Wrote personalized cold outreach cadences and structured CRM deal stages to keep buyer qualification organized."
       ]
     },
     {
@@ -335,8 +335,19 @@
       "period": "Nov 2023 - Nov 2024",
       "location": "Lahore, Pakistan",
       "points": [
-        "Executed multi-channel lead generation campaigns resulting in 30-40% performance improvement.",
-        "Managed prospect databases, cut email bounce rates by 60-70%, and crafted A/B tested outreach sequences."
+        "Executed outbound B2B prospecting campaigns to source and qualify relevant decision-maker accounts.",
+        "Checked domain authentication and verified prospect lists to lower email bounce rates and protect sender reputation.",
+        "A/B tested subject lines and outreach hooks to improve inbox replies."
+      ]
+    },
+    {
+      "company": "Al-Ehsan Welfare Eye Hospital",
+      "role": "Receptionist & Front Desk Coordinator",
+      "period": "Apr 2023 - Nov 2023",
+      "location": "Lahore, Pakistan",
+      "points": [
+        "Managed daily patient registration, front-desk coordination, and consultant scheduling in a high-footfall clinic.",
+        "Handled patient queries calmly under pressure and maintained accurate daily administrative logs."
       ]
     }
   ]
