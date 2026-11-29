@@ -237,7 +237,7 @@
             '</div>' +
             '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
               '<a class="btn" href="../#contact-footer" data-nav="contact">Start a Conversation</a>' +
-              '<a class="btn btn--ghost" href="../assets/docs/Abubakar_Z_Resume.pdf" target="_blank" rel="noopener">View Resume (PDF)</a>' +
+              '<a class="btn btn--ghost" href="../assets/docs/Abubakar_Z_Resume.pdf?v=20261129" target="_blank" rel="noopener">View Resume (PDF)</a>' +
             '</div>' +
           '</div>' +
           '<div class="sf__meta">' +
