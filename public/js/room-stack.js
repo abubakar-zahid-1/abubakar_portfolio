@@ -260,6 +260,46 @@
   let cards = [];
   let rafPending = false;
 
+  function syncVideoControls(v) {
+    const scope = v.closest('.stage') || v.closest('[data-scr-scope]');
+    if (!scope) return;
+    const playBtn = scope.querySelector('[data-vid-toggle="play"]');
+    const muteBtn = scope.querySelector('[data-vid-toggle="mute"]');
+    if (playBtn) {
+      playBtn.textContent = v.paused ? 'Resume' : 'Pause';
+      playBtn.setAttribute('aria-pressed', String(!v.paused));
+      playBtn.classList.toggle('is-on', !v.paused);
+    }
+    if (muteBtn) {
+      const hasSound = !v.muted && v.volume > 0;
+      muteBtn.textContent = hasSound ? 'Voice & Music: On' : 'Enable Sound';
+      muteBtn.setAttribute('aria-pressed', String(hasSound));
+      muteBtn.classList.toggle('is-on', hasSound);
+    }
+  }
+
+  function smartPlayVideo(v) {
+    if (!v || v.dataset.userPaused === '1') {
+      if (v) syncVideoControls(v);
+      return;
+    }
+    if (v.dataset.userMuted !== '1') {
+      v.muted = false;
+      v.volume = 1;
+    }
+    const p = v.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(function () {
+        // Browser blocked unmuted autoplay before first direct click: start visual loop muted and invite 1-tap unmute
+        v.muted = true;
+        v.dataset.autoMuted = '1';
+        v.play().catch(function () {});
+        syncVideoControls(v);
+      });
+    }
+    syncVideoControls(v);
+  }
+
   function initCards() {
     cards = Array.prototype.slice.call(document.querySelectorAll('.stack .card'));
     cards.forEach(function (card, i) {
@@ -274,16 +314,19 @@
       if (i === 0) card.classList.add('seen', 'is-visible');
     });
 
+    document.querySelectorAll('video').forEach(function (v) {
+      v.addEventListener('play', function () { syncVideoControls(v); });
+      v.addEventListener('pause', function () { syncVideoControls(v); });
+      v.addEventListener('volumechange', function () { syncVideoControls(v); });
+      syncVideoControls(v);
+    });
+
     if ('IntersectionObserver' in window) {
       const obs = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
             entry.target.classList.add('seen', 'is-visible');
-            entry.target.querySelectorAll('video').forEach(function (v) {
-              if (v.dataset.autoplay !== 'off') {
-                v.play().catch(function () {});
-              }
-            });
+            entry.target.querySelectorAll('video').forEach(smartPlayVideo);
           } else {
             entry.target.classList.remove('is-visible');
             entry.target.querySelectorAll('video').forEach(function (v) {
@@ -353,12 +396,10 @@
   }
 
   function resumeVisibleMedia() {
-    document.querySelectorAll('.card.is-visible video').forEach(function (v) {
-      if (v.dataset.autoplay !== 'off') v.play().catch(function () {});
-    });
+    document.querySelectorAll('.card.is-visible video').forEach(smartPlayVideo);
   }
 
-  // --- Screen Tab Switchers (for multi-view monitors e.g. Sim / Capture / Victory) ---
+  // --- Screen Tab Switchers & Video Pause/Resume + Sound Sync ---
   function initScreenSwitchers() {
     document.addEventListener('click', function (e) {
       const tab = e.target.closest('[data-scr-target]');
@@ -380,22 +421,48 @@
       }
 
       const vBtn = e.target.closest('[data-vid-toggle]');
-      if (!vBtn) return;
-      const scope = vBtn.closest('.stage') || vBtn.closest('[data-scr-scope]');
-      const vid = scope && scope.querySelector('video');
-      if (!vid) return;
-      if (vBtn.getAttribute('data-vid-toggle') === 'mute') {
-        vid.muted = !vid.muted;
-        vBtn.textContent = vid.muted ? 'Sound: Off' : 'Sound: On';
-      } else {
-        if (vid.paused) {
-          vid.dataset.autoplay = 'on';
-          vid.play().catch(function () {});
-          vBtn.textContent = 'Pause';
+      if (vBtn) {
+        const scope = vBtn.closest('.stage') || vBtn.closest('[data-scr-scope]');
+        const vid = scope && scope.querySelector('video');
+        if (!vid) return;
+        if (vBtn.getAttribute('data-vid-toggle') === 'mute') {
+          vid.muted = !vid.muted;
+          vid.volume = 1;
+          vid.dataset.userMuted = vid.muted ? '1' : '0';
+          vid.dataset.autoMuted = '0';
+          if (!vid.muted && vid.paused) {
+            vid.dataset.userPaused = '0';
+            vid.play().catch(function () {});
+          }
+          syncVideoControls(vid);
         } else {
-          vid.dataset.autoplay = 'off';
-          vid.pause();
-          vBtn.textContent = 'Play';
+          if (vid.paused) {
+            vid.dataset.userPaused = '0';
+            if (vid.dataset.userMuted !== '1') {
+              vid.muted = false;
+              vid.volume = 1;
+              vid.dataset.autoMuted = '0';
+            }
+            vid.play().catch(function () {});
+          } else {
+            vid.dataset.userPaused = '1';
+            vid.pause();
+          }
+          syncVideoControls(vid);
+        }
+        return;
+      }
+
+      // First tap inside any video stage auto-unmutes if browser forced muted autoplay
+      const mediaBox = e.target.closest('.stage');
+      if (mediaBox) {
+        const autoMutedVid = mediaBox.querySelector('video[data-auto-muted="1"]');
+        if (autoMutedVid && e.target.tagName !== 'VIDEO') {
+          autoMutedVid.muted = false;
+          autoMutedVid.volume = 1;
+          autoMutedVid.dataset.autoMuted = '0';
+          autoMutedVid.dataset.userMuted = '0';
+          syncVideoControls(autoMutedVid);
         }
       }
     });

@@ -10,9 +10,10 @@
     if (/[?&]embed\b/.test(location.search)) document.documentElement.classList.add('embed');
     try { if (localStorage.getItem('az-theme-mode') === 'dark') document.documentElement.setAttribute('data-mode', 'dark'); } catch (e) {}
   </script>
+  <link rel="preload" href="../fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/room-stack.css" />
   <style>
     .q-row { padding: 7px 9px; border-radius: 8px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); }
@@ -131,10 +132,19 @@
             <div class="stage" data-scr-scope>
               <div class="mon">
                 <div class="mon__body">
-                  <div class="mon__screen">
+                  <div class="mon__screen is-video">
                     <div class="scr-media">
-                      <video class="mon__vid" src="../assets/video/quora-bot-demo.mp4" poster="../assets/video/quora-bot-poster.jpg" autoplay muted loop playsinline>
-                        <track kind="captions" src="../assets/video/quora-bot-demo.vtt" srclang="en" label="English" />
+                      <video
+                        class="mon__vid"
+                        controls
+                        playsinline
+                        loop
+                        preload="auto"
+                        poster="../assets/video/quora-bot-poster.jpg"
+                        aria-label="QuoraBot Pro live automation walkthrough video (2m 15s)"
+                      >
+                        <source src="../assets/video/quora-bot-demo.mp4" type="video/mp4" />
+                        <track kind="captions" src="../assets/video/quora-bot-demo.vtt" srclang="en" label="English Subtitles" />
                       </video>
                     </div>
                   </div>
@@ -143,10 +153,10 @@
                 <div class="mon__foot" aria-hidden="true"></div>
               </div>
               <div class="scr-dock">
-                <span class="scr-pill"><i class="dot"></i>QuoraBot Pro Demo</span>
+                <span class="scr-pill"><i class="dot"></i>QuoraBot Pro Demo (2m 15s)</span>
                 <div class="scr-tabs">
-                  <button class="scr-tab" type="button" data-vid-toggle="play">Pause</button>
-                  <button class="scr-tab" type="button" data-vid-toggle="mute">Sound: Off</button>
+                  <button class="scr-tab is-on" type="button" data-vid-toggle="play" aria-pressed="true">Pause</button>
+                  <button class="scr-tab is-on" type="button" data-vid-toggle="mute" aria-pressed="true">Voice &amp; Music: On</button>
                 </div>
               </div>
             </div>
