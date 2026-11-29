@@ -17,6 +17,7 @@
   const inIframe = (function () {
     try { return window.parent && window.parent !== window; } catch (e) { return false; }
   })();
+  let roomActive = !(isEmbed && inIframe);
 
   if (isEmbed) document.documentElement.classList.add('embed');
 
@@ -56,6 +57,7 @@
     if (d.wall === 'mode') {
       applyMode(d.mode);
     } else if (d.wall === 'enter') {
+      roomActive = true;
       document.documentElement.classList.add('entering');
       requestAnimationFrame(function () {
         setTimeout(function () {
@@ -64,6 +66,7 @@
       });
       resumeVisibleMedia();
     } else if (d.wall === 'exit') {
+      roomActive = false;
       pauseAllMedia();
     } else if (d.wall === 'reset') {
       window.scrollTo({ top: 0, behavior: 'auto' });
@@ -279,8 +282,11 @@
   }
 
   function smartPlayVideo(v) {
-    if (!v || v.dataset.userPaused === '1') {
-      if (v) syncVideoControls(v);
+    if (!roomActive || !v || v.dataset.userPaused === '1') {
+      if (v) {
+        v.pause();
+        syncVideoControls(v);
+      }
       return;
     }
     if (v.dataset.userMuted !== '1') {
@@ -291,6 +297,7 @@
     if (p && typeof p.catch === 'function') {
       p.catch(function () {
         // Browser blocked unmuted autoplay before first direct click: start visual loop muted and invite 1-tap unmute
+        if (!roomActive) return;
         v.muted = true;
         v.dataset.autoMuted = '1';
         v.play().catch(function () {});
@@ -315,10 +322,26 @@
     });
 
     document.querySelectorAll('video').forEach(function (v) {
-      v.addEventListener('play', function () { syncVideoControls(v); });
+      if (!roomActive) {
+        v.pause();
+        v.preload = 'metadata';
+      }
+      v.addEventListener('play', function () {
+        if (!roomActive) {
+          v.pause();
+          syncVideoControls(v);
+          return;
+        }
+        syncVideoControls(v);
+      });
       v.addEventListener('pause', function () { syncVideoControls(v); });
       v.addEventListener('volumechange', function () { syncVideoControls(v); });
       syncVideoControls(v);
+    });
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) pauseAllMedia();
+      else if (roomActive) resumeVisibleMedia();
     });
 
     if ('IntersectionObserver' in window) {
@@ -326,7 +349,9 @@
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
             entry.target.classList.add('seen', 'is-visible');
-            entry.target.querySelectorAll('video').forEach(smartPlayVideo);
+            if (roomActive) {
+              entry.target.querySelectorAll('video').forEach(smartPlayVideo);
+            }
           } else {
             entry.target.classList.remove('is-visible');
             entry.target.querySelectorAll('video').forEach(function (v) {
