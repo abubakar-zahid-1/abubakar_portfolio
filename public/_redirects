@@ -1,4 +1,4 @@
-/home  /index.html  200
-/about-us  /index.html  200
-/work  /index.html  200
-/my-story  /index.html  200
+/home      /#home      302
+/about-us  /#about-us  302
+/work      /#works     302
+/my-story  /#about     302
