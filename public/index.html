@@ -1084,7 +1084,12 @@ html[data-mode="dark"] .aboutus{background:radial-gradient(85% 65% at 14% 12%,rg
 .aboutus__status i{width:7px;height:7px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 0 rgba(22,163,74,.5);animation:abPulse 2s infinite}
 @keyframes abPulse{0%{box-shadow:0 0 0 0 rgba(22,163,74,.45)}70%{box-shadow:0 0 0 7px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
 
-.aboutus__h{font-size:clamp(1.85rem,3.4vw,2.95rem);font-weight:700;line-height:1.08;letter-spacing:-.03em;color:var(--foreground);margin:0 0 1.2rem}
+.aboutus__titlewrap{display:inline-flex;align-items:center;gap:.75rem;margin-bottom:.85rem}
+.aboutus__rule{width:2.2rem;height:2px;border-radius:99px;background:var(--accent);flex:none}
+.aboutus__kicker{margin:0;font-size:clamp(1.65rem,2.4vw,2.15rem);font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--foreground)}
+.aboutus__kicker span{color:var(--accent)}
+
+.aboutus__h{font-size:clamp(1.65rem,2.85vw,2.45rem);font-weight:700;line-height:1.1;letter-spacing:-.03em;color:var(--foreground);margin:0 0 1.2rem}
 .aboutus__h span{color:var(--accent)}
 .aboutus__p{font-size:clamp(.97rem,1.15vw,1.0625rem);line-height:1.7;color:rgba(var(--fg-rgb),.78);margin:0 0 1rem;max-width:58ch}
 .aboutus__p strong{color:var(--foreground);font-weight:600}
@@ -1125,6 +1130,7 @@ html[data-mode="dark"] .abcard{box-shadow:0 18px 40px -22px rgba(0,0,0,.65)}
 .aboutus.is-in .aboutus__lead>*:nth-child(4){transition-delay:170ms}
 .aboutus.is-in .aboutus__lead>*:nth-child(5){transition-delay:220ms}
 .aboutus.is-in .aboutus__lead>*:nth-child(6){transition-delay:260ms}
+.aboutus.is-in .aboutus__lead>*:nth-child(7){transition-delay:290ms}
 .aboutus.is-in .abcard:nth-child(2){transition-delay:90ms}
 .aboutus.is-in .abcard:nth-child(3){transition-delay:160ms}
 .aboutus.is-in .abcard:nth-child(4){transition-delay:230ms}
@@ -1342,12 +1348,16 @@ setTimeout(function() {
   <section id="about-us" class="aboutus" aria-labelledby="aboutUsTitle">
     <div class="shell aboutus__grid">
       <div class="aboutus__lead">
+        <div class="aboutus__titlewrap">
+          <span class="aboutus__rule" aria-hidden="true"></span>
+          <h2 class="aboutus__kicker" id="aboutUsTitle">About <span>Us</span></h2>
+        </div>
         <span class="aboutus__status"><i></i>Open for Full-Time Roles &amp; Freelance Projects</span>
-        <h2 class="aboutus__h" id="aboutUsTitle">
+        <h3 class="aboutus__h">
           Combining <span>SEO strategy</span>, B2B growth &amp; AI automation that actually ships.
-        </h2>
+        </h3>
         <p class="aboutus__p">
-          I'm <strong>Abubakar Z.</strong>, a Lahore-based Digital Marketing, SEO, and Automation specialist with <strong>3+ years of hands-on experience</strong> helping businesses build sustainable organic visibility and qualified B2B pipelines across teams like <strong>Keenly Digital</strong>, <strong>Employ Scout</strong>, <strong>East Hire</strong>, and <strong>Al-Ehsan Welfare Eye Hospital</strong>.
+          I am <strong>Abubakar</strong>, a Digital Marketing, SEO, and Automation specialist with <strong>3+ years of hands-on experience</strong> helping businesses build sustainable organic visibility and qualified B2B pipelines across teams like <strong>Keenly Digital</strong>, <strong>Employ Scout</strong>, <strong>East Hire</strong>, and <strong>Al-Ehsan Welfare Eye Hospital</strong>.
         </p>
         <p class="aboutus__p">
           What sets my approach apart is pairing growth strategy with practical technical execution. Beyond ranking competitive websites and running structured outbound campaigns, I build <strong>Python &amp; Playwright automation tools</strong>, design <strong>multi-model AI workflows</strong>, organize scalable <strong>WordPress systems</strong>, and develop interactive web solutions—so teams move faster with cleaner data and less manual overhead.
