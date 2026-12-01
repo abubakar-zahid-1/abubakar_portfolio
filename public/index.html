@@ -185,7 +185,7 @@ body.ready .line>span{transform:none;opacity:1}
 .nav{display:none}
 @media (min-width:1200px){
   .hdr__in{position:relative;justify-content:flex-start}
-  .nav{display:flex;gap:1.15rem;font-size:.92rem;font-weight:500;white-space:nowrap;align-items:center}
+  .nav{display:flex;gap:1.75rem;font-size:.9375rem;font-weight:500;white-space:nowrap;align-items:center}
   .menu-btn{display:none}
   .hdr__right .clock{
     position:absolute;
@@ -206,8 +206,11 @@ body.ready .line>span{transform:none;opacity:1}
 /* small screens: menu on the left, clock on the right with clear lane for the pull cord */
 @media (max-width:1199.98px){.hdr nav{display:none}.hdr__right{flex:1;justify-content:space-between}.menu-btn{order:-1}.hdr__right .clock{margin-right:2.9rem}}
 
-.nav button{display:block}
-.nav button>span{display:inline-flex;align-items:center;gap:.25rem;opacity:.8}
+.nav button{display:block;position:relative}
+.nav button>span{display:inline-flex;align-items:center;gap:.25rem;opacity:.72;transition:opacity .25s ease}
+.nav button:hover>span,.nav button[aria-current="page"]>span{opacity:1}
+.nav button[aria-current="page"]>span{font-weight:600}
+.nav button[aria-current="page"]::after{content:'';position:absolute;left:0;right:0;bottom:-.32rem;height:2px;border-radius:99px;background:var(--foreground)}
 .caret{font-size:.75rem;opacity:.6}
 .hdr__right{display:flex;align-items:center;gap:.75rem}
 .chip{border:1px solid var(--chip-line);background:var(--chip-bg);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border-radius:var(--radius-control)}
@@ -1068,6 +1071,79 @@ body{margin:0}
 .totop:focus-visible{outline:2px solid #C4B0B0;outline-offset:3px}
 @media (max-width:767.98px){.totop{width:3rem;height:3rem}}
 @media (prefers-reduced-motion:reduce){.totop,.totop svg.ar{transition:opacity .2s ease,visibility 0s linear .2s}}
+
+/* ---------- About Us section (#about-us) ---------- */
+.aboutus{position:relative;overflow:hidden;padding:clamp(5.25rem,8vw,7.5rem) 0 clamp(4.25rem,7vw,6.25rem);border-top:1px solid rgba(var(--fg-rgb),.08);border-bottom:1px solid rgba(var(--fg-rgb),.08);
+  background:radial-gradient(85% 65% at 14% 12%,rgba(196,176,176,.22),transparent 62%),radial-gradient(75% 65% at 88% 82%,rgba(196,176,176,.16),transparent 62%),var(--background)}
+html[data-mode="dark"] .aboutus{background:radial-gradient(85% 65% at 14% 12%,rgba(196,176,176,.07),transparent 62%),radial-gradient(75% 65% at 88% 82%,rgba(196,176,176,.05),transparent 62%),#171515}
+.aboutus__grid{display:grid;grid-template-columns:1fr;gap:clamp(2.25rem,4vw,3.75rem);align-items:start}
+@media (min-width:1024px){.aboutus__grid{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(2.5rem,4.5vw,4.5rem)}}
+
+.aboutus__lead{display:flex;flex-direction:column;align-items:flex-start}
+.aboutus__status{display:inline-flex;align-items:center;gap:.55rem;padding:.45rem .9rem;border-radius:999px;background:var(--panel);border:1px solid rgba(var(--fg-rgb),.12);font-size:.75rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--foreground);margin-bottom:1.25rem}
+.aboutus__status i{width:7px;height:7px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 0 rgba(22,163,74,.5);animation:abPulse 2s infinite}
+@keyframes abPulse{0%{box-shadow:0 0 0 0 rgba(22,163,74,.45)}70%{box-shadow:0 0 0 7px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
+
+.aboutus__h{font-size:clamp(1.85rem,3.4vw,2.95rem);font-weight:700;line-height:1.08;letter-spacing:-.03em;color:var(--foreground);margin:0 0 1.2rem}
+.aboutus__h span{color:var(--accent)}
+.aboutus__p{font-size:clamp(.97rem,1.15vw,1.0625rem);line-height:1.7;color:rgba(var(--fg-rgb),.78);margin:0 0 1rem;max-width:58ch}
+.aboutus__p strong{color:var(--foreground);font-weight:600}
+
+.aboutus__strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;width:100%;margin:.75rem 0 1.65rem}
+.aboutus__stat{padding:.9rem 1rem;border-radius:1rem;background:var(--panel);border:1px solid rgba(var(--fg-rgb),.09);transition:transform .35s var(--e-soft),border-color .25s ease}
+.aboutus__stat:hover{transform:translateY(-2px);border-color:rgba(var(--fg-rgb),.22)}
+.aboutus__stat b{display:block;font-size:clamp(1.1rem,1.4vw,1.3rem);font-weight:800;letter-spacing:-.02em;color:var(--foreground);margin-bottom:.2rem}
+.aboutus__stat small{display:block;font-size:.75rem;line-height:1.35;color:var(--muted)}
+
+.aboutus__cta{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem}
+
+.aboutus__bento{display:grid;grid-template-columns:1fr;gap:1rem}
+@media (min-width:640px){.aboutus__bento{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}}
+
+.abcard{position:relative;display:flex;flex-direction:column;gap:.75rem;padding:1.35rem 1.35rem 1.4rem;border-radius:1.35rem;background:var(--panel);border:1px solid rgba(var(--fg-rgb),.1);box-shadow:0 14px 34px -22px rgba(0,0,0,.22);overflow:hidden;
+  transition:transform .45s var(--e-soft),border-color .3s ease,box-shadow .35s ease}
+html[data-mode="dark"] .abcard{box-shadow:0 18px 40px -22px rgba(0,0,0,.65)}
+.abcard::before{content:'';position:absolute;inset:0;background:radial-gradient(120% 90% at 100% 0%,rgba(var(--fg-rgb),.05),transparent 55%);pointer-events:none}
+.abcard:hover{transform:translateY(-4px);border-color:rgba(var(--fg-rgb),.24);box-shadow:0 22px 46px -22px rgba(0,0,0,.32)}
+
+.abcard__top{display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+.abcard__ico{width:2.5rem;height:2.5rem;border-radius:.8rem;display:grid;place-items:center;background:var(--surface);border:1px solid rgba(var(--fg-rgb),.1);color:var(--foreground);flex:none;transition:transform .35s var(--e-soft),background .25s ease}
+.abcard:hover .abcard__ico{transform:scale(1.06) rotate(-3deg);background:var(--foreground);color:var(--background)}
+.abcard__ico svg{width:1.2rem;height:1.2rem}
+.abcard__tag{font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:.28rem .65rem;border-radius:999px;background:var(--field);border:1px solid rgba(var(--fg-rgb),.1);color:rgba(var(--fg-rgb),.75)}
+
+.abcard__t{font-size:1.1rem;font-weight:700;letter-spacing:-.015em;line-height:1.25;color:var(--foreground);margin:0}
+.abcard__d{font-size:.89rem;line-height:1.58;color:rgba(var(--fg-rgb),.74);margin:0;flex:1}
+.abcard__pills{display:flex;flex-wrap:wrap;gap:.38rem;margin-top:.15rem}
+.abcard__pills span{font-size:.72rem;font-weight:500;padding:.22rem .58rem;border-radius:999px;background:var(--chip-bg);border:1px solid rgba(var(--fg-rgb),.09);color:rgba(var(--fg-rgb),.8)}
+
+/* Staggered scroll entrance inside #about-us */
+.aboutus__lead>*,.abcard{opacity:0;transform:translateY(18px);transition:opacity .7s var(--e-soft),transform .75s var(--e-soft),border-color .3s ease,box-shadow .35s ease}
+.aboutus.is-in .aboutus__lead>*,.aboutus.is-in .abcard{opacity:1;transform:none}
+.aboutus.is-in .aboutus__lead>*:nth-child(2){transition-delay:60ms}
+.aboutus.is-in .aboutus__lead>*:nth-child(3){transition-delay:120ms}
+.aboutus.is-in .aboutus__lead>*:nth-child(4){transition-delay:170ms}
+.aboutus.is-in .aboutus__lead>*:nth-child(5){transition-delay:220ms}
+.aboutus.is-in .aboutus__lead>*:nth-child(6){transition-delay:260ms}
+.aboutus.is-in .abcard:nth-child(2){transition-delay:90ms}
+.aboutus.is-in .abcard:nth-child(3){transition-delay:160ms}
+.aboutus.is-in .abcard:nth-child(4){transition-delay:230ms}
+
+@media (max-width:639.98px){
+  .aboutus{padding:5.25rem 0 3.25rem}
+  .aboutus__status{max-width:calc(100% - 3.1rem);line-height:1.35}
+  .aboutus__strip{grid-template-columns:1fr;gap:.55rem;margin:.5rem 0 1.25rem}
+  .aboutus__stat{display:flex;align-items:center;justify-content:space-between;padding:.72rem .95rem}
+  .aboutus__stat b{margin-bottom:0;font-size:1rem}
+  .aboutus__cta{width:100%;display:grid;grid-template-columns:1fr}
+  .aboutus__cta .pill{width:100%;justify-content:center}
+  .aboutus__cta .pill__in{width:100%;justify-content:center}
+  .abcard{padding:1.1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .aboutus__status i{animation:none}
+  .aboutus__lead>*,.abcard{opacity:1!important;transform:none!important;transition:none!important}
+}
 </style>
 <script>try{if(localStorage.getItem('az-theme-mode')==='dark'){document.documentElement.dataset.mode='dark';document.querySelector('meta[name=theme-color]')}}catch(e){}</script>
 <script>
@@ -1152,14 +1228,9 @@ setTimeout(function() {
     <nav aria-label="Primary">
       <ul class="nav">
         <li><button data-go="home" aria-current="page"><span data-h="y 0 -2|o .8 1" data-hs="320 22" data-ht="button">Home</span></button></li>
-        <li><button data-door="0"><span data-h="y 0 -2|o .8 1" data-hs="320 22" data-ht="button">SEO Growth</span></button></li>
-        <li><button data-door="1"><span data-h="y 0 -2|o .8 1" data-hs="320 22" data-ht="button">B2B Leads</span></button></li>
-        <li><button data-door="2"><span data-h="y 0 -2|o .8 1" data-hs="320 22" data-ht="button">AI Bots</span></button></li>
-        <li><button data-door="3"><span data-h="y 0 -2|o .8 1" data-hs="320 22" data-ht="button">Snake Game</span></button></li>
-        <li><button data-door="4"><span data-h="y 0 -2|o .8 1" data-hs="320 22" data-ht="button">WordPress</span></button></li>
-        <li><button data-door="5"><span data-h="y 0 -2|o .8 1" data-hs="320 22" data-ht="button">Quora Brand</span></button></li>
-        <li><button data-go="about"><span data-h="y 0 -2|o .8 1" data-hs="320 22" data-ht="button">My story</span></button></li>
-        <li><button id="navCvBtn"><span data-h="y 0 -2|o .8 1" data-hs="320 22" data-ht="button">CV Preview</span></button></li>
+        <li><button data-go="about-us"><span data-h="y 0 -2|o .8 1" data-hs="320 22" data-ht="button">About Us</span></button></li>
+        <li><button data-go="works"><span data-h="y 0 -2|o .8 1" data-hs="320 22" data-ht="button">My Working</span></button></li>
+        <li><button data-go="about"><span data-h="y 0 -2|o .8 1" data-hs="320 22" data-ht="button">My Story</span></button></li>
         <li><button data-contact><span data-h="y 0 -2|o .8 1" data-hs="320 22" data-ht="button">Contact</span></button></li>
       </ul>
     </nav>
@@ -1264,6 +1335,106 @@ setTimeout(function() {
     <div class="shell hero__bar rv">
       <span>Available for work</span>
       <span class="scroll">Scroll to explore <i aria-hidden="true">↓</i></span>
+    </div>
+  </section>
+
+  <!-- ============ About Us ============ -->
+  <section id="about-us" class="aboutus" aria-labelledby="aboutUsTitle">
+    <div class="shell aboutus__grid">
+      <div class="aboutus__lead">
+        <span class="aboutus__status"><i></i>Open for Full-Time Roles &amp; Freelance Projects</span>
+        <h2 class="aboutus__h" id="aboutUsTitle">
+          Combining <span>SEO strategy</span>, B2B growth &amp; AI automation that actually ships.
+        </h2>
+        <p class="aboutus__p">
+          I'm <strong>Abubakar Z.</strong>, a Lahore-based Digital Marketing, SEO, and Automation specialist with <strong>3+ years of hands-on experience</strong> helping businesses build sustainable organic visibility and qualified B2B pipelines across teams like <strong>Keenly Digital</strong>, <strong>Employ Scout</strong>, <strong>East Hire</strong>, and <strong>Al-Ehsan Welfare Eye Hospital</strong>.
+        </p>
+        <p class="aboutus__p">
+          What sets my approach apart is pairing growth strategy with practical technical execution. Beyond ranking competitive websites and running structured outbound campaigns, I build <strong>Python &amp; Playwright automation tools</strong>, design <strong>multi-model AI workflows</strong>, organize scalable <strong>WordPress systems</strong>, and develop interactive web solutions—so teams move faster with cleaner data and less manual overhead.
+        </p>
+        <div class="aboutus__strip" aria-label="Core Profile Highlights">
+          <div class="aboutus__stat">
+            <b>3+ Years</b>
+            <small>SEO, Outbound &amp; Web Ops</small>
+          </div>
+          <div class="aboutus__stat">
+            <b>AI + Python</b>
+            <small>Playwright &amp; LLM Workflows</small>
+          </div>
+          <div class="aboutus__stat">
+            <b>Ready Now</b>
+            <small>Full-Time &amp; Client Work</small>
+          </div>
+        </div>
+        <div class="aboutus__cta">
+          <button class="pill pill--dark" data-contact>
+            <span class="pill__in" data-h="s 1 1.04" data-hs="320 18" data-ht=".pill">Let's Work Together
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </button>
+          <button class="pill pill--outline" data-go="works">
+            <span class="pill__in" data-h="s 1 1.04" data-hs="320 18" data-ht=".pill">Explore My Working ↓</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="aboutus__bento" aria-label="Areas of Expertise">
+        <article class="abcard">
+          <div class="abcard__top">
+            <span class="abcard__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg>
+            </span>
+            <span class="abcard__tag">AI &amp; Bots</span>
+          </div>
+          <h3 class="abcard__t">AI Automation &amp; Custom Tooling</h3>
+          <p class="abcard__d">Engineering practical browser automation (QuoraBot Pro in Python &amp; Playwright), structured SERP research prompts, and CSV enrichment scripts across ChatGPT, Claude, Gemini, and Grok.</p>
+          <div class="abcard__pills">
+            <span>Python</span><span>Playwright</span><span>LLM Workflows</span><span>Automation</span>
+          </div>
+        </article>
+
+        <article class="abcard">
+          <div class="abcard__top">
+            <span class="abcard__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg>
+            </span>
+            <span class="abcard__tag">Search &amp; CMS</span>
+          </div>
+          <h3 class="abcard__t">SEO, Digital Marketing &amp; WordPress</h3>
+          <p class="abcard__d">Full technical SEO audits, competitor keyword gaps, topical content silos, FAQ/Product schema, and structured WordPress product catalogues backed by Quora brand visibility.</p>
+          <div class="abcard__pills">
+            <span>Technical SEO</span><span>WordPress Ops</span><span>Schema</span><span>Quora SEO</span>
+          </div>
+        </article>
+
+        <article class="abcard">
+          <div class="abcard__top">
+            <span class="abcard__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+            <span class="abcard__tag">B2B Pipeline</span>
+          </div>
+          <h3 class="abcard__t">Lead Generation &amp; Business Dev</h3>
+          <p class="abcard__d">Building verified decision-maker databases via Sales Navigator, Apollo.io &amp; SalesQL, managing domain/email deliverability hygiene, A/B outreach cadences, and clean CRM deal tracking.</p>
+          <div class="abcard__pills">
+            <span>Apollo.io</span><span>Sales Navigator</span><span>Cold Outreach</span><span>CRM Ops</span>
+          </div>
+        </article>
+
+        <article class="abcard">
+          <div class="abcard__top">
+            <span class="abcard__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </span>
+            <span class="abcard__tag">Engineering</span>
+          </div>
+          <h3 class="abcard__t">Technical Projects &amp; Web Solutions</h3>
+          <p class="abcard__d">Solving real operational bottlenecks with clean web solutions—ranging from on-site web forms and troubleshooting to shipping real-time multiplayer browser apps like Snake Battle Royale.</p>
+          <div class="abcard__pills">
+            <span>HTML5 Canvas</span><span>JavaScript</span><span>Ably WebSockets</span><span>Web Ops</span>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -1883,7 +2054,7 @@ function closeLayer(el, after){
   setTimeout(() => { el.hidden = true; el.classList.remove('closing'); startScroll(); after?.(); }, 460);
 }
 // nav menu
-const NAV = [['Home','home'],['SEO Growth',0],['B2B Leads',1],['AI Bots',2],['Snake Game',3],['WordPress',4],['Quora Brand',5],['My story','about'],['Contact',null]];
+const NAV = [['Home','home'],['About Us','about-us'],['My Working','works'],['My Story','about'],['Contact',null]];
 const navm = $('#navm');
 $('#navList').innerHTML = NAV.map(([l, id], i) =>
   `<li><button class="navm__item" style="--d:${i * 45 + 80}ms" data-i="${i}"><small>0${i + 1}</small><span>${l}</span></button></li>`).join('');
@@ -2999,13 +3170,13 @@ const toggleMode = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
 const loader = $('#loader');
 // back from a door's page (#works): skip the intro and stand in front of the doors again
 // (#about and #contact come from the links in a room's navbar and footer)
-if (['#works', '#about', '#contact'].includes(location.hash)){
+if (['#about-us', '#works', '#about', '#contact'].includes(location.hash)){
   loader?.remove();
   document.body.classList.add('ready');
   const wantContact = location.hash === '#contact';
   requestAnimationFrame(() => {
     if (wantContact) setTimeout(() => openModal(), 400);
-    const el = $(location.hash === '#about' ? '#about' : '#works');
+    const el = $(location.hash === '#about-us' ? '#about-us' : location.hash === '#about' ? '#about' : '#works');
     if (el) window.scrollTo(0, el.getBoundingClientRect().top + pageYOffset);
     dispatchEvent(new Event('intro:ready'));
   });
@@ -3052,23 +3223,48 @@ if (['#works', '#about', '#contact'].includes(location.hash)){
   } catch (e) { bailOut(); }
 }
 
-/* ---------- Clean routes: the address bar reads /home, /work or /my-story as you move through the page ---------- */
+/* ---------- Clean routes & About Us reveal as you move through the page ---------- */
 (() => {
+  const aboutUsSec = document.getElementById('about-us');
+  if (aboutUsSec) {
+    if ('IntersectionObserver' in window && !reduced) {
+      const aIo = new IntersectionObserver(es => {
+        if (es.some(e => e.isIntersecting)) {
+          aboutUsSec.classList.add('is-in');
+          aIo.disconnect();
+        }
+      }, { threshold: 0.14 });
+      aIo.observe(aboutUsSec);
+    } else {
+      aboutUsSec.classList.add('is-in');
+    }
+  }
   if (!true || location.protocol === 'file:') return;
   const dir = location.pathname.replace(/[^/]*$/, '');            // where the site lives (root or a subfolder)
-  const ROUTE = { home: 'home', works: 'work', about: 'my-story' };
+  const ROUTE = { home: 'home', 'about-us': 'about-us', works: 'work', about: 'my-story' };
   let cur = '';
+  const syncNav = name => {
+    document.querySelectorAll('.nav button[data-go]').forEach(b => {
+      if (b.dataset.go === name) b.setAttribute('aria-current', 'page');
+      else b.removeAttribute('aria-current');
+    });
+  };
   const set = name => {
+    syncNav(name);
     if (name === cur || (history.state && history.state.wall)) return;   // never while a door's page is open
     cur = name;
     try { history.replaceState(history.state, '', dir + ROUTE[name]); } catch (e) {}
   };
-  const first = location.hash === '#about' ? 'about' : location.hash === '#works' ? 'works' : 'home';
+  const first = location.hash === '#about-us' ? 'about-us' : location.hash === '#about' ? 'about' : location.hash === '#works' ? 'works' : 'home';
   addEventListener('intro:ready', () => {
     set(first);
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) set(e.target.id === 'works' ? 'works' : e.target.id === 'about' ? 'about' : 'home'); }),
-      { rootMargin: '-45% 0px -45% 0px' });
-    ['home', 'works', 'about'].forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) {
+        const id = e.target.id;
+        set(id === 'about-us' ? 'about-us' : id === 'works' ? 'works' : id === 'about' ? 'about' : 'home');
+      }
+    }), { rootMargin: '-42% 0px -42% 0px' });
+    ['home', 'about-us', 'works', 'about'].forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
   }, { once: true });
 })();
 
