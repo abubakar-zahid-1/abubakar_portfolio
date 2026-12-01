@@ -3180,13 +3180,17 @@ const toggleMode = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
 const loader = $('#loader');
 // back from a door's page (#works): skip the intro and stand in front of the doors again
 // (#about and #contact come from the links in a room's navbar and footer)
-if (['#about-us', '#works', '#about', '#contact'].includes(location.hash)){
+const _pSlug = location.pathname.replace(/\/+$/, '').split('/').pop();
+const _entryTarget = ['#about-us', '#works', '#about', '#contact'].includes(location.hash)
+  ? location.hash
+  : (_pSlug === 'about-us' ? '#about-us' : _pSlug === 'work' ? '#works' : _pSlug === 'my-story' ? '#about' : '');
+if (_entryTarget){
   loader?.remove();
   document.body.classList.add('ready');
-  const wantContact = location.hash === '#contact';
+  const wantContact = _entryTarget === '#contact';
   requestAnimationFrame(() => {
     if (wantContact) setTimeout(() => openModal(), 400);
-    const el = $(location.hash === '#about-us' ? '#about-us' : location.hash === '#about' ? '#about' : '#works');
+    const el = $(_entryTarget === '#about-us' ? '#about-us' : _entryTarget === '#about' ? '#about' : '#works');
     if (el) window.scrollTo(0, el.getBoundingClientRect().top + pageYOffset);
     dispatchEvent(new Event('intro:ready'));
   });
