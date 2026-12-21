@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>No-Code n8n &amp; HubSpot AI Pipeline — Abubakar Z.</title>
+  <meta name="description" content="No-Code 4-workflow production AI automation built with n8n Cloud, HubSpot CRM, Slack approvals, and Gmail — turning inbound leads into researched, scored deals in 40-46 seconds." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231A1818'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' fill='%23FBFAF8'%3EA%3C/text%3E%3C/svg%3E" />
+  <script>
+    if (/[?&]embed\b/.test(location.search)) document.documentElement.classList.add('embed');
+    try { if (localStorage.getItem('az-theme-mode') === 'dark') document.documentElement.setAttribute('data-mode', 'dark'); } catch (e) {}
+  </script>
+  <link rel="preload" href="../fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/room-stack.css" />
+  <style>
+    /* n8n Coral + HubSpot Amber No-Code Accent Tuning */
+    :root {
+      --accent: #D63A59;
+      --accent-soft: rgba(214, 58, 89, 0.11);
+      --n8n: #EA4B71;
+      --hubspot: #FF7A59;
+      --slack: #36C5F0;
+    }
+    html[data-mode="dark"] {
+      --accent: #FF6D7A;
+      --accent-soft: rgba(255, 109, 122, 0.15);
+    }
+
+    .nc-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(234, 75, 113, 0.14), rgba(255, 122, 89, 0.14));
+      border: 1px solid rgba(234, 75, 113, 0.35);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--fg);
+      margin-bottom: 10px;
+    }
+    .nc-banner i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--n8n);
+      box-shadow: 0 0 0 3px rgba(234, 75, 113, 0.25);
+    }
+
+    /* Play overlay on Video Thumbnail */
+    .vid-wrap { position: relative; width: 100%; height: 100%; background: #05070E; }
+    .vid-play-ov {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 16px;
+      background: linear-gradient(180deg, rgba(5,7,14,0.02) 45%, rgba(5,7,14,0.72) 100%);
+      transition: opacity 0.25s ease;
+    }
+    .vid-wrap.is-playing .vid-play-ov {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .vid-play-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #EA4B71, #FF7A59);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      transition: transform 0.2s var(--e-out), filter 0.2s ease;
+    }
+    .vid-play-btn:hover { transform: scale(1.04); filter: brightness(1.07); }
+    .vid-play-btn svg { width: 14px; height: 14px; fill: currentColor; }
+
+    /* Interactive Panel Switching inside 3D Screens */
+    .scr-view { display: none; flex-direction: column; gap: 7px; flex: 1; min-height: 0; }
+    .scr-view.is-active { display: flex; }
+
+    /* n8n Visual Node Editor Canvas inside Monitor */
+    .n8n-canvas {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      border-radius: 8px;
+      background:
+        radial-gradient(rgba(255,255,255,0.12) 1px, transparent 1px),
+        #0A0F1A;
+      background-size: 16px 16px;
+      border: 1px solid rgba(255,255,255,0.09);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .n8n-wires {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.65;
+    }
+    .n8n-wire {
+      fill: none;
+      stroke: #EA4B71;
+      stroke-width: 1.8;
+      stroke-dasharray: 5 4;
+      animation: scrFlowX 2.4s linear infinite;
+    }
+    .n8n-wire.is-hub { stroke: #FF7A59; }
+    .n8n-wire.is-ok { stroke: #34D399; }
+
+    .n8n-row {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .n8n-node {
+      padding: 7px 8px;
+      border-radius: 9px;
+      background: rgba(19, 25, 39, 0.94);
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+      position: relative;
+    }
+    .n8n-node.is-coral { border-color: rgba(234, 75, 113, 0.58); }
+    .n8n-node.is-hub { border-color: rgba(255, 122, 89, 0.58); }
+    .n8n-node.is-green { border-color: rgba(52, 211, 153, 0.52); }
+    .n8n-node__k { font-size: 7.5px; text-transform: uppercase; letter-spacing: 0.08em; color: #94A3B8; display: flex; justify-content: space-between; align-items: center; }
+    .n8n-node__v { font-size: 10px; font-weight: 700; color: #F8FAFC; margin-top: 2px; line-height: 1.25; }
+    .n8n-node__sub { font-size: 8.5px; color: #94A3B8; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .n8n-dot { width: 6px; height: 6px; border-radius: 50%; background: #34D399; box-shadow: 0 0 8px #34D399; }
+
+    /* Tier / Pipeline Table Rows */
+    .wf-tier {
+      padding: 7px 9px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.09);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .wf-tier__top { display: flex; justify-content: space-between; align-items: center; font-size: 10px; font-weight: 700; }
+    .wf-tier__desc { font-size: 9px; color: #CBD5E1; line-height: 1.35; }
+    .pill-hot { font-size: 8.5px; padding: 2px 7px; border-radius: 999px; background: rgba(234,75,113,0.22); color: #FDA4AF; }
+    .pill-warm { font-size: 8.5px; padding: 2px 7px; border-radius: 999px; background: rgba(251,191,36,0.18); color: #FDE68A; }
+    .pill-arch { font-size: 8.5px; padding: 2px 7px; border-radius: 999px; background: rgba(148,163,184,0.18); color: #CBD5E1; }
+
+    /* Compare Grid (Before vs After) */
+    .cmp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; flex: 1; min-height: 0; }
+    .cmp-col { padding: 8px 9px; border-radius: 8px; background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 5px; }
+    .cmp-col.is-win { background: rgba(16, 185, 129, 0.08); border-color: rgba(52, 211, 153, 0.3); }
+    .cmp-h { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #94A3B8; }
+    .cmp-col.is-win .cmp-h { color: #6EE7B7; }
+    .cmp-li { font-size: 9px; line-height: 1.35; color: #CBD5E1; }
+
+    /* Log Rows for 1B/1C/1D */
+    .log-row { display: grid; grid-template-columns: 1.2fr 1.6fr 0.8fr; gap: 6px; align-items: center; padding: 6px 8px; border-radius: 7px; background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.07); font-size: 9px; }
+    .log-tag { font-size: 8px; font-weight: 700; text-align: center; padding: 2px 6px; border-radius: 999px; background: rgba(52,211,153,0.16); color: #6EE7B7; }
+    .log-tag.is-warn { background: rgba(251,191,36,0.18); color: #FDE68A; }
+    .log-tag.is-mute { background: rgba(148,163,184,0.18); color: #CBD5E1; }
+    .log-tag.is-err { background: rgba(234,75,113,0.22); color: #FDA4AF; }
+
+    /* 3D Phone Slack + Gmail Interactive Card */
+    .slk-app { width: 100%; height: 100%; display: flex; flex-direction: column; padding: 26px 10px 10px; gap: 7px; background: #0B1120; color: #F1F5F9; overflow: hidden; }
+    .slk-hdr { display: flex; justify-content: space-between; align-items: center; padding-bottom: 5px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .slk-hdr b { font-size: 10.5px; }
+    .slk-hdr span { font-size: 8px; padding: 2px 6px; border-radius: 999px; background: rgba(54,197,240,0.18); color: #7DD3FC; font-weight: 700; }
+    .slk-card { padding: 8px 9px; border-radius: 10px; background: rgba(255,255,255,0.055); border: 1px solid rgba(255,255,255,0.1); display: flex; flex-direction: column; gap: 4px; }
+    .slk-title { font-size: 9.5px; font-weight: 700; color: #F8FAFC; }
+    .slk-meta { font-size: 8px; color: #94A3B8; line-height: 1.35; }
+    .slk-draft { padding: 6px 7px; border-radius: 7px; background: rgba(255,255,255,0.04); border-left: 2px solid #EA4B71; font-size: 8px; color: #CBD5E1; line-height: 1.35; }
+    .slk-btn { margin-top: 3px; width: 100%; padding: 6px 8px; border-radius: 7px; background: #10B981; color: #052E16; font-size: 9px; font-weight: 800; text-align: center; transition: transform 0.15s ease, filter 0.15s ease; }
+    .slk-btn:hover { filter: brightness(1.06); }
+    .slk-btn.is-sent { background: rgba(52,211,153,0.18); color: #6EE7B7; border: 1px solid rgba(52,211,153,0.35); }
+
+    /* Impact + Stack Matrix */
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+    .kpi-box { padding: 8px 10px; border-radius: 8px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09); }
+    .kpi-k { font-size: 8px; text-transform: uppercase; letter-spacing: 0.08em; color: #94A3B8; }
+    .kpi-v { font-size: 13px; font-weight: 800; color: #F8FAFC; margin-top: 2px; }
+    .kpi-s { font-size: 8.5px; color: #6EE7B7; margin-top: 1px; }
+    .swap-row { display: grid; grid-template-columns: 1fr auto 1.25fr; gap: 7px; align-items: center; padding: 6px 9px; border-radius: 7px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); font-size: 9.5px; }
+    .swap-row b { color: #F8FAFC; }
+    .swap-row small { color: #94A3B8; font-size: 8.5px; }
+    .swap-row span { color: #FDA4AF; font-weight: 600; text-align: right; font-size: 9px; }
+
+    /* Structured Problem/Impact Lists inside Left Pane */
+    .wf-subh {
+      margin: 14px 0 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .wf-impact {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      width: 100%;
+      margin-top: 12px;
+    }
+    .wf-imp-card {
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--card-line);
+    }
+    .wf-imp-card b { display: block; font-size: 13px; font-weight: 800; color: var(--fg); line-height: 1.2; }
+    .wf-imp-card span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; line-height: 1.3; }
+
+    @media (max-width: 639.98px) {
+      .n8n-row { grid-template-columns: 1fr 1fr; }
+      .cmp-grid { grid-template-columns: 1fr; }
+      .wf-impact { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body data-room="n8n-pipeline">
+  <div id="roomNavMount"></div>
+
+  <main>
+    <!-- Hero / First View Banner — 100% No-Code n8n & HubSpot Positioning -->
+    <section class="wrap intro">
+      <div>
+        <div class="nc-banner"><i aria-hidden="true"></i><span>No-Code Automation Workflow · Zero Manual Coding · n8n Cloud + HubSpot</span></div>
+        <p class="intro__eyebrow">07 / No-Code n8n + HubSpot Revenue Engine</p>
+        <h1 class="intro__h1"><em>No-Code</em> AI Speed-to-Lead, CRM Enrichment &amp; 24/7 Pipeline</h1>
+        <p class="intro__sub">Built a 4-workflow production AI automation system that turns raw inbound leads into researched, ICP-scored HubSpot contacts, priority deals, and Slack-approved personalized emails in 40–46 seconds while eliminating manual research and CRM data entry. Even when paid ads are off, it monitors Reddit every 2 hours for active buyers and automatically re-engages inactive HubSpot contacts every 60 days. Fully customizable to your stack — attach Google Sheets, swap Slack for WhatsApp, or add any custom integration on request.</p>
+      </div>
+      <div class="intro__side">
+        <span class="intro__meta-label">No-Code Visual Stack (100% Plug &amp; Play)</span>
+        <div class="intro__pills">
+          <span class="intro__pill">No-Code Workflow</span>
+          <span class="intro__pill">n8n Cloud</span>
+          <span class="intro__pill">HubSpot CRM</span>
+          <span class="intro__pill">Slack Approvals</span>
+          <span class="intro__pill">Gmail Drafts</span>
+          <span class="intro__pill">OpenAI + Claude</span>
+        </div>
+        <a class="intro__action" href="../#contact-footer" data-nav="contact">Customize This No-Code System →</a>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="stack">
+
+        <!-- Window 01: Live Video Walkthrough with Uploaded Thumbnail Poster -->
+        <article class="card">
+          <div class="card__in">
+            <div class="card__info">
+              <div class="card__win"><span class="card__win-dots"><i></i><i></i><i></i></span>Window 01 · Video Demo &amp; Thumbnail</div>
+              <h2 class="card__h">AI Speed-to-Lead, CRM Enrichment &amp; 24/7 Organic Pipeline Engine</h2>
+              <p class="card__p">Engineered completely inside <strong>n8n Cloud</strong> using visual no-code workflows integrated directly with <strong>HubSpot CRM, Slack, Gmail, Firecrawl, Brave Search, OpenAI, and Anthropic Claude</strong> — with strict human-in-the-loop approvals so zero blind AI emails ever go out.</p>
+              <ul class="card__points">
+                <li><strong>40–46 Seconds Full Flow:</strong> Webhook/form capture → live website research → JSON 0–100 ICP score → HubSpot Contact &amp; Deal → Slack 1-click approval.</li>
+                <li><strong>24/7 Organic + Reactivation:</strong> Scans Reddit every 2 hours (12 scans/day) for active buyers and re-engages inactive 60+ day HubSpot leads automatically.</li>
+                <li><strong>Zero Coding Required for Ops Teams:</strong> Visual node architecture, dedicated Error Guard logging, and instant swap support for WhatsApp, Google Sheets, or GoHighLevel.</li>
+              </ul>
+              <div class="tags">
+                <span class="tag">No-Code n8n Cloud</span>
+                <span class="tag">HubSpot CRM</span>
+                <span class="tag">Slack Human-in-the-Loop</span>
+                <span class="tag">4-Workflow System</span>
+              </div>
+              <div class="card__btns">
+                <button class="btn" type="button" data-play-n8n>▶ Watch Video Walkthrough</button>
+                <a class="btn btn--ghost" href="../#contact-footer" data-nav="contact">Book Similar Workflow →</a>
+              </div>
+            </div>
+            <div class="stage" data-scr-scope>
+              <div class="mon">
+                <div class="mon__body">
+                  <div class="mon__screen is-video">
+                    <div class="vid-wrap" id="n8nVidWrap">
+                      <video
+                        id="n8nDemoVid"
+                        class="mon__vid"
+                        controls
+                        playsinline
+                        preload="metadata"
+                        poster="../assets/video/n8n-hubspot-pipeline-poster.jpg"
+                        data-poster-first="1"
+                        data-user-paused="1"
+                        aria-label="No-Code n8n and HubSpot 4-Workflow AI Automation walkthrough video (1m 53s)"
+                      >
+                        <source src="../assets/video/n8n-hubspot-pipeline-demo.mp4" type="video/mp4" />
+                      </video>
+                      <div class="vid-play-ov">
+                        <button class="vid-play-btn" type="button" id="n8nPosterPlay" aria-label="Play workflow walkthrough video with audio">
+                          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                          <span>Play Walkthrough (1:53)</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="mon__neck" aria-hidden="true"></div>
+                <div class="mon__foot" aria-hidden="true"></div>
+              </div>
+              <div class="scr-dock">
+                <span class="scr-pill"><i class="dot"></i>n8n + HubSpot Walkthrough (1m 53s)</span>
+                <div class="scr-tabs">
+                  <button class="scr-tab" type="button" data-vid-toggle="play" aria-pressed="false">Resume</button>
+                  <button class="scr-tab is-on" type="button" data-vid-toggle="mute" aria-pressed="true">Voice &amp; Music: On</button>
+                  <button class="scr-tab" type="button" id="n8nResetPoster">Thumbnail</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Window 02: Real-World Problem vs. Workflow 1A Inbound Speed-to-Lead -->
+        <article class="card flip">
+          <div class="card__in">
+            <div class="card__info">
+              <div class="card__win"><span class="card__win-dots"><i></i><i></i><i></i></span>Window 02 · Workflow 1A (40–46s)</div>
+              <h2 class="card__h">The Real-World Problem vs. 40–46s No-Code Speed-to-Lead</h2>
+              <p class="card__p">Sales teams and agency founders lose <strong>10–20 hours every week</strong> replying too late while high-ticket leads leave, manually researching company websites, copy-pasting HubSpot records, ignoring past CRM leads, and running fragile automations with zero failure alerts.</p>
+              <p class="wf-subh">1A — Inbound Speed-to-Lead Engine (40–46s Full Flow)</p>
+              <ul class="card__points">
+                <li><strong>Validated Intake (HTTP 202 / 400):</strong> Captures leads from a live intake form or Tally / Typeform / Meta Lead Ads webhook and blocks duplicates automatically.</li>
+                <li><strong>Live Enrichment &amp; JSON ICP Score:</strong> Scrapes prospect websites (<strong>Firecrawl + Brave Search fallback</strong>) and scores 0–100 via <strong>OpenAI + Claude JSON schema auto-fixer</strong>.</li>
+                <li><strong>HubSpot Sync &amp; 3-Tier Routing:</strong> <strong>Tier 1 Hot (75+)</strong> pushes Contact + Deal to HubSpot + executive Slack preview synced to Gmail Draft (1-click <em>Approve &amp; Continue</em>); <strong>Tier 2 Warm (45–74)</strong> stages Gmail Draft + quiet Slack digest; <strong>Tier 3</strong> archives silently.</li>
+              </ul>
+              <div class="tags">
+                <span class="tag">Webhooks HTTP 202/400</span>
+                <span class="tag">Firecrawl + Brave</span>
+                <span class="tag">Claude JSON Auto-Fixer</span>
+                <span class="tag">HubSpot Deal Sync</span>
+              </div>
+            </div>
+            <div class="stage" data-tab-scope>
+              <div class="mon">
+                <div class="mon__body">
+                  <div class="mon__screen">
+                    <div class="scr-app">
+                      <div class="scr-bar">
+                        <div class="scr-dots"><span></span><span></span><span></span></div>
+                        <div class="scr-url">n8n.cloud — workflow_1a_inbound_speed_to_lead</div>
+                        <span class="scr-badge">No-Code Active</span>
+                      </div>
+                      <div class="scr-body">
+                        <!-- Panel 1: n8n Node Graph -->
+                        <div class="scr-view is-active" data-tab-panel="nodes">
+                          <div class="n8n-canvas">
+                            <svg class="n8n-wires" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
+                              <path class="n8n-wire" d="M 66 42 C 110 42, 110 42, 150 42" />
+                              <path class="n8n-wire is-hub" d="M 250 42 C 290 42, 290 42, 334 42" />
+                              <path class="n8n-wire is-ok" d="M 334 65 C 260 95, 140 95, 66 135" />
+                              <path class="n8n-wire" d="M 110 155 C 145 155, 150 155, 180 155" />
+                              <path class="n8n-wire is-hub" d="M 260 155 C 285 155, 295 155, 325 155" />
+                            </svg>
+                            <div class="n8n-row">
+                              <div class="n8n-node is-coral">
+                                <div class="n8n-node__k"><span>Trigger Node</span><span class="n8n-dot"></span></div>
+                                <div class="n8n-node__v">Webhook / Form</div>
+                                <div class="n8n-node__sub">Tally · Meta · 202 OK</div>
+                              </div>
+                              <div class="n8n-node is-coral">
+                                <div class="n8n-node__k"><span>Scrape Node</span><span class="n8n-dot"></span></div>
+                                <div class="n8n-node__v">Firecrawl + Brave</div>
+                                <div class="n8n-node__sub">Live site fact-check</div>
+                              </div>
+                              <div class="n8n-node is-coral">
+                                <div class="n8n-node__k"><span>LLM Scorer</span><span class="n8n-dot"></span></div>
+                                <div class="n8n-node__v">OpenAI + Claude</div>
+                                <div class="n8n-node__sub">JSON 0–100 ICP Fit</div>
+                              </div>
+                            </div>
+                            <div class="n8n-row">
+                              <div class="n8n-node is-hub">
+                                <div class="n8n-node__k"><span>CRM Sync</span><span class="n8n-dot"></span></div>
+                                <div class="n8n-node__v">HubSpot Contact</div>
+                                <div class="n8n-node__sub">+ Deal Created (42s)</div>
+                              </div>
+                              <div class="n8n-node is-green">
+                                <div class="n8n-node__k"><span>Draft Engine</span><span class="n8n-dot"></span></div>
+                                <div class="n8n-node__v">Gmail Draft Sync</div>
+                                <div class="n8n-node__sub">Zero blind AI sends</div>
+                              </div>
+                              <div class="n8n-node is-green">
+                                <div class="n8n-node__k"><span>Approval Gate</span><span class="n8n-dot"></span></div>
+                                <div class="n8n-node__v">Slack 1-Click Send</div>
+                                <div class="n8n-node__sub">Approve &amp; Continue</div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <!-- Panel 2: Tier Routing -->
+                        <div class="scr-view" data-tab-panel="tiers">
+                          <div class="wf-tier">
+                            <div class="wf-tier__top"><span>Tier 1 · Hot Priority Lead</span><span class="pill-hot">ICP Score 75–100</span></div>
+                            <div class="wf-tier__desc">HubSpot Contact + Deal + Slack Executive Brief + synced Gmail Draft → 1-click <strong>Approve &amp; Continue</strong> dispatches email immediately.</div>
+                          </div>
+                          <div class="wf-tier">
+                            <div class="wf-tier__top"><span>Tier 2 · Warm Nurture</span><span class="pill-warm">ICP Score 45–74</span></div>
+                            <div class="wf-tier__desc">Stages personalized nurture draft in Gmail Drafts + sends quiet summary digest to Slack so sales closers stay focused on hot buyers.</div>
+                          </div>
+                          <div class="wf-tier">
+                            <div class="wf-tier__top"><span>Tier 3 · Unqualified / Spam</span><span class="pill-arch">Archived Silently</span></div>
+                            <div class="wf-tier__desc">Logged cleanly without polluting active HubSpot pipeline stages or interrupting closers.</div>
+                          </div>
+                        </div>
+                        <!-- Panel 3: Problem vs Solution -->
+                        <div class="scr-view" data-tab-panel="compare">
+                          <div class="cmp-grid">
+                            <div class="cmp-col">
+                              <div class="cmp-h">Before · Manual Hustle</div>
+                              <div class="cmp-li">• Reply hours late — hot buyers hire competitors</div>
+                              <div class="cmp-li">• 10–20 hrs/wk opening tabs &amp; verifying emails</div>
+                              <div class="cmp-li">• Copy-pasting lead fields into HubSpot manually</div>
+                              <div class="cmp-li">• Dormant CRM &amp; fragile silent API breaks</div>
+                            </div>
+                            <div class="cmp-col is-win">
+                              <div class="cmp-h">After · No-Code n8n</div>
+                              <div class="cmp-li">• Enriched, scored &amp; Slack-ready in <strong>40–46s</strong></div>
+                              <div class="cmp-li">• Automatic live site + identity verification</div>
+                              <div class="cmp-li">• Auto HubSpot Contact, Deal &amp; Gmail Draft</div>
+                              <div class="cmp-li">• 24/7 Reddit radar + 60d revive + Error Guard</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="mon__neck" aria-hidden="true"></div>
+                <div class="mon__foot" aria-hidden="true"></div>
+              </div>
+              <div class="scr-dock">
+                <div class="scr-tabs">
+                  <button class="scr-tab is-on" type="button" data-tab-btn="nodes" aria-pressed="true">Visual n8n Nodes</button>
+                  <button class="scr-tab" type="button" data-tab-btn="tiers" aria-pressed="false">3-Tier Routing</button>
+                  <button class="scr-tab" type="button" data-tab-btn="compare" aria-pressed="false">Before vs After</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Window 03: Workflows 1B, 1C, 1D -->
+        <article class="card">
+          <div class="card__in">
+            <div class="card__info">
+              <div class="card__win"><span class="card__win-dots"><i></i><i></i><i></i></span>Window 03 · Workflows 1B, 1C &amp; 1D</div>
+              <h2 class="card__h">24/7 Reddit Intent Radar, 60-Day CRM Warm-Up &amp; Error Guard</h2>
+              <p class="card__p">Even when paid ads are turned off, three companion no-code n8n workflows continuously generate organic buying intent, revive quiet HubSpot pipeline, and protect production reliability.</p>
+              <ul class="card__points">
+                <li><strong>1B — Reddit Buying-Intent Radar (Every 2h):</strong> 12 scans/day across business subreddits, filters vendor/self-promo noise, scores intent 1–10, and queues high-intent (<strong>≥ 7/10</strong>) value-first draft replies in Slack for human posting.</li>
+                <li><strong>1C — Cold CRM Lead Warm-Up (Every 60d):</strong> Audits HubSpot contacts inactive 60+ days, skips recently contacted leads, researches fresh company news triggers, and prepares Slack-approved check-in emails with zero extra ad spend.</li>
+                <li><strong>1D — Global Production Error Guard:</strong> Links every workflow to a dedicated Error Trigger that logs failures in <code>workflowErrorAuditLog</code> and fires instant Slack + Gmail incident alerts.</li>
+              </ul>
+              <div class="tags">
+                <span class="tag">12 Reddit Scans / Day</span>
+                <span class="tag">60-Day HubSpot Revival</span>
+                <span class="tag">workflowErrorAuditLog</span>
+                <span class="tag">Zero Silent Failures</span>
+              </div>
+            </div>
+            <div class="stage" data-tab-scope>
+              <div class="mon">
+                <div class="mon__body">
+                  <div class="mon__screen">
+                    <div class="scr-app">
+                      <div class="scr-bar">
+                        <div class="scr-dots"><span></span><span></span><span></span></div>
+                        <div class="scr-url">n8n.cloud — always_on_workflows (1B · 1C · 1D)</div>
+                        <span class="scr-badge">3 Daemons Live</span>
+                      </div>
+                      <div class="scr-body">
+                        <div class="scr-view is-active" data-tab-panel="reddit">
+                          <div class="log-row"><span><b>r/n8n &amp; r/salesops</b><br/><small style="color:#94A3B8">Scan #08 · 2h cycle</small></span><span>"Looking for HubSpot + lead enrichment agency help"</span><span class="log-tag">9/10 -> Slack</span></div>
+                          <div class="log-row"><span><b>r/Entrepreneur</b><br/><small style="color:#94A3B8">Scan #08 · 2h cycle</small></span><span>"Need speed-to-lead webhook + Gmail draft sync"</span><span class="log-tag">8/10 -> Slack</span></div>
+                          <div class="log-row"><span><b>r/SaaS Promo</b><br/><small style="color:#94A3B8">Noise / Vendor post</small></span><span>Self-promotion template thread detected by LLM</span><span class="log-tag is-mute">1/10 Filtered</span></div>
+                          <div class="log-row"><span><b>r/smallbusiness</b><br/><small style="color:#94A3B8">Scan #07 · 2h cycle</small></span><span>"Can n8n score form leads automatically?"</span><span class="log-tag">7/10 -> Slack</span></div>
+                        </div>
+                        <div class="scr-view" data-tab-panel="crm60">
+                          <div class="log-row"><span><b>Northstar Logistics</b><br/><small style="color:#94A3B8">Inactive 64 days</small></span><span>Trigger: New regional warehouse expansion</span><span class="log-tag">Check-in Staged</span></div>
+                          <div class="log-row"><span><b>Harbor Care Group</b><br/><small style="color:#94A3B8">Inactive 71 days</small></span><span>Skipped cooldown? No · Fresh trigger found</span><span class="log-tag">Slack Approval</span></div>
+                          <div class="log-row"><span><b>Apex FinOps</b><br/><small style="color:#94A3B8">Contacted 18d ago</small></span><span>Recently touched guard active — skipped cleanly</span><span class="log-tag is-warn">Skipped Safe</span></div>
+                        </div>
+                        <div class="scr-view" data-tab-panel="errguard">
+                          <div class="log-row"><span><b>Error Trigger (1D)</b><br/><small style="color:#94A3B8">workflowErrorAuditLog</small></span><span>All 4 n8n workflows bound to global Error Trigger</span><span class="log-tag">0 Open Errors</span></div>
+                          <div class="log-row"><span><b>Primary Scrape Timeout</b><br/><small style="color:#94A3B8">Auto-Recovery Test</small></span><span>Firecrawl timeout → Brave Search fallback succeeded</span><span class="log-tag is-warn">Fallback OK</span></div>
+                          <div class="log-row"><span><b>Alert Routing</b><br/><small style="color:#94A3B8">Instant Incident Ops</small></span><span>Slack #automation-alerts + Gmail trace payload</span><span class="log-tag is-err">Alert Armed</span></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="mon__neck" aria-hidden="true"></div>
+                <div class="mon__foot" aria-hidden="true"></div>
+              </div>
+              <div class="scr-dock">
+                <div class="scr-tabs">
+                  <button class="scr-tab is-on" type="button" data-tab-btn="reddit" aria-pressed="true">1B · Reddit 2h</button>
+                  <button class="scr-tab" type="button" data-tab-btn="crm60" aria-pressed="false">1C · 60d Warm-Up</button>
+                  <button class="scr-tab" type="button" data-tab-btn="errguard" aria-pressed="false">1D · Error Guard</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Window 04: Real-World Verification Highlights + Interactive 3D Slack Phone -->
+        <article class="card flip">
+          <div class="card__in">
+            <div class="card__info">
+              <div class="card__win"><span class="card__win-dots"><i></i><i></i><i></i></span>Window 04 · Live Verification Proof</div>
+              <h2 class="card__h">Proven Live Fact-Checking, Tier-1 Dispatch &amp; Noise Blocking</h2>
+              <p class="card__p">Tested end-to-end against live websites, real HubSpot deals, Slack interactive blocks, and Gmail drafts — proving safe AI judgement before a single email reaches a buyer.</p>
+              <ul class="card__points">
+                <li><strong>Live Fact-Checking &amp; Identity Guardrail:</strong> Caught a mismatch between submitted form name/role and live organization leadership, downgraded Tier 1 → <strong>Tier 2 (65/100 Warm Nurture)</strong>, and added healthcare privacy escalation rules automatically.</li>
+                <li><strong>Full End-to-End Tier-1 Execution:</strong> Verified live website scrape, enrichment, <strong>83/100 Hot ICP score</strong>, HubSpot Contact &amp; Deal creation, Slack one-click approval, and live Gmail send.</li>
+                <li><strong>Noise Filtering Proven Live:</strong> Live Reddit scans scored off-topic vendor threads at <strong>1/10 (Noise / Self-Promo)</strong> and suppressed them before hitting Slack.</li>
+              </ul>
+              <div class="tags">
+                <span class="tag">83/100 Tier-1 Verified</span>
+                <span class="tag">65/100 Fact-Checked</span>
+                <span class="tag">1/10 Noise Suppressed</span>
+                <span class="tag">Human-Approved Only</span>
+              </div>
+            </div>
+            <div class="stage" data-tab-scope>
+              <div class="phone">
+                <div class="phone__body">
+                  <span class="phone__btn phone__btn--p"></span>
+                  <span class="phone__btn phone__btn--v1"></span>
+                  <span class="phone__btn phone__btn--v2"></span>
+                  <div class="phone__screen">
+                    <div class="island" aria-hidden="true"></div>
+                    <div class="sbar" aria-hidden="true"><span>42s</span><span>SLACK</span></div>
+                    <div class="slk-app">
+                      <div class="slk-hdr">
+                        <b>#sales-approvals</b>
+                        <span>n8n Bot</span>
+                      </div>
+                      <div class="scr-view is-active" data-tab-panel="t1">
+                        <div class="slk-card">
+                          <div class="slk-title">Tier 1 Hot · Score 83/100</div>
+                          <div class="slk-meta">Verified site leadership match · HubSpot Contact + Priority Deal synced</div>
+                        </div>
+                        <div class="slk-card">
+                          <div class="slk-meta"><b>Synced Gmail Draft Preview:</b></div>
+                          <div class="slk-draft">"Hi Alex — reviewed your current intake workflow on your site. Built an exact n8n + HubSpot flow saving 15 hrs/wk..."</div>
+                          <button class="slk-btn" type="button" data-slk-approve>✓ Approve &amp; Continue (Gmail)</button>
+                        </div>
+                      </div>
+                      <div class="scr-view" data-tab-panel="t2">
+                        <div class="slk-card">
+                          <div class="slk-title">Fact-Check Alert · 65/100</div>
+                          <div class="slk-meta">Submitted role didn't match live site leadership → downgraded Tier 1 to Tier 2 Warm Nurture.</div>
+                        </div>
+                        <div class="slk-card">
+                          <div class="slk-meta"><b>Healthcare Privacy Flag:</b></div>
+                          <div class="slk-draft">Escalation &amp; HIPAA compliance guardrail added automatically to Gmail Drafts (quiet digest mode).</div>
+                        </div>
+                      </div>
+                      <div class="scr-view" data-tab-panel="t3">
+                        <div class="slk-card">
+                          <div class="slk-title">Reddit Noise · 1/10 Blocked</div>
+                          <div class="slk-meta">Live 2h Radar flagged self-promo vendor post in thread scan.</div>
+                        </div>
+                        <div class="slk-card">
+                          <div class="slk-meta"><b>Decision:</b></div>
+                          <div class="slk-draft">Auto-archived silently before Slack notification. Zero noisy pings sent to team.</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="scr-dock">
+                <div class="scr-tabs">
+                  <button class="scr-tab is-on" type="button" data-tab-btn="t1" aria-pressed="true">83/100 Tier 1</button>
+                  <button class="scr-tab" type="button" data-tab-btn="t2" aria-pressed="false">65/100 Check</button>
+                  <button class="scr-tab" type="button" data-tab-btn="t3" aria-pressed="false">1/10 Filtered</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Window 05: Business Impact, Stack Swaps & Complete Tech Stack -->
+        <article class="card">
+          <div class="card__in">
+            <div class="card__info">
+              <div class="card__win"><span class="card__win-dots"><i></i><i></i><i></i></span>Window 05 · Impact &amp; Custom Stack</div>
+              <h2 class="card__h">100% Customizable to Your Stack — Built to Deliver Real ROI</h2>
+              <p class="card__p">Every business runs different tools, so this entire no-code n8n engine swaps integrations cleanly with zero friction — keeping the exact same 40–46 second SLA and human-approval guarantees.</p>
+              <div class="wf-impact">
+                <div class="wf-imp-card"><b>Hours → 40–46s</b><span>Inbound Lead Response Time</span></div>
+                <div class="wf-imp-card"><b>10–20 hrs / wk</b><span>Manual Research &amp; CRM Saved</span></div>
+                <div class="wf-imp-card"><b>24/7 + 60d Pipeline</b><span>Inbound + Reddit 2h + CRM Revive</span></div>
+                <div class="wf-imp-card"><b>100% Human-Safe</b><span>Slack Approve before Gmail Sends</span></div>
+              </div>
+              <p class="wf-subh">Tailored Tool Swaps On Request</p>
+              <ul class="card__points">
+                <li><strong>Reporting Logs:</strong> Attach <strong>Google Sheets, Airtable, or Notion</strong> alongside n8n Data Tables.</li>
+                <li><strong>Approval Channel:</strong> Swap <strong>Slack</strong> cleanly for <strong>WhatsApp, Telegram, Discord, or Microsoft Teams</strong>.</li>
+                <li><strong>CRM &amp; Mail Swap:</strong> Adapt HubSpot/Gmail seamlessly for <strong>GoHighLevel, Pipedrive, Salesforce, or Outlook</strong>.</li>
+              </ul>
+              <div class="tags">
+                <span class="tag">n8n Cloud</span>
+                <span class="tag">HubSpot CRM</span>
+                <span class="tag">Slack</span>
+                <span class="tag">Gmail</span>
+                <span class="tag">Firecrawl</span>
+                <span class="tag">Brave Search</span>
+                <span class="tag">OpenAI</span>
+                <span class="tag">Claude JSON Auto-Fixer</span>
+                <span class="tag">n8n Data Tables</span>
+                <span class="tag">REST Webhooks</span>
+              </div>
+              <div class="card__btns">
+                <a class="btn" href="../#contact-footer" data-nav="contact">Request Custom n8n Setup →</a>
+                <a class="btn btn--ghost" href="../ai-workflows/" data-nav="door:2">Compare Python &amp; AI Bots →</a>
+              </div>
+            </div>
+            <div class="stage" data-tab-scope>
+              <div class="mon">
+                <div class="mon__body">
+                  <div class="mon__screen">
+                    <div class="scr-app">
+                      <div class="scr-bar">
+                        <div class="scr-dots"><span></span><span></span><span></span></div>
+                        <div class="scr-url">stack_customizer.n8n — plug_and_play</div>
+                        <span class="scr-badge">Modular Swap</span>
+                      </div>
+                      <div class="scr-body">
+                        <div class="kpi-grid">
+                          <div class="kpi-box"><div class="kpi-k">Speed-to-Lead</div><div class="kpi-v">40–46 sec</div><div class="kpi-s">Webhook → Slack Approved</div></div>
+                          <div class="kpi-box"><div class="kpi-k">Weekly Hours Saved</div><div class="kpi-v">10–20 hrs</div><div class="kpi-s">No manual CRM entry</div></div>
+                        </div>
+                        <div class="scr-view is-active" data-tab-panel="sw1">
+                          <div class="swap-row"><b>HubSpot + Gmail</b><small>Default</small><span>→ GoHighLevel / Pipedrive / Outlook</span></div>
+                          <div class="swap-row"><b>Slack Approvals</b><small>Default</small><span>→ WhatsApp / Telegram / MS Teams</span></div>
+                          <div class="swap-row"><b>n8n Data Tables</b><small>Default</small><span>→ Google Sheets / Airtable / Notion</span></div>
+                        </div>
+                        <div class="scr-view" data-tab-panel="sw2">
+                          <div class="swap-row"><b>Lead Forms</b><small>Intake</small><span>→ Tally / Typeform / Meta Lead Ads</span></div>
+                          <div class="swap-row"><b>Web Enrichment</b><small>Scrape</small><span>→ Firecrawl + Brave Search Fallback</span></div>
+                          <div class="swap-row"><b>ICP Scoring AI</b><small>Strict JSON</small><span>→ OpenAI + Anthropic Claude Auto-Fix</span></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="mon__neck" aria-hidden="true"></div>
+                <div class="mon__foot" aria-hidden="true"></div>
+              </div>
+              <div class="scr-dock">
+                <div class="scr-tabs">
+                  <button class="scr-tab is-on" type="button" data-tab-btn="sw1" aria-pressed="true">CRM &amp; Channel Swaps</button>
+                  <button class="scr-tab" type="button" data-tab-btn="sw2" aria-pressed="false">AI &amp; Intake Stack</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <div id="roomFooterMount"></div>
+  </main>
+
+  <script src="../js/room-stack.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var vid = document.getElementById('n8nDemoVid');
+      var wrap = document.getElementById('n8nVidWrap');
+      var overlayBtn = document.getElementById('n8nPosterPlay');
+      var heroPlayBtn = document.querySelector('[data-play-n8n]');
+      var resetBtn = document.getElementById('n8nResetPoster');
+
+      function startWalkthrough() {
+        if (!vid) return;
+        vid.dataset.userPaused = '0';
+        if (vid.dataset.userMuted !== '1') {
+          vid.muted = false;
+          vid.volume = 1;
+          vid.dataset.autoMuted = '0';
+        }
+        vid.play().catch(function () {});
+        if (wrap) wrap.classList.add('is-playing');
+      }
+
+      if (vid && wrap) {
+        vid.addEventListener('play', function () { wrap.classList.add('is-playing'); });
+        vid.addEventListener('pause', function () {
+          if (vid.currentTime < 0.25) wrap.classList.remove('is-playing');
+        });
+      }
+      if (overlayBtn) overlayBtn.addEventListener('click', startWalkthrough);
+      if (heroPlayBtn) heroPlayBtn.addEventListener('click', function () {
+        vid && vid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        startWalkthrough();
+      });
+      if (resetBtn && vid) {
+        resetBtn.addEventListener('click', function () {
+          vid.dataset.userPaused = '1';
+          vid.pause();
+          try { vid.currentTime = 0; } catch (e) {}
+          vid.load();
+          if (wrap) wrap.classList.remove('is-playing');
+        });
+      }
+
+      // Scoped panel tabs (`[data-tab-scope]`) for Windows 02-05
+      document.querySelectorAll('[data-tab-scope]').forEach(function (scope) {
+        var btns = scope.querySelectorAll('[data-tab-btn]');
+        var panels = scope.querySelectorAll('[data-tab-panel]');
+        btns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var target = btn.getAttribute('data-tab-btn');
+            btns.forEach(function (b) {
+              var on = b === btn;
+              b.classList.toggle('is-on', on);
+              b.setAttribute('aria-pressed', String(on));
+            });
+            panels.forEach(function (p) {
+              p.classList.toggle('is-active', p.getAttribute('data-tab-panel') === target);
+            });
+          });
+        });
+      });
+
+      // Interactive Slack "Approve & Continue" simulation on 3D Phone
+      var slkBtn = document.querySelector('[data-slk-approve]');
+      if (slkBtn) {
+        slkBtn.addEventListener('click', function () {
+          var sent = slkBtn.classList.toggle('is-sent');
+          slkBtn.textContent = sent ? '✓ Dispatched via Gmail Draft!' : '✓ Approve & Continue (Gmail)';
+        });
+      }
+    });
+  </script>
+</body>
+</html>

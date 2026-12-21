@@ -10,7 +10,8 @@
     { slug: 'ai-workflows',    href: '../ai-workflows/',    label: 'AI Automation',  door: 'door:2' },
     { slug: 'snake-game',      href: '../snake-game/',      label: 'Snake Game',     door: 'door:3' },
     { slug: 'wordpress-ops',   href: '../wordpress-ops/',   label: 'WordPress',      door: 'door:4' },
-    { slug: 'brand-authority', href: '../brand-authority/', label: 'Quora & Brand',  door: 'door:5' }
+    { slug: 'brand-authority', href: '../brand-authority/', label: 'Quora & Brand',  door: 'door:5' },
+    { slug: 'n8n-pipeline',    href: '../n8n-pipeline/',    label: 'n8n No-Code',    door: 'door:6' }
   ];
 
   const isEmbed = /[?&]embed\b/.test(location.search);
@@ -123,7 +124,7 @@
         '<div class="rn__psep"></div>' +
         '<a class="rn__pitem" href="../#about" data-nav="about"><span>Experience Timeline</span><small>Career</small></a>' +
         '<a class="rn__pitem" href="../#contact-footer" data-nav="contact"><span>Contact &amp; Inquiry</span><small>Reach Out</small></a>' +
-        '<a class="rn__pitem" href="../#works" data-back><span>Return to Corridor</span><small>6 Doors</small></a>' +
+        '<a class="rn__pitem" href="../#works" data-back><span>Return to Corridor</span><small>7 Doors</small></a>' +
       '</div>';
 
     // Re-apply icon for current mode
@@ -221,7 +222,7 @@
         '<div class="room-pager">' +
           '<div class="room-pager__group">' +
             (prev ? '<a class="btn btn--ghost" href="' + prev.href + '" data-nav="' + prev.door + '">← ' + prev.label + '</a>' : '') +
-            '<a class="btn btn--ghost" href="../#works" data-back>All 6 Doors</a>' +
+            '<a class="btn btn--ghost" href="../#works" data-back>All 7 Doors</a>' +
           '</div>' +
           '<div class="room-pager__group">' +
             (next ? '<a class="btn" href="' + next.href + '" data-nav="' + next.door + '">Next: ' + next.label + ' →</a>' : '') +
@@ -269,7 +270,8 @@
     const playBtn = scope.querySelector('[data-vid-toggle="play"]');
     const muteBtn = scope.querySelector('[data-vid-toggle="mute"]');
     if (playBtn) {
-      playBtn.textContent = v.paused ? 'Resume' : 'Pause';
+      const waitPlay = v.paused && v.getAttribute('data-poster-first') === '1' && v.currentTime < 0.25;
+      playBtn.textContent = v.paused ? (waitPlay ? 'Play Video' : 'Resume') : 'Pause';
       playBtn.setAttribute('aria-pressed', String(!v.paused));
       playBtn.classList.toggle('is-on', !v.paused);
     }

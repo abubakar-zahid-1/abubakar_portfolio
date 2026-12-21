@@ -666,10 +666,11 @@ html[data-mode="dark"] .hero{box-shadow:0 1px 0 rgba(232,228,224,.08),0 1.75rem 
   .doors__row .unit:nth-child(2) { grid-column: 10 / span 6; }
   .doors__row .unit:nth-child(3) { grid-column: 16 / span 6; }
 
-  /* Row 2: 3 doors centered */
-  .doors__row .unit:nth-child(4) { grid-column: 4 / span 6; }
-  .doors__row .unit:nth-child(5) { grid-column: 10 / span 6; }
-  .doors__row .unit:nth-child(6) { grid-column: 16 / span 6; }
+  /* Row 2: 4 doors evenly aligned across the 24-col wall */
+  .doors__row .unit:nth-child(4) { grid-column: 1 / span 6; }
+  .doors__row .unit:nth-child(5) { grid-column: 7 / span 6; }
+  .doors__row .unit:nth-child(6) { grid-column: 13 / span 6; }
+  .doors__row .unit:nth-child(7) { grid-column: 19 / span 6; }
 }
 @media (max-width: 859.98px) and (min-width: 640px) {
   .doors__row {
@@ -678,6 +679,7 @@ html[data-mode="dark"] .hero{box-shadow:0 1px 0 rgba(232,228,224,.08),0 1.75rem 
     max-width: 640px;
   }
   .doors__row .unit { grid-column: auto !important; }
+  .doors__row .unit:nth-child(7) { grid-column: 1 / -1 !important; max-width: 16.5rem; }
 }
 /* the fifth door (Brand & Quora) waits just past the end of the wall */
 
@@ -880,13 +882,13 @@ html:not([data-mode="dark"]) .spill{mix-blend-mode:normal;background:linear-grad
 
 /* phones: the wall pins in place and scrolling walks you along it, one door at a time */
 @media (max-width:639.98px){
-  .doors{padding-top:0;overflow:clip;height:calc(100svh + 5 * 45svh)}
+  .doors{padding-top:0;overflow:clip;height:calc(100svh + 6 * 45svh)}
   .doors__pin{--uw:min(54vw,calc((100svh - 24rem) / 2.25));--ug:calc(50vw - var(--uw) / 2 + .75rem);position:sticky;top:0;height:100svh;padding-top:4.5rem;display:flex;flex-direction:column;justify-content:flex-start;background:inherit;overflow:clip}
   .doors__floor{height:3.25rem}
   .doors__wall{gap:.65rem;align-items:stretch}
   .doors__row{display:flex;gap:var(--ug);overflow:visible;padding-inline:calc(50% - var(--uw) / 2);margin-inline:-1.25rem;width:calc(100% + 2.5rem);
     padding-top:1.35rem;margin-top:-.65rem;transition:none;will-change:transform}
-  .doors__row::after{left:0;right:auto;width:700vw}
+  .doors__row::after{left:0;right:auto;width:800vw}
   .unit{flex:0 0 var(--uw);max-width:none}
   .unit::before{display:none}
   .dinfo{position:relative;left:auto!important;top:auto!important;width:100%!important;max-width:100%;margin:.3rem 0 0;padding:.7rem 0 0;
@@ -1457,7 +1459,7 @@ setTimeout(function() {
       <p class="paint" aria-hidden="true">Magic happens <br class="mbr">behind the doors</p>
       <p class="doors__hint" aria-hidden="true">Swipe along the wall</p>
       <div class="dinfo" id="dinfo" aria-live="polite"><h3 class="dinfo__h"></h3><p class="dinfo__t"></p><ul class="dinfo__p"></ul></div>
-      <p class="doors__dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></p>
+      <p class="doors__dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></p>
       <ul class="doors__row">
         <li class="unit" style="--i:0;--door:#1e293b;--door-dk:#0f172a">
           <button class="doorway" aria-label="Open the SEO & Organic Growth door">
@@ -1558,6 +1560,24 @@ setTimeout(function() {
               <span class="door">
                 <span class="door__flute"></span>
                 <span class="plate">Brand & Quora</span>
+                <span class="handle"><span class="handle__lever"></span><span class="handle__lock"></span></span>
+                <span class="door__shade"></span>
+                <span class="leak"></span>
+              </span>
+              <span class="sill"></span>
+            </span>
+            <span class="pool"></span>
+          </button>
+        </li>
+        <li class="unit" style="--i:6;--door:#9d174d;--door-dk:#500724">
+          <button class="doorway" aria-label="Open the No-Code n8n &amp; HubSpot Automation door">
+            <span class="casing"></span>
+            <span class="opening">
+              <span class="room"></span>
+              <span class="spill"></span>
+              <span class="door">
+                <span class="door__flute"></span>
+                <span class="plate">n8n No-Code</span>
                 <span class="handle"><span class="handle__lever"></span><span class="handle__lock"></span></span>
                 <span class="door__shade"></span>
                 <span class="leak"></span>
@@ -2751,8 +2771,8 @@ const toggleMode = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
 /* ---------- Doors: hover cracks a door open; click swings it open and carries you through it ---------- */
 (function doors(){
   // each door is its own page
-  const ROUTES = ['seo-growth/', 'b2b-lead-gen/', 'ai-workflows/', 'snake-game/', 'wordpress-ops/', 'brand-authority/'];
-  const SLUGS = ['seo-growth', 'b2b-lead-gen', 'ai-workflows', 'snake-game', 'wordpress-ops', 'brand-authority'];
+  const ROUTES = ['seo-growth/', 'b2b-lead-gen/', 'ai-workflows/', 'snake-game/', 'wordpress-ops/', 'brand-authority/', 'n8n-pipeline/'];
+  const SLUGS = ['seo-growth', 'b2b-lead-gen', 'ai-workflows', 'snake-game', 'wordpress-ops', 'brand-authority', 'n8n-pipeline'];
   // a link landing directly at the doors and walks straight through that one
   const HASH_DOOR = SLUGS.indexOf(decodeURIComponent(location.hash.slice(1)));
   if (HASH_DOOR >= 0){
@@ -2812,7 +2832,7 @@ const toggleMode = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
      Opening the door reveals that same live wall, so there is no page swap to glitch. */
   const wallv = $('#wallv');
   // every door has its own room, loaded inside this page, so stepping in and coming back never reloads anything
-  const frames = [], ready = [], TITLES = ['SEO & Organic Growth', 'B2B Lead Generation', 'AI Workflows & Bots', 'Snake Battle Royale Game', 'WordPress Content Ops', 'Brand Authority & Quora'];
+  const frames = [], ready = [], TITLES = ['SEO & Organic Growth', 'B2B Lead Generation', 'AI Workflows & Bots', 'Snake Battle Royale Game', 'WordPress Content Ops', 'Brand Authority & Quora', 'No-Code n8n & HubSpot Engine'];
   let frame = null, frameReady = false, cur = 0, inWall = false, pushed = false, savedGap = null;
   function loadRoom(i){
     if (frames[i]) return;
@@ -2827,7 +2847,7 @@ const toggleMode = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
   const toWall = msg => { try { frame?.contentWindow?.postMessage(msg, location.origin === 'null' ? '*' : location.origin); } catch (e) {} };
   // start fetching the wall once the doors are near, so a click never waits
   if ('IntersectionObserver' in window){
-    const near = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)){ near.disconnect(); setTimeout(() => { warm(4); setTimeout(() => [0, 1, 2, 3].forEach(warm), 1500); }, 600); } }, { rootMargin: '200px' });
+    const near = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)){ near.disconnect(); setTimeout(() => { warm(4); setTimeout(() => [0, 1, 2, 3, 5, 6].forEach(warm), 1500); }, 600); } }, { rootMargin: '200px' });
     near.observe(sec);
   }
 
@@ -2858,7 +2878,8 @@ const toggleMode = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
     ['AI & Automation', 'Python scripts, Playwright bots & LLM content pipelines', ['QuoraBot Pro video demo (Playwright + SERP filter)', 'Multi-model AI briefs with ChatGPT, Claude & Gemini', 'Human-paced browser sessions & deduplication', 'Automated CSV cleanup & outreach personalization', 'Practical time-saving workflows built for real teams']],
     ['Snake Battle Royale', 'Real-time multiplayer web game built from scratch', ['Live playable web app at gameabubakar.netlify.app', 'HTML5 2D Canvas arena & smooth multiplayer sync', 'Ably Pub/Sub WebSocket 6-character room codes', 'Desktop Arrow keys + mobile on-screen D-pad', 'Interactive canvas preview & real gameplay captures']],
     ['WordPress Content Ops', 'Structured product catalogues, schema & editorial QA', ['Clean category trees & vendor taxonomy structure', 'Product, FAQ & Breadcrumb schema markup', 'Internal contextual links across study & guide pages', 'Image compression & mobile layout checks', 'Consistent editorial publishing checklists']],
-    ['Brand Authority & Quora', 'High-intent Q&A discovery & organic search referrals', ['QuoraBot Pro live walkthrough video demo', 'Finding buyer questions already indexing on Google', 'Value-first answers aligned with search intent', 'Consistent brand tone & citation hygiene', 'Tracking long-tail organic referral visibility']]
+    ['Brand Authority & Quora', 'High-intent Q&A discovery & organic search referrals', ['QuoraBot Pro live walkthrough video demo', 'Finding buyer questions already indexing on Google', 'Value-first answers aligned with search intent', 'Consistent brand tone & citation hygiene', 'Tracking long-tail organic referral visibility']],
+    ['No-Code n8n & HubSpot Engine', 'No-code 4-workflow AI Speed-to-Lead & 24/7 organic pipeline', ['Built 100% no-code on n8n Cloud + HubSpot CRM', 'Video walkthrough & thumbnail inside + 40-46s lead flow', 'Live scrape (Firecrawl) + JSON ICP score + Slack 1-click Gmail send', 'Reddit 2h buying-intent radar + 60-day cold HubSpot warm-up', 'Global Error Guard + swaps for Google Sheets & WhatsApp']]
   ];
   const dinfo = $('#dinfo'), wallEl = $('.doors__wall', sec), MOB = matchMedia('(max-width: 639.98px)');
   units.forEach((u, i) => {
@@ -2923,7 +2944,7 @@ const toggleMode = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
   const mRow = $('.doors__row', sec);
   let mIdx = 0, mForce = -1, mShown = -1;
   const mSpan = () => Math.max(1, sec.offsetHeight - innerHeight);
-  const TOTAL_DOORS = units.length || 6;
+  const TOTAL_DOORS = units.length || 7;
   const MAX_D = TOTAL_DOORS - 1;
   const mobY = i => sec.getBoundingClientRect().top + pageYOffset + (Math.min(MAX_D, Math.max(0, i)) / MAX_D) * mSpan();
   const mDots = $('.doors__dots', sec);
