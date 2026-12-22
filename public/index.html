@@ -3,26 +3,26 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Abubakar Z. — SEO Growth · B2B Sales · AI Automation</title>
+<title>Abubakar Z. — AI Automation (n8n · Python) · SEO &amp; B2B Sales</title>
 <link rel="canonical" href="https://abubakar-z-portfolio.pages.dev/" />
-<meta name="description" content="Portfolio of Abubakar Z. — SEO Growth, B2B Lead Generation, AI Automation workflows &amp; full-stack projects from Lahore, Pakistan." />
+<meta name="description" content="Portfolio of Abubakar Z. — AI Workflow Automation (n8n, Make, Zapier), Python &amp; Playwright Browser Bots, Technical SEO Strategy, B2B Sales &amp; Lead Generation, and WordPress Operations." />
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
-<meta name="author" content="Abubakar Z. — SEO Growth · B2B Sales · AI Automation" />
+<meta name="author" content="Abubakar Z. — AI Automation · SEO Strategy · B2B Sales" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Abubakar Z. Portfolio" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:url" content="https://abubakar-z-portfolio.pages.dev/" />
-<meta property="og:title" content="Abubakar Z. — SEO Growth · B2B Sales · AI Automation" />
-<meta property="og:description" content="SEO Growth, B2B Sales &amp; Lead Generation, Practical AI Automation, and real-time web projects by Abubakar Z." />
+<meta property="og:title" content="Abubakar Z. — AI Automation (n8n · Python) · SEO &amp; B2B Sales" />
+<meta property="og:description" content="AI Workflow Automation (n8n, Make, Zapier), Python &amp; Playwright Browser Automation, SEO Strategy, B2B Lead Generation &amp; WordPress Operations by Abubakar Z." />
 <meta property="og:image" content="https://abubakar-z-portfolio.pages.dev/og.jpg" />
 <meta property="og:image:secure_url" content="https://abubakar-z-portfolio.pages.dev/og.jpg" />
 <meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Abubakar Z. — SEO Growth, B2B Sales &amp; AI Automation Portfolio" />
+<meta property="og:image:alt" content="Abubakar Z. — AI Automation, SEO Strategy &amp; B2B Sales Portfolio" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Abubakar Z. — SEO Growth · B2B Sales · AI Automation" />
-<meta name="twitter:description" content="SEO Growth, B2B Sales &amp; Lead Generation, AI Automation &amp; interactive projects by Abubakar Z." />
+<meta name="twitter:title" content="Abubakar Z. — AI Automation (n8n · Python) · SEO &amp; B2B Sales" />
+<meta name="twitter:description" content="AI Workflows (n8n, Make, Zapier), Python &amp; Playwright Bots, SEO Strategy, B2B Sales &amp; WordPress Ops by Abubakar Z." />
 <meta name="twitter:image" content="https://abubakar-z-portfolio.pages.dev/og.jpg" />
 <meta name="theme-color" content="#1A1818" />
 
@@ -661,16 +661,11 @@ html[data-mode="dark"] .hero{box-shadow:0 1px 0 rgba(232,228,224,.08),0 1.75rem 
   transition: transform .8s cubic-bezier(.65,0,.35,1);
 }
 @media (min-width: 860px) {
-  /* Row 1: 3 doors centered (span 6 columns each = 18 cols, centered in 24-col grid) */
-  .doors__row .unit:nth-child(1) { grid-column: 4 / span 6; }
-  .doors__row .unit:nth-child(2) { grid-column: 10 / span 6; }
-  .doors__row .unit:nth-child(3) { grid-column: 16 / span 6; }
-
-  /* Row 2: 4 doors evenly aligned across the 24-col wall */
-  .doors__row .unit:nth-child(4) { grid-column: 1 / span 6; }
-  .doors__row .unit:nth-child(5) { grid-column: 7 / span 6; }
-  .doors__row .unit:nth-child(6) { grid-column: 13 / span 6; }
-  .doors__row .unit:nth-child(7) { grid-column: 19 / span 6; }
+  /* Symmetrical 4-door showcase across the 24-col wall */
+  .doors__row .unit:nth-child(1) { grid-column: 1 / span 6; }
+  .doors__row .unit:nth-child(2) { grid-column: 7 / span 6; }
+  .doors__row .unit:nth-child(3) { grid-column: 13 / span 6; }
+  .doors__row .unit:nth-child(4) { grid-column: 19 / span 6; }
 }
 @media (max-width: 859.98px) and (min-width: 640px) {
   .doors__row {
@@ -679,7 +674,6 @@ html[data-mode="dark"] .hero{box-shadow:0 1px 0 rgba(232,228,224,.08),0 1.75rem 
     max-width: 640px;
   }
   .doors__row .unit { grid-column: auto !important; }
-  .doors__row .unit:nth-child(7) { grid-column: 1 / -1 !important; max-width: 16.5rem; }
 }
 /* the fifth door (Brand & Quora) waits just past the end of the wall */
 
@@ -882,13 +876,13 @@ html:not([data-mode="dark"]) .spill{mix-blend-mode:normal;background:linear-grad
 
 /* phones: the wall pins in place and scrolling walks you along it, one door at a time */
 @media (max-width:639.98px){
-  .doors{padding-top:0;overflow:clip;height:calc(100svh + 6 * 45svh)}
+  .doors{padding-top:0;overflow:clip;height:calc(100svh + 3 * 45svh)}
   .doors__pin{--uw:min(54vw,calc((100svh - 24rem) / 2.25));--ug:calc(50vw - var(--uw) / 2 + .75rem);position:sticky;top:0;height:100svh;padding-top:4.5rem;display:flex;flex-direction:column;justify-content:flex-start;background:inherit;overflow:clip}
   .doors__floor{height:3.25rem}
   .doors__wall{gap:.65rem;align-items:stretch}
   .doors__row{display:flex;gap:var(--ug);overflow:visible;padding-inline:calc(50% - var(--uw) / 2);margin-inline:-1.25rem;width:calc(100% + 2.5rem);
     padding-top:1.35rem;margin-top:-.65rem;transition:none;will-change:transform}
-  .doors__row::after{left:0;right:auto;width:800vw}
+  .doors__row::after{left:0;right:auto;width:500vw}
   .unit{flex:0 0 var(--uw);max-width:none}
   .unit::before{display:none}
   .dinfo{position:relative;left:auto!important;top:auto!important;width:100%!important;max-width:100%;margin:.3rem 0 0;padding:.7rem 0 0;
@@ -1169,18 +1163,18 @@ if(m<=2||c<=2||s)document.documentElement.classList.add('lite');})();
       "@id": "https://abubakar-z-portfolio.pages.dev/#abubakar",
       "name": "Abubakar Z.",
       "url": "https://abubakar-z-portfolio.pages.dev/",
-      "jobTitle": "SEO & Organic Growth Lead · B2B Sales & AI Automation",
+      "jobTitle": "AI Automation Builder (n8n · Python) · SEO & B2B Growth Lead",
       "image": "https://abubakar-z-portfolio.pages.dev/assets/img/abubakar_portrait.jpg",
-      "description": "Portfolio of Abubakar Z. covering Technical SEO, B2B Lead Generation, AI Workflows, Python Automation, and Web Engineering.",
+      "description": "Portfolio of Abubakar Z. covering n8n/Make/Zapier AI Workflows, Python & Playwright Browser Automation, Technical SEO, B2B Lead Generation & Sales, and WordPress Operations.",
       "knowsAbout": [
-        "SEO & Organic Growth",
-        "Technical SEO Audits",
-        "B2B Lead Generation",
-        "Apollo.io & SalesQL",
-        "AI Prompt Engineering",
-        "Python & Playwright Automation",
-        "WordPress Content Operations",
-        "Quora Community Marketing"
+        "n8n Cloud & Workflow Automation",
+        "Make & Zapier Integrations",
+        "HubSpot CRM & Lead Enrichment",
+        "Python & Playwright Browser Automation",
+        "SEO Strategy & Technical Audits (Ahrefs, Semrush, Screaming Frog, GA4, GSC)",
+        "B2B Lead Generation & Outbound Sales (Apollo.io, SalesQL, Sales Navigator)",
+        "WordPress & WooCommerce Operations",
+        "Quora Brand Authority"
       ],
       "address": {
         "@type": "PostalAddress",
@@ -1214,15 +1208,15 @@ setTimeout(function() {
   <div class="ld__bg"></div>
   <div class="ld__stack">
     <div class="ld__pill" style="--k:0;--c:#1F1C1C;--t:#E8E4E0;--dir:1"><span>Abubakar Z.</span></div>
-    <div class="ld__pill" style="--k:1;--c:#1e293b;--t:#E8E4E0;--dir:-1"><span>SEO & Growth</span></div>
-    <div class="ld__pill" style="--k:2;--c:#134e4a;--t:#E8E4E0;--dir:1"><span>B2B Leads</span></div>
-    <div class="ld__pill" style="--k:3;--c:#3b1e54;--t:#F3EEEC;--dir:-1"><span>AI & Bots</span></div>
-    <div class="ld__pill" style="--k:4;--c:#14532d;--t:#E8E4E0;--dir:1"><span>Snake Game</span></div>
-    <div class="ld__pill" style="--k:5;--c:#7c2d12;--t:#F3EEEC;--dir:-1"><span>WordPress Ops</span></div>
-    <div class="ld__pill" style="--k:6;--c:#881337;--t:#F3EEEC;--dir:1"><span>Brand & Quora</span></div>
+    <div class="ld__pill" style="--k:1;--c:#1e293b;--t:#E8E4E0;--dir:-1"><span>SEO, B2B &amp; WP</span></div>
+    <div class="ld__pill" style="--k:2;--c:#3b1e54;--t:#F3EEEC;--dir:1"><span>Quora AI Bot</span></div>
+    <div class="ld__pill" style="--k:3;--c:#9d174d;--t:#F3EEEC;--dir:-1"><span>AI Speed-to-Lead</span></div>
+    <div class="ld__pill" style="--k:4;--c:#134e4a;--t:#E8E4E0;--dir:1"><span>n8n · Make · Zapier</span></div>
+    <div class="ld__pill" style="--k:5;--c:#7c2d12;--t:#F3EEEC;--dir:-1"><span>Python + Playwright</span></div>
+    <div class="ld__pill" style="--k:6;--c:#14532d;--t:#E8E4E0;--dir:1"><span>Snake Game</span></div>
   </div>
   <div class="ld__hud">
-    <div class="ld__top"><span><b>Abubakar Z.</b> · Portfolio</span><span>SEO · B2B Leads · AI Automation · Brand Growth</span></div>
+    <div class="ld__top"><span><b>Abubakar Z.</b> · Portfolio</span><span>n8n &amp; AI Automation · Python · SEO · B2B Sales</span></div>
     <div class="ld__bot">
       <p class="ld__num"><small>Opening up the work</small><span id="ldCount">000</span></p>
       <div class="ld__bar"><i></i></div>
@@ -1291,9 +1285,9 @@ setTimeout(function() {
 
     <div class="shell hero__content">
       <div class="hero__left">
-        <p class="eyebrow rv" style="--d:200ms">SEO Growth · B2B Sales · AI Automation</p>
+        <p class="eyebrow rv" style="--d:200ms">AI Automation (n8n · Make · Zapier · Python) · SEO &amp; B2B Sales</p>
         <h1 class="h1">
-          <span class="sr-only">Hi, I'm Abubakar. I work across SEO Growth, B2B Outbound Sales, AI Automation and Web Engineering.</span>
+          <span class="sr-only">Hi, I'm Abubakar. I build n8n &amp; AI Automation workflows, Python &amp; Playwright bots, SEO growth systems, B2B sales pipelines, and WordPress operations.</span>
           <span aria-hidden="true">
             <span class="line"><span style="--d:250ms">Hi, I'm Abubakar.</span></span>
             <span class="line"><span class="soft" style="--d:370ms">I am an</span></span>
@@ -1356,22 +1350,22 @@ setTimeout(function() {
         </div>
         <span class="aboutus__status"><i></i>Open for Full-Time Roles &amp; Freelance Projects</span>
         <h3 class="aboutus__h">
-          Combining <span>SEO strategy</span>, B2B growth &amp; AI automation that actually ships.
+          Building <span>AI workflows</span>, Python automation, SEO growth &amp; B2B pipelines that drive measurable revenue.
         </h3>
         <p class="aboutus__p">
-          I am <strong>Abubakar</strong>, a Digital Marketing, SEO, and Automation specialist with <strong>3+ years of hands-on experience</strong> helping businesses build sustainable organic visibility and qualified B2B pipelines across teams like <strong>Keenly Digital</strong>, <strong>Employ Scout</strong>, <strong>East Hire</strong>, and <strong>Al-Ehsan Welfare Eye Hospital</strong>.
+          I am <strong>Abubakar</strong>, an AI Automation, SEO Strategy, and B2B Growth specialist with <strong>3+ years of hands-on experience</strong> helping businesses turn manual bottlenecks into scalable acquisition systems across teams like <strong>Keenly Digital</strong>, <strong>Employ Scout</strong>, <strong>East Hire</strong>, and <strong>Al-Ehsan Welfare Eye Hospital</strong>.
         </p>
         <p class="aboutus__p">
-          What sets my approach apart is pairing growth strategy with practical technical execution. Beyond ranking competitive websites and running structured outbound campaigns, I build <strong>Python &amp; Playwright automation tools</strong>, design <strong>multi-model AI workflows</strong>, organize scalable <strong>WordPress systems</strong>, and develop interactive web solutions—so teams move faster with cleaner data and less manual overhead.
+          I help companies capture qualified demand from both angles: engineering no-code and low-code AI automations in <strong>n8n, Make, and Zapier</strong> alongside custom <strong>Python &amp; Playwright browser tools</strong> (like Quora AI Bot), while executing <strong>SEO strategy (+40% traffic growth)</strong>, <strong>B2B outbound sales &amp; lead generation</strong>, and <strong>500+ page WordPress management</strong>.
         </p>
         <div class="aboutus__strip" aria-label="Core Profile Highlights">
           <div class="aboutus__stat">
             <b>3+ Years</b>
-            <small>SEO, Outbound &amp; Web Ops</small>
+            <small>SEO, B2B &amp; Web Ops</small>
           </div>
           <div class="aboutus__stat">
-            <b>AI + Python</b>
-            <small>Playwright &amp; LLM Workflows</small>
+            <b>n8n · Python</b>
+            <small>AI, Make, Zapier &amp; Playwright</small>
           </div>
           <div class="aboutus__stat">
             <b>Ready Now</b>
@@ -1396,12 +1390,26 @@ setTimeout(function() {
             <span class="abcard__ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg>
             </span>
-            <span class="abcard__tag">AI &amp; Bots</span>
+            <span class="abcard__tag">No-Code Workflows</span>
           </div>
-          <h3 class="abcard__t">AI Automation &amp; Custom Tooling</h3>
-          <p class="abcard__d">Engineering practical browser automation (QuoraBot Pro in Python &amp; Playwright), structured SERP research prompts, and CSV enrichment scripts across ChatGPT, Claude, Gemini, and Grok.</p>
+          <h3 class="abcard__t">AI Workflows: n8n, Make &amp; Zapier</h3>
+          <p class="abcard__d">Designing reliable multi-workflow pipelines that qualify inbound leads, enrich data, sync HubSpot CRM deals, trigger Slack/Gmail human approvals in 40–46 seconds, and eliminate 10–20 hours/week of busywork.</p>
           <div class="abcard__pills">
-            <span>Python</span><span>Playwright</span><span>LLM Workflows</span><span>Automation</span>
+            <span>n8n</span><span>Make</span><span>Zapier</span><span>HubSpot + AI</span>
+          </div>
+        </article>
+
+        <article class="abcard">
+          <div class="abcard__top">
+            <span class="abcard__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </span>
+            <span class="abcard__tag">Coded Solutions</span>
+          </div>
+          <h3 class="abcard__t">Python, Playwright &amp; Web Engineering</h3>
+          <p class="abcard__d">Building custom browser automation tools like Quora AI Bot (login &amp; popup detection, CAPTCHA manual triggers, dynamic Bezier mouse movement, SERP filtering) alongside interactive web builds like Snake Battle Royale.</p>
+          <div class="abcard__pills">
+            <span>Python</span><span>Playwright</span><span>Quora AI Bot</span><span>JavaScript</span>
           </div>
         </article>
 
@@ -1412,10 +1420,10 @@ setTimeout(function() {
             </span>
             <span class="abcard__tag">Search &amp; CMS</span>
           </div>
-          <h3 class="abcard__t">SEO, Digital Marketing &amp; WordPress</h3>
-          <p class="abcard__d">Full technical SEO audits, competitor keyword gaps, topical content silos, FAQ/Product schema, and structured WordPress product catalogues backed by Quora brand visibility.</p>
+          <h3 class="abcard__t">SEO Strategy &amp; WordPress Operations</h3>
+          <p class="abcard__d">Technical SEO audits, keyword gap research, schema architecture, and full WordPress website/catalogue management across 500+ pages using Ahrefs, Semrush, Screaming Frog, Search Console, and Google Analytics.</p>
           <div class="abcard__pills">
-            <span>Technical SEO</span><span>WordPress Ops</span><span>Schema</span><span>Quora SEO</span>
+            <span>Technical SEO</span><span>WordPress Ops</span><span>Ahrefs / Semrush</span><span>GSC &amp; GA4</span>
           </div>
         </article>
 
@@ -1426,24 +1434,10 @@ setTimeout(function() {
             </span>
             <span class="abcard__tag">B2B Pipeline</span>
           </div>
-          <h3 class="abcard__t">Lead Generation &amp; Business Dev</h3>
-          <p class="abcard__d">Building verified decision-maker databases via Sales Navigator, Apollo.io &amp; SalesQL, managing domain/email deliverability hygiene, A/B outreach cadences, and clean CRM deal tracking.</p>
+          <h3 class="abcard__t">Lead Generation &amp; B2B Sales</h3>
+          <p class="abcard__d">Sourcing decision-makers via Sales Navigator, Apollo.io &amp; SalesQL, fixing domain hygiene (bounce cut from &gt;10% to &lt;3%), running A/B cold email sequences, and managing CRM qualification.</p>
           <div class="abcard__pills">
-            <span>Apollo.io</span><span>Sales Navigator</span><span>Cold Outreach</span><span>CRM Ops</span>
-          </div>
-        </article>
-
-        <article class="abcard">
-          <div class="abcard__top">
-            <span class="abcard__ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-            </span>
-            <span class="abcard__tag">Engineering</span>
-          </div>
-          <h3 class="abcard__t">Technical Projects &amp; Web Solutions</h3>
-          <p class="abcard__d">Solving real operational bottlenecks with clean web solutions—ranging from on-site web forms and troubleshooting to shipping real-time multiplayer browser apps like Snake Battle Royale.</p>
-          <div class="abcard__pills">
-            <span>HTML5 Canvas</span><span>JavaScript</span><span>Ably WebSockets</span><span>Web Ops</span>
+            <span>Apollo.io</span><span>Sales Navigator</span><span>Cold Outreach</span><span>CRM Sales</span>
           </div>
         </article>
       </div>
@@ -1459,17 +1453,17 @@ setTimeout(function() {
       <p class="paint" aria-hidden="true">Magic happens <br class="mbr">behind the doors</p>
       <p class="doors__hint" aria-hidden="true">Swipe along the wall</p>
       <div class="dinfo" id="dinfo" aria-live="polite"><h3 class="dinfo__h"></h3><p class="dinfo__t"></p><ul class="dinfo__p"></ul></div>
-      <p class="doors__dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></p>
+      <p class="doors__dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></p>
       <ul class="doors__row">
         <li class="unit" style="--i:0;--door:#1e293b;--door-dk:#0f172a">
-          <button class="doorway" aria-label="Open the SEO & Organic Growth door">
+          <button class="doorway" aria-label="Open the SEO, B2B &amp; WordPress door">
             <span class="casing"></span>
             <span class="opening">
               <span class="room"></span>
               <span class="spill"></span>
               <span class="door">
                 <span class="door__flute"></span>
-                <span class="plate">SEO & Growth</span>
+                <span class="plate">SEO, B2B &amp; WordPress</span>
                 <span class="handle"><span class="handle__lever"></span><span class="handle__lock"></span></span>
                 <span class="door__shade"></span>
                 <span class="leak"></span>
@@ -1479,15 +1473,15 @@ setTimeout(function() {
             <span class="pool"></span>
           </button>
         </li>
-        <li class="unit" style="--i:1;--door:#134e4a;--door-dk:#042f2e">
-          <button class="doorway" aria-label="Open the B2B Lead Generation door">
+        <li class="unit" style="--i:1;--door:#3b1e54;--door-dk:#27123a">
+          <button class="doorway" aria-label="Open the Quora AI Bot door">
             <span class="casing"></span>
             <span class="opening">
               <span class="room"></span>
               <span class="spill"></span>
               <span class="door">
                 <span class="door__flute"></span>
-                <span class="plate">B2B Leads</span>
+                <span class="plate">Quora AI Bot</span>
                 <span class="handle"><span class="handle__lever"></span><span class="handle__lock"></span></span>
                 <span class="door__shade"></span>
                 <span class="leak"></span>
@@ -1497,15 +1491,15 @@ setTimeout(function() {
             <span class="pool"></span>
           </button>
         </li>
-        <li class="unit" style="--i:2;--door:#3b1e54;--door-dk:#27123a">
-          <button class="doorway" aria-label="Open the AI Workflows & Bots door">
+        <li class="unit" style="--i:2;--door:#9d174d;--door-dk:#500724">
+          <button class="doorway" aria-label="Open the AI Speed-to-Lead (n8n) workflow door">
             <span class="casing"></span>
             <span class="opening">
               <span class="room"></span>
               <span class="spill"></span>
               <span class="door">
                 <span class="door__flute"></span>
-                <span class="plate">AI & Bots</span>
+                <span class="plate"><span style="white-space:nowrap">AI Speed-to-Lead</span> (n8n)</span>
                 <span class="handle"><span class="handle__lever"></span><span class="handle__lock"></span></span>
                 <span class="door__shade"></span>
                 <span class="leak"></span>
@@ -1524,60 +1518,6 @@ setTimeout(function() {
               <span class="door">
                 <span class="door__flute"></span>
                 <span class="plate">Snake Game</span>
-                <span class="handle"><span class="handle__lever"></span><span class="handle__lock"></span></span>
-                <span class="door__shade"></span>
-                <span class="leak"></span>
-              </span>
-              <span class="sill"></span>
-            </span>
-            <span class="pool"></span>
-          </button>
-        </li>
-        <li class="unit" style="--i:4;--door:#7c2d12;--door-dk:#431407">
-          <button class="doorway" aria-label="Open the WordPress Operations door">
-            <span class="casing"></span>
-            <span class="opening">
-              <span class="room"></span>
-              <span class="spill"></span>
-              <span class="door">
-                <span class="door__flute"></span>
-                <span class="plate">WordPress Ops</span>
-                <span class="handle"><span class="handle__lever"></span><span class="handle__lock"></span></span>
-                <span class="door__shade"></span>
-                <span class="leak"></span>
-              </span>
-              <span class="sill"></span>
-            </span>
-            <span class="pool"></span>
-          </button>
-        </li>
-        <li class="unit" style="--i:5;--door:#881337;--door-dk:#4c0519">
-          <button class="doorway" aria-label="Open the Brand Authority door">
-            <span class="casing"></span>
-            <span class="opening">
-              <span class="room"></span>
-              <span class="spill"></span>
-              <span class="door">
-                <span class="door__flute"></span>
-                <span class="plate">Brand & Quora</span>
-                <span class="handle"><span class="handle__lever"></span><span class="handle__lock"></span></span>
-                <span class="door__shade"></span>
-                <span class="leak"></span>
-              </span>
-              <span class="sill"></span>
-            </span>
-            <span class="pool"></span>
-          </button>
-        </li>
-        <li class="unit" style="--i:6;--door:#9d174d;--door-dk:#500724">
-          <button class="doorway" aria-label="Open the No-Code n8n &amp; HubSpot Automation door">
-            <span class="casing"></span>
-            <span class="opening">
-              <span class="room"></span>
-              <span class="spill"></span>
-              <span class="door">
-                <span class="door__flute"></span>
-                <span class="plate">n8n No-Code</span>
                 <span class="handle"><span class="handle__lever"></span><span class="handle__lock"></span></span>
                 <span class="door__shade"></span>
                 <span class="leak"></span>
@@ -1620,7 +1560,7 @@ setTimeout(function() {
             <ul class="ch__b">
               <li>Led organic search and technical SEO across certification portals (Cert Empire &amp; Cert Mage), fixing crawl issues and organizing clear topical silos.</li>
               <li>Mapped competitor keyword gaps and added structured Product and FAQ schema to strengthen commercial search visibility.</li>
-              <li>Built Quora brand authority systems and practical AI-assisted brief workflows using ChatGPT, Claude, Gemini, and Grok.</li>
+              <li>Built Quora brand authority systems, Python/Playwright browser automations, and AI workflow pipelines across n8n, Make, Zapier, ChatGPT, Claude, Gemini, and Grok.</li>
             </ul>
           </li>
           <li class="ch" data-y="2024" data-when="Oct 2024 — Jan 2025">
@@ -1663,19 +1603,17 @@ setTimeout(function() {
   <div class="sf__in">
     <p class="sf__eye"><i></i>Available for new work</p>
     <h2 class="sf__h" id="sfTitle">Need someone hands-on?<span>Let's work together.</span></h2>
-    <p class="sf__p">Open to full-time roles and focused freelance engagements across SEO growth, B2B sales &amp; lead generation, and practical AI automation.</p>
+    <p class="sf__p">Open to full-time roles and freelance work across AI automation (n8n, Make, Zapier, Python), SEO growth, B2B sales &amp; lead generation, and WordPress operations.</p>
     <div class="sf__cta">
       <button class="sf__btn" data-contact>Hire me <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></button>
       <button class="sf__ghost" data-go="works">See my work</button>
     </div>
     <div class="sf__cols">
       <div><h3>Work</h3><ul class="work">
-        <li><a href="seo-growth/" data-door="0">SEO & Growth</a></li>
-        <li><a href="b2b-lead-gen/" data-door="1">B2B Leads</a></li>
-        <li><a href="ai-workflows/" data-door="2">AI & Bots</a></li>
+        <li><a href="seo-b2b-wordpress/" data-door="0">SEO, B2B &amp; WordPress</a></li>
+        <li><a href="quora-ai-bot/" data-door="1">Quora AI Bot</a></li>
+        <li><a href="n8n-pipeline/" data-door="2">AI Speed-to-Lead (n8n)</a></li>
         <li><a href="snake-game/" data-door="3">Snake Battle Royale</a></li>
-        <li><a href="wordpress-ops/" data-door="4">WordPress Ops</a></li>
-        <li><a href="brand-authority/" data-door="5">Brand & Quora</a></li>
       </ul></div>
       <div><h3>Navigate</h3><ul><li><a href="./" data-go="home">Home</a></li><li><a href="./#about" data-go="about">My story</a></li><li><button data-contact>Contact</button></li></ul></div>
       <div><h3>Status</h3><ul><li class="st">Available for work</li><li class="st">Local time <span data-ftime>—</span></li></ul></div>
@@ -1802,23 +1740,32 @@ setTimeout(function() {
         <!-- Header -->
         <div class="hc__hdr" style="border-bottom:1px solid rgba(212,163,115,0.25); padding-bottom: 0.6rem; margin-bottom: 0.8rem;">
           <h3 style="font-size: 1.25rem; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 2px 0; color: #fff;">Abubakar Z.</h3>
-          <span style="font-size: 0.72rem; color: #d4a373; font-weight: 600;">SEO Growth · B2B Sales · AI Automation</span>
+          <span style="font-size: 0.72rem; color: #d4a373; font-weight: 600;">n8n · Make · Zapier · Python · SEO &amp; B2B</span>
         </div>
 
         <!-- Portrait Window -->
         <div class="hc__photo" style="position:relative; width: 100%; height: 38%; flex: 0 0 auto; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.12); margin-bottom: 0.9rem; background: #1a181b;">
           <img src="/assets/img/abubakar_portrait.jpg" alt="Abubakar Z." style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; display:block;" />
-          <div class="hc__pcap" style="position:absolute; bottom: 0; inset-inline: 0; background: linear-gradient(0deg, rgba(17,16,18,0.92) 0%, transparent 100%); padding: 0.4rem 0.8rem; font-size: 0.72rem; font-weight: 600; color: #d4a373;">SEO Growth · B2B Sales · AI Automation</div>
+          <div class="hc__pcap" style="position:absolute; bottom: 0; inset-inline: 0; background: linear-gradient(0deg, rgba(17,16,18,0.92) 0%, transparent 100%); padding: 0.4rem 0.8rem; font-size: 0.72rem; font-weight: 600; color: #d4a373;">AI Automation · SEO Strategy · B2B Sales</div>
         </div>
 
         <!-- Skills Breakdown -->
         <div class="hc__skills" style="flex:1; display:flex; flex-direction:column; justify-content:space-around; gap: 0.35rem;">
           <div>
             <div class="hc__skill-row" style="display:flex; justify-content:space-between; font-size: 0.76rem; font-weight: 600; margin-bottom: 2px;">
-              <span>SEO &amp; Organic Search</span><span style="color:#60a5fa;">95%</span>
+              <span>SEO Strategy &amp; Organic Growth</span><span style="color:#60a5fa;">95%</span>
             </div>
             <div class="hc__skill-bar" style="height: 5px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;">
               <div style="width: 95%; height: 100%; background: linear-gradient(90deg, #3b82f6, #60a5fa); border-radius: 4px;"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="hc__skill-row" style="display:flex; justify-content:space-between; font-size: 0.76rem; font-weight: 600; margin-bottom: 2px;">
+              <span>n8n, Make &amp; Zapier AI Workflows</span><span style="color:#f472b6;">93%</span>
+            </div>
+            <div class="hc__skill-bar" style="height: 5px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;">
+              <div style="width: 93%; height: 100%; background: linear-gradient(90deg, #ec4899, #f472b6); border-radius: 4px;"></div>
             </div>
           </div>
 
@@ -1833,28 +1780,19 @@ setTimeout(function() {
 
           <div>
             <div class="hc__skill-row" style="display:flex; justify-content:space-between; font-size: 0.76rem; font-weight: 600; margin-bottom: 2px;">
-              <span>AI Workflows &amp; Prompt Systems</span><span style="color:#c084fc;">92%</span>
+              <span>Python &amp; Playwright Automation</span><span style="color:#fb7185;">90%</span>
             </div>
             <div class="hc__skill-bar" style="height: 5px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;">
-              <div style="width: 92%; height: 100%; background: linear-gradient(90deg, #a855f7, #c084fc); border-radius: 4px;"></div>
+              <div style="width: 90%; height: 100%; background: linear-gradient(90deg, #e11d48, #fb7185); border-radius: 4px;"></div>
             </div>
           </div>
 
           <div>
             <div class="hc__skill-row" style="display:flex; justify-content:space-between; font-size: 0.76rem; font-weight: 600; margin-bottom: 2px;">
-              <span>Python &amp; Browser Automation</span><span style="color:#f43f5e;">88%</span>
+              <span>WordPress &amp; Website Ops</span><span style="color:#fb923c;">88%</span>
             </div>
             <div class="hc__skill-bar" style="height: 5px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;">
-              <div style="width: 88%; height: 100%; background: linear-gradient(90deg, #e11d48, #fb7185); border-radius: 4px;"></div>
-            </div>
-          </div>
-
-          <div>
-            <div class="hc__skill-row" style="display:flex; justify-content:space-between; font-size: 0.76rem; font-weight: 600; margin-bottom: 2px;">
-              <span>WordPress Catalogue Ops</span><span style="color:#fb923c;">86%</span>
-            </div>
-            <div class="hc__skill-bar" style="height: 5px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;">
-              <div style="width: 86%; height: 100%; background: linear-gradient(90deg, #f97316, #fb923c); border-radius: 4px;"></div>
+              <div style="width: 88%; height: 100%; background: linear-gradient(90deg, #f97316, #fb923c); border-radius: 4px;"></div>
             </div>
           </div>
 
@@ -1889,7 +1827,7 @@ setTimeout(function() {
           AZ
         </div>
         <h3 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 0.2rem; color: #fff;">Abubakar Z.</h3>
-        <p style="font-size: 0.8rem; color: #d4a373; font-weight: 600; margin-bottom: 1.2rem; max-width: 290px; line-height: 1.35;">SEO Growth · B2B Sales · AI Automation</p>
+        <p style="font-size: 0.8rem; color: #d4a373; font-weight: 600; margin-bottom: 1.2rem; max-width: 290px; line-height: 1.35;">n8n · Make · Zapier · Python · SEO · B2B Sales</p>
         
         <div class="hc__back-meta" style="width: 100%; max-width: 285px; font-size: 0.78rem; text-align: left; display:flex; flex-direction:column; gap: 0.65rem; background: rgba(255,255,255,0.04); padding: 1rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); margin-bottom: 1.5rem;">
           <div><span style="color:#888;">Companies:</span> <b>Keenly Digital, Employ Scout, East Hire</b></div>
@@ -2226,7 +2164,7 @@ bindHovers();
 
 /* ---------- Flip calendar: skills on an endless desk-calendar flip ---------- */
 (function flipCalendar(){
-  const SKILLS = ['AI Automation Builder', 'SEO Growth Strategist', 'Outbound B2B Specialist', 'Automation Engineer', 'Organic Growth Lead'];
+  const SKILLS = ['n8n & AI Workflow Builder', 'Python Automation Engineer', 'SEO Growth Strategist', 'B2B Sales & Lead Gen Lead', 'WordPress Ops Specialist'];
   const HOLD = 1700, FLIP = 1250;
   const cal = $('#cal'); if (!cal) return;
   const body = $('.cal__body', cal), leaf = $('.cal__leaf', cal);
@@ -2771,8 +2709,8 @@ const toggleMode = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
 /* ---------- Doors: hover cracks a door open; click swings it open and carries you through it ---------- */
 (function doors(){
   // each door is its own page
-  const ROUTES = ['seo-growth/', 'b2b-lead-gen/', 'ai-workflows/', 'snake-game/', 'wordpress-ops/', 'brand-authority/', 'n8n-pipeline/'];
-  const SLUGS = ['seo-growth', 'b2b-lead-gen', 'ai-workflows', 'snake-game', 'wordpress-ops', 'brand-authority', 'n8n-pipeline'];
+  const ROUTES = ['seo-b2b-wordpress/', 'quora-ai-bot/', 'n8n-pipeline/', 'snake-game/'];
+  const SLUGS = ['seo-b2b-wordpress', 'quora-ai-bot', 'n8n-pipeline', 'snake-game'];
   // a link landing directly at the doors and walks straight through that one
   const HASH_DOOR = SLUGS.indexOf(decodeURIComponent(location.hash.slice(1)));
   if (HASH_DOOR >= 0){
@@ -2832,7 +2770,7 @@ const toggleMode = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
      Opening the door reveals that same live wall, so there is no page swap to glitch. */
   const wallv = $('#wallv');
   // every door has its own room, loaded inside this page, so stepping in and coming back never reloads anything
-  const frames = [], ready = [], TITLES = ['SEO & Organic Growth', 'B2B Lead Generation', 'AI Workflows & Bots', 'Snake Battle Royale Game', 'WordPress Content Ops', 'Brand Authority & Quora', 'No-Code n8n & HubSpot Engine'];
+  const frames = [], ready = [], TITLES = ['SEO, B2B & WordPress', 'Quora AI Bot', 'AI Speed-to-Lead (n8n)', 'Snake Battle Royale Game'];
   let frame = null, frameReady = false, cur = 0, inWall = false, pushed = false, savedGap = null;
   function loadRoom(i){
     if (frames[i]) return;
@@ -2847,7 +2785,7 @@ const toggleMode = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
   const toWall = msg => { try { frame?.contentWindow?.postMessage(msg, location.origin === 'null' ? '*' : location.origin); } catch (e) {} };
   // start fetching the wall once the doors are near, so a click never waits
   if ('IntersectionObserver' in window){
-    const near = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)){ near.disconnect(); setTimeout(() => { warm(4); setTimeout(() => [0, 1, 2, 3, 5, 6].forEach(warm), 1500); }, 600); } }, { rootMargin: '200px' });
+    const near = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)){ near.disconnect(); setTimeout(() => { warm(0); setTimeout(() => [1, 2, 3].forEach(warm), 1500); }, 600); } }, { rootMargin: '200px' });
     near.observe(sec);
   }
 
@@ -2873,13 +2811,10 @@ const toggleMode = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
   // from the nav or a link: go down to the doors, face the right one, then open it and walk in
   // what each door holds: shown beside the door on hover (desktop), under the swipe hint on phones
   const INFO = [
-    ['SEO & Organic Growth', 'Technical site audits, search intent & ranking systems', ['Technical SEO crawls & Core Web Vitals checks', 'Competitor keyword gap & intent mapping', 'Topical content silos & internal link structure', 'Product & FAQ Schema JSON-LD validation', 'Search Console & GA4 organic tracking']],
-    ['B2B Sales & Lead Gen', 'Targeted ICP sourcing, clean data & outbound pipelines', ['Decision-maker lists via Sales Navigator, Apollo & SalesQL', 'Email verification & domain health (SPF/DKIM/DMARC)', 'Bounce-rate cleanup & prospect enrichment', 'Personalized cold outreach & follow-up cadences', 'CRM deal stage tracking & call qualification']],
-    ['AI & Automation', 'Python scripts, Playwright bots & LLM content pipelines', ['QuoraBot Pro video demo (Playwright + SERP filter)', 'Multi-model AI briefs with ChatGPT, Claude & Gemini', 'Human-paced browser sessions & deduplication', 'Automated CSV cleanup & outreach personalization', 'Practical time-saving workflows built for real teams']],
-    ['Snake Battle Royale', 'Real-time multiplayer web game built from scratch', ['Live playable web app at gameabubakar.netlify.app', 'HTML5 2D Canvas arena & smooth multiplayer sync', 'Ably Pub/Sub WebSocket 6-character room codes', 'Desktop Arrow keys + mobile on-screen D-pad', 'Interactive canvas preview & real gameplay captures']],
-    ['WordPress Content Ops', 'Structured product catalogues, schema & editorial QA', ['Clean category trees & vendor taxonomy structure', 'Product, FAQ & Breadcrumb schema markup', 'Internal contextual links across study & guide pages', 'Image compression & mobile layout checks', 'Consistent editorial publishing checklists']],
-    ['Brand Authority & Quora', 'High-intent Q&A discovery & organic search referrals', ['QuoraBot Pro live walkthrough video demo', 'Finding buyer questions already indexing on Google', 'Value-first answers aligned with search intent', 'Consistent brand tone & citation hygiene', 'Tracking long-tail organic referral visibility']],
-    ['No-Code n8n & HubSpot Engine', 'No-code 4-workflow AI Speed-to-Lead & 24/7 organic pipeline', ['Built 100% no-code on n8n Cloud + HubSpot CRM', 'Video walkthrough & thumbnail inside + 40-46s lead flow', 'Live scrape (Firecrawl) + JSON ICP score + Slack 1-click Gmail send', 'Reddit 2h buying-intent radar + 60-day cold HubSpot warm-up', 'Global Error Guard + swaps for Google Sheets & WhatsApp']]
+    ['SEO, B2B & WordPress', 'Organic traffic scaling, B2B outbound pipelines & WordPress ops', ['Technical SEO audits with Ahrefs, Semrush & Screaming Frog (+40% traffic)', 'Search Console & GA4 tracking + Product & FAQ JSON-LD schema', 'B2B decision-maker sourcing via Sales Navigator, Apollo.io & SalesQL', 'DNS & bounce protection (>10% cut to <3%) + CRM qualification (+25% conv)', 'Structured 500+ page WordPress catalogues & editorial publishing SOPs']],
+    ['Quora AI Bot', 'Coded Python & Playwright browser automation + Quora SERP growth', ['Built with Python & Playwright — activates on campaign & SERP triggers', 'Detects account login state and identifies logged-out login pop-ups cleanly', 'Triggers manual CAPTCHA resolution pause when verification appears', 'Dynamic Bezier mouse movement, inertial scrolling & feed actions + backoff recovery', 'Paired with SERP-indexed Quora answers (+90% reach in <60d, 100+ profiles automated)']],
+    ['AI Speed-to-Lead (n8n)', 'No-code 4-workflow automation built visually on n8n + HubSpot (no custom bot code)', ['4-workflow system on n8n Cloud + HubSpot CRM + Slack approvals + Gmail', 'Enriches leads, scores 0–100 ICP fit & syncs priority deals in 40–46 seconds', 'Includes 2h Reddit buying-intent radar & 60-day cold HubSpot warm-up + Error Guard', 'Includes walkthrough video + cover thumbnail + swappable stack (Sheets, WhatsApp)']],
+    ['Snake Battle Royale', 'Real-time multiplayer web game built from scratch', ['Live playable web app at gameabubakar.netlify.app', 'HTML5 2D Canvas arena & smooth multiplayer sync', 'Ably Pub/Sub WebSocket 6-character room codes', 'Desktop Arrow keys + mobile on-screen D-pad', 'Interactive canvas preview & real gameplay captures']]
   ];
   const dinfo = $('#dinfo'), wallEl = $('.doors__wall', sec), MOB = matchMedia('(max-width: 639.98px)');
   units.forEach((u, i) => {
@@ -2944,7 +2879,7 @@ const toggleMode = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
   const mRow = $('.doors__row', sec);
   let mIdx = 0, mForce = -1, mShown = -1;
   const mSpan = () => Math.max(1, sec.offsetHeight - innerHeight);
-  const TOTAL_DOORS = units.length || 7;
+  const TOTAL_DOORS = units.length || 4;
   const MAX_D = TOTAL_DOORS - 1;
   const mobY = i => sec.getBoundingClientRect().top + pageYOffset + (Math.min(MAX_D, Math.max(0, i)) / MAX_D) * mSpan();
   const mDots = $('.doors__dots', sec);
