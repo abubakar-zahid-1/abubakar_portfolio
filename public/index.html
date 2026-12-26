@@ -189,7 +189,7 @@ body.ready .line>span{transform:none;opacity:1}
   .menu-btn{display:none}
   .hdr__right .clock{
     position:absolute;
-    right:1.5rem;
+    right:2.55rem;
     top:calc(100% + .4rem);
     z-index:45;
     padding:.42rem .85rem;
@@ -617,6 +617,14 @@ html:not([data-mode="dark"]) .story__when{color:#5C4242}
 .cord__hit:active,.cord.dragging .cord__hit{cursor:grabbing}
 .cord__hit:focus-visible{outline:2px solid var(--accent);outline-offset:-10px}
 .cord.dragging{cursor:grabbing}
+.cord__hint{position:absolute;left:0;top:0;pointer-events:none;user-select:none;white-space:nowrap;
+  writing-mode:vertical-rl;text-orientation:mixed;
+  font-size:.65625rem;font-weight:500;line-height:1;letter-spacing:.08em;color:rgba(var(--fg-rgb),.54);
+  text-shadow:0 1px 6px var(--background);opacity:0;transition:opacity .55s ease,color .25s ease;will-change:transform,opacity}
+.cord.hint-on .cord__hint{opacity:1}
+.cord.hint-on .cord__hit:hover ~ .cord__hint,.cord.hint-on .cord__hit:focus-visible ~ .cord__hint{color:rgba(var(--fg-rgb),.82)}
+.cord.dragging .cord__hint,.cord.away .cord__hint{opacity:0}
+@media (max-width:639.98px){.cord__hint{font-size:.58rem;letter-spacing:.06em}}
 
 /* ---------- section 2: the doors ---------- */
 :root{
@@ -1271,6 +1279,7 @@ setTimeout(function() {
 <div class="cord" id="cord">
   <canvas class="cord__cv" aria-hidden="true"></canvas>
   <button class="cord__hit" id="cordHit" role="switch" aria-checked="false" aria-label="Dark mode (pull the cord)"></button>
+  <span class="cord__hint" id="cordHint" aria-hidden="true">Pull me down</span>
 </div>
 
 <main id="main">
@@ -2358,13 +2367,13 @@ const toggleMode = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
    clicks the switch (toggles the mode) the way a ceiling pull-cord does; letting go
    lets the spring snap the cord back up and the rope settles under gravity. */
 (function pullCord(){
-  const wrap = $('#cord'), cv = $('.cord__cv', wrap), hit = $('#cordHit');
+  const wrap = $('#cord'), cv = $('.cord__cv', wrap), hit = $('#cordHit'), hint = $('#cordHint');
   const ctx = cv.getContext('2d');
   const N = 26;                         // segments
   const G = 4600;                       // gravity, px/s² (tuned so a ~30 cm cord swings at a lifelike ~1.2 s period)
   const STEP = 1 / 120;                 // fixed physics step
   const ITER = 16;                      // constraint passes
-  let dpr = 1, W = 300, H = 500;
+  let dpr = 1, W = 300, H = 500, hintW = 0, hintH = 0;
   let L = 220, EXT_MAX = 46, HIDDEN = 70, seg = 10, ax = 200, thick = 3.2, knobS = 1;
   let pts = [];                         // {x,y,px,py,w}
   let ext = 0, extV = 0, armed = true;
@@ -2378,8 +2387,8 @@ const toggleMode = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
     const vw = innerWidth, vh = innerHeight;
     let offset;                          // anchor distance from the viewport's right edge
     if (vw >= 1200){ offset = 4.25 * rem; L = Math.min(176, Math.max(132, vh * .18)); EXT_MAX = 64; thick = 3.6; knobS = 1.25; }
-    else if (vw >= 640){ offset = 1.65 * rem; L = Math.min(110, Math.max(85, vh * .10)); EXT_MAX = 54; thick = 3.2; knobS = 1.08; }
-    else { offset = Math.max(24, 1.5 * rem); L = 52; EXT_MAX = 48; thick = 2.9; knobS = 0.95; }
+    else if (vw >= 640){ offset = 2.0 * rem; L = Math.min(110, Math.max(85, vh * .10)); EXT_MAX = 54; thick = 3.2; knobS = 1.08; }
+    else { offset = Math.max(33, 1.95 * rem); L = 52; EXT_MAX = 48; thick = 2.9; knobS = 0.95; }
     HIDDEN = EXT_MAX + 18;
     W = Math.min(vw, 340);
     H = Math.round(L + EXT_MAX + 170);
@@ -2389,7 +2398,7 @@ const toggleMode = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
     // desktop: hang right beside the local-time badge; small screens: stay in dedicated right lane clear of clock
     const ck = document.querySelector('.hdr .clock');
     if (ck && ck.offsetWidth && vw >= 1200){
-      offset = Math.max(1.2 * rem, vw - ck.getBoundingClientRect().right - 1.4 * rem);
+      offset = Math.max(1.85 * rem, vw - ck.getBoundingClientRect().right - 1.4 * rem);
     }
     const newAx = W - offset;
     const total = L + HIDDEN;
@@ -2404,6 +2413,8 @@ const toggleMode = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
       for (const p of pts){ p.x += dx; p.px += dx; }
     }
     ax = newAx;
+    hintW = hint ? hint.offsetWidth : 0;
+    hintH = hint ? hint.offsetHeight : 0;
   }
 
   /* ----- physics ----- */
@@ -2674,6 +2685,17 @@ const toggleMode = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
     // keep the hit target on the knob
     const kx = last.x + Math.cos(ang) * 20 * knobS, ky = last.y + Math.sin(ang) * 20 * knobS;
     hit.style.transform = `translate(${kx}px, ${ky}px)`;
+    if (hint){
+      const hw = hintW || hint.offsetWidth || 11;
+      const hh = hintH || hint.offsetHeight || 78;
+      const mid = ps[Math.round(N * 0.78)];
+      const anchorX = mid ? mid.x : last.x;
+      const gap = Math.round(thick * 0.5 + (innerWidth < 640 ? 11 : 8));
+      const hx = Math.max(6, Math.min(W - hw - 6, anchorX + gap));
+      const desiredBottom = innerWidth < 640 ? (last.y + 30 * knobS) : (last.y - 6);
+      const hy = Math.max(10, Math.min(H - hh - 10, desiredBottom - hh));
+      hint.style.transform = `translate3d(${hx}px, ${hy}px, 0)`;
+    }
   }
 
   // the rope sleeps once it hangs still, so it costs nothing while you scroll; touching, pulling or resizing wakes it
@@ -2703,7 +2725,7 @@ const toggleMode = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
   const drop = () => {
     dropped = true;
     for (const p of pts){ p.px = p.x - .45; }       // a slight sideways swing as it falls
-    setTimeout(() => { live = true; }, 900);
+    setTimeout(() => { live = true; wrap.classList.add('hint-on'); }, 900);
   };
   if (document.body.classList.contains('ready')) drop();
   else addEventListener('intro:ready', () => setTimeout(drop, 650), { once: true });
