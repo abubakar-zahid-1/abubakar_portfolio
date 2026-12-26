@@ -114,6 +114,41 @@
     .mob-qcard__q { font-size: 9.5px; font-weight: 700; color: #fff; line-height: 1.35; }
     .mob-qcard__a { font-size: 8.5px; color: #CBD5E1; margin-top: 4px; line-height: 1.4; }
     .mob-qcard__ft { display: flex; justify-content: space-between; margin-top: 6px; font-size: 8px; color: #6EE7B7; font-weight: 600; }
+
+    /* Play Walkthrough Overlay on Quora AI Bot Video */
+    .vid-wrap { position: relative; width: 100%; height: 100%; background: #05070E; }
+    .vid-play-ov {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 16px;
+      background: linear-gradient(180deg, rgba(5,7,14,0.02) 45%, rgba(5,7,14,0.74) 100%);
+      transition: opacity 0.25s ease;
+    }
+    .vid-wrap.is-playing .vid-play-ov {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .vid-play-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #7C3AED, #3B82F6);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
+      transition: transform 0.2s var(--e-out), filter 0.2s ease;
+    }
+    .vid-play-btn:hover { transform: scale(1.04); filter: brightness(1.07); }
+    .vid-play-btn svg { width: 14px; height: 14px; fill: currentColor; }
   </style>
 </head>
 <body data-room="quora-ai-bot">
@@ -164,19 +199,28 @@
               <div class="mon">
                 <div class="mon__body">
                   <div class="mon__screen is-video">
-                    <div class="scr-media">
+                    <div class="vid-wrap" id="quoraVidWrap">
                       <video
+                        id="quoraDemoVid"
                         class="mon__vid"
                         controls
                         playsinline
                         loop
                         preload="metadata"
                         poster="../assets/video/quora-bot-poster.jpg"
+                        data-poster-first="1"
+                        data-user-paused="1"
                         aria-label="Quora AI Bot (QuoraBot Pro) live Python and Playwright walkthrough video (2m 15s)"
                       >
                         <source src="../assets/video/quora-bot-demo.mp4" type="video/mp4" />
                         <track kind="captions" src="../assets/video/quora-bot-demo.vtt" srclang="en" label="English Subtitles" />
                       </video>
+                      <div class="vid-play-ov">
+                        <button class="vid-play-btn" type="button" id="quoraPosterPlay" aria-label="Play Quora AI Bot walkthrough video with audio">
+                          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                          <span>Play Walkthrough (2:15)</span>
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -186,8 +230,9 @@
               <div class="scr-dock">
                 <span class="scr-pill"><i class="dot"></i>Quora AI Bot Demo (2m 15s)</span>
                 <div class="scr-tabs">
-                  <button class="scr-tab is-on" type="button" data-vid-toggle="play" aria-pressed="true">Pause</button>
+                  <button class="scr-tab" type="button" data-vid-toggle="play" aria-pressed="false">Play Video</button>
                   <button class="scr-tab is-on" type="button" data-vid-toggle="mute" aria-pressed="true">Voice &amp; Music: On</button>
+                  <button class="scr-tab" type="button" id="quoraResetPoster">Thumbnail</button>
                 </div>
               </div>
             </div>
@@ -348,6 +393,40 @@
   <script src="../js/room-stack.js" defer></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
+      var vid = document.getElementById('quoraDemoVid');
+      var wrap = document.getElementById('quoraVidWrap');
+      var overlayBtn = document.getElementById('quoraPosterPlay');
+      var resetBtn = document.getElementById('quoraResetPoster');
+
+      function startWalkthrough() {
+        if (!vid) return;
+        vid.dataset.userPaused = '0';
+        if (vid.dataset.userMuted !== '1') {
+          vid.muted = false;
+          vid.volume = 1;
+          vid.dataset.autoMuted = '0';
+        }
+        vid.play().catch(function () {});
+        if (wrap) wrap.classList.add('is-playing');
+      }
+
+      if (vid && wrap) {
+        vid.addEventListener('play', function () { wrap.classList.add('is-playing'); });
+        vid.addEventListener('pause', function () {
+          if (vid.currentTime < 0.25) wrap.classList.remove('is-playing');
+        });
+      }
+      if (overlayBtn) overlayBtn.addEventListener('click', startWalkthrough);
+      if (resetBtn && vid) {
+        resetBtn.addEventListener('click', function () {
+          vid.dataset.userPaused = '1';
+          vid.pause();
+          try { vid.currentTime = 0; } catch (e) {}
+          vid.load();
+          if (wrap) wrap.classList.remove('is-playing');
+        });
+      }
+
       document.querySelectorAll('[data-tab-scope]').forEach(function (scope) {
         var btns = scope.querySelectorAll('[data-tab-btn]');
         var panels = scope.querySelectorAll('[data-tab-panel]');

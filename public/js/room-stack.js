@@ -8,7 +8,8 @@
     { slug: 'seo-b2b-wordpress', href: '../seo-b2b-wordpress/', label: 'SEO, B2B & WP',          door: 'door:0' },
     { slug: 'quora-ai-bot',      href: '../quora-ai-bot/',      label: 'Quora AI Bot',           door: 'door:1' },
     { slug: 'n8n-pipeline',      href: '../n8n-pipeline/',      label: 'AI Speed-to-Lead (n8n)', door: 'door:2' },
-    { slug: 'snake-game',        href: '../snake-game/',        label: 'Snake Game',             door: 'door:3' }
+    { slug: 'ai-voice-whatsapp', href: '../ai-voice-whatsapp/', label: '24/7 Voice & WhatsApp',  door: 'door:3' },
+    { slug: 'snake-game',        href: '../snake-game/',        label: 'Snake Game',             door: 'door:4' }
   ];
 
   const isEmbed = /[?&]embed\b/.test(location.search);
@@ -121,7 +122,7 @@
         '<div class="rn__psep"></div>' +
         '<a class="rn__pitem" href="../#about" data-nav="about"><span>Experience Timeline</span><small>Career</small></a>' +
         '<a class="rn__pitem" href="../#contact-footer" data-nav="contact"><span>Contact &amp; Inquiry</span><small>Reach Out</small></a>' +
-        '<a class="rn__pitem" href="../#works" data-back><span>Return to Corridor</span><small>4 Doors</small></a>' +
+        '<a class="rn__pitem" href="../#works" data-back><span>Return to Corridor</span><small>5 Doors</small></a>' +
       '</div>';
 
     // Re-apply icon for current mode
@@ -219,7 +220,7 @@
         '<div class="room-pager">' +
           '<div class="room-pager__group">' +
             (prev ? '<a class="btn btn--ghost" href="' + prev.href + '" data-nav="' + prev.door + '">← ' + prev.label + '</a>' : '') +
-            '<a class="btn btn--ghost" href="../#works" data-back>All 4 Doors</a>' +
+            '<a class="btn btn--ghost" href="../#works" data-back>All 5 Doors</a>' +
           '</div>' +
           '<div class="room-pager__group">' +
             (next ? '<a class="btn" href="' + next.href + '" data-nav="' + next.door + '">Next: ' + next.label + ' →</a>' : '') +
@@ -334,6 +335,8 @@
         syncVideoControls(v);
       });
       v.addEventListener('pause', function () { syncVideoControls(v); });
+      v.addEventListener('emptied', function () { syncVideoControls(v); });
+      v.addEventListener('loadedmetadata', function () { syncVideoControls(v); });
       v.addEventListener('volumechange', function () { syncVideoControls(v); });
       syncVideoControls(v);
     });

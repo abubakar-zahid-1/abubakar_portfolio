@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>24/7 AI Voice Receptionist &amp; Bilingual WhatsApp Agent — Abubakar Z.</title>
+  <meta name="description" content="Complete plug-and-play 24/7 AI Front Desk &amp; Appointment Booking System combining a real-time Vapi AI Voice Call Agent with an Official Meta WhatsApp Business Receptionist (English, Roman Urdu &amp; 50/50 Mix, Voice-Note In to Voice-Audio Out, Google Calendar, Calendly &amp; HubSpot CRM)." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231A1818'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' fill='%23FBFAF8'%3EA%3C/text%3E%3C/svg%3E" />
+  <script>
+    if (/[?&]embed\b/.test(location.search)) document.documentElement.classList.add('embed');
+    try { if (localStorage.getItem('az-theme-mode') === 'dark') document.documentElement.setAttribute('data-mode', 'dark'); } catch (e) {}
+  </script>
+  <link rel="preload" href="../fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/room-stack.css" />
+  <style>
+    :root {
+      --accent: #0F766E;
+      --accent-soft: rgba(15, 118, 110, 0.12);
+      --wa: #25D366;
+      --vapi: #14B8A6;
+    }
+    html[data-mode="dark"] {
+      --accent: #2DD4BF;
+      --accent-soft: rgba(45, 212, 191, 0.15);
+    }
+
+    .omni-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(37, 211, 102, 0.14), rgba(20, 184, 166, 0.14));
+      border: 1px solid rgba(20, 184, 166, 0.36);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--fg);
+      margin-bottom: 10px;
+    }
+    .omni-banner i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--wa);
+      box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.25);
+    }
+
+    .logo-strip { display: flex; flex-wrap: wrap; gap: 7px; }
+    .logo-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 10px 5px 7px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--card-line);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .logo-chip__box {
+      width: 19px;
+      height: 19px;
+      border-radius: 5px;
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+      flex-shrink: 0;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+    .logo-chip__box img { width: 14px; height: 14px; object-fit: contain; display: block; }
+
+    /* Play Walkthrough Overlay on Video */
+    .vid-wrap { position: relative; width: 100%; height: 100%; background: #050912; }
+    .vid-play-ov {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 16px;
+      background: linear-gradient(180deg, rgba(5,9,18,0.02) 45%, rgba(5,9,18,0.74) 100%);
+      transition: opacity 0.25s ease;
+    }
+    .vid-wrap.is-playing .vid-play-ov {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .vid-play-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #10B981, #0D9488);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
+      transition: transform 0.2s var(--e-out), filter 0.2s ease;
+    }
+    .vid-play-btn:hover { transform: scale(1.04); filter: brightness(1.07); }
+    .vid-play-btn svg { width: 14px; height: 14px; fill: currentColor; }
+
+    .scr-view { display: none; flex-direction: column; gap: 7px; flex: 1; min-height: 0; }
+    .scr-view.is-active { display: flex; }
+
+    .wf-subh {
+      margin: 14px 0 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .wf-impact {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      width: 100%;
+      margin-top: 12px;
+    }
+    .wf-imp-card {
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--card-line);
+    }
+    .wf-imp-card b { display: block; font-size: 13px; font-weight: 800; color: var(--fg); line-height: 1.2; }
+    .wf-imp-card span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; line-height: 1.3; }
+
+    /* Monitor Screen Components */
+    .call-card {
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: rgba(255,255,255,0.045);
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .call-card.is-live {
+      background: rgba(16, 185, 129, 0.09);
+      border-color: rgba(52, 211, 153, 0.36);
+    }
+    .call-top { display: flex; justify-content: space-between; align-items: center; font-size: 10px; font-weight: 700; color: #F8FAFC; }
+    .call-sub { font-size: 9px; color: #CBD5E1; line-height: 1.38; }
+    .wave-pill { font-size: 8.5px; padding: 2px 7px; border-radius: 999px; background: rgba(45,212,191,0.18); color: #5EEAD4; font-weight: 700; }
+    .warn-pill { font-size: 8.5px; padding: 2px 7px; border-radius: 999px; background: rgba(251,191,36,0.18); color: #FDE68A; font-weight: 700; }
+
+    .gate-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .gate-box { padding: 7px 8px; border-radius: 8px; background: rgba(255,255,255,0.045); border: 1px solid rgba(52,211,153,0.28); }
+    .gate-box small { display: block; font-size: 7.5px; text-transform: uppercase; letter-spacing: 0.07em; color: #94A3B8; }
+    .gate-box b { display: block; font-size: 9.5px; color: #6EE7B7; margin-top: 2px; }
+
+    .suite-row {
+      display: grid;
+      grid-template-columns: 24px 1fr auto;
+      gap: 8px;
+      align-items: center;
+      padding: 6px 8px;
+      border-radius: 7px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      font-size: 9px;
+    }
+    .suite-no {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: rgba(45,212,191,0.16);
+      color: #5EEAD4;
+      font-weight: 800;
+      font-size: 8.5px;
+      display: grid;
+      place-items: center;
+    }
+    .suite-row b { color: #F8FAFC; font-weight: 700; }
+    .suite-tag { font-size: 8px; font-weight: 700; padding: 2px 6px; border-radius: 999px; background: rgba(37,211,102,0.16); color: #86EFAC; white-space: nowrap; }
+
+    /* 3D Phone WhatsApp UI */
+    .wa-app {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 25px 9px 9px;
+      gap: 6px;
+      background: #0B141A;
+      color: #E9EDEF;
+      overflow: hidden;
+    }
+    .wa-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 5px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .wa-hdr b { font-size: 10px; color: #F8FAFC; }
+    .wa-hdr span { font-size: 7.8px; padding: 2px 6px; border-radius: 999px; background: rgba(37,211,102,0.2); color: #86EFAC; font-weight: 700; }
+    .wa-msg {
+      padding: 6px 8px;
+      border-radius: 9px;
+      font-size: 8px;
+      line-height: 1.36;
+      background: #202C33;
+      border: 1px solid rgba(255,255,255,0.07);
+    }
+    .wa-msg.is-bot {
+      background: #005C4B;
+      border-color: rgba(37,211,102,0.32);
+    }
+    .wa-lbl { display: block; font-size: 7.2px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #86EFAC; margin-bottom: 2px; }
+    .wa-msg:not(.is-bot) .wa-lbl { color: #93C5FD; }
+    .wa-audio {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 6px;
+      border-radius: 6px;
+      background: rgba(0,0,0,0.24);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 7.8px;
+      color: #A7F3D0;
+      margin-top: 2px;
+    }
+    .wa-form {
+      padding: 7px 8px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(45,212,191,0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 8px;
+    }
+    .wa-field { padding: 3px 6px; border-radius: 5px; background: rgba(0,0,0,0.32); color: #CBD5E1; font-size: 7.8px; }
+
+    @media (max-width: 639.98px) {
+      .wf-impact { grid-template-columns: 1fr; }
+      .gate-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body data-room="ai-voice-whatsapp">
+  <div id="roomNavMount"></div>
+
+  <main>
+    <!-- Hero / Overview Banner -->
+    <section class="wrap intro">
+      <div>
+        <div class="omni-banner"><i aria-hidden="true"></i><span>24/7 AI Voice + WhatsApp Chat &amp; Voice Agent · 11-Workflow Production Suite</span></div>
+        <p class="intro__eyebrow">04 / Omnichannel AI Front Desk &amp; Appointment Engine</p>
+        <h1 class="intro__h1">24/7 <em>AI Voice Receptionist</em> &amp; Adaptive Bilingual WhatsApp Engine</h1>
+        <p class="intro__sub">A complete, plug-and-play 24/7 AI Front Desk &amp; Appointment Booking System built for service businesses, agencies, clinics, real estate teams, and consultants. It combines a real-time AI Voice Call Agent (for websites and business phone lines) with an Official Meta WhatsApp Business Receptionist that handles text messages, voice notes (replying directly in spoken voice audio), live Google Calendar scheduling, HubSpot CRM syncing, and human handoffs automatically—without missing a single lead after hours.</p>
+      </div>
+      <div class="intro__side">
+        <span class="intro__meta-label">Production Tech Stack</span>
+        <div class="logo-strip">
+          <span class="logo-chip"><span class="logo-chip__box"><img src="../assets/img/logos/n8n.svg" alt="n8n Cloud" /></span>n8n Cloud</span>
+          <span class="logo-chip"><span class="logo-chip__box"><img src="../assets/img/logos/whatsapp.svg" alt="Meta WhatsApp Cloud API" /></span>Meta WhatsApp API</span>
+          <span class="logo-chip"><span class="logo-chip__box"><img src="../assets/img/logos/gemini.svg" alt="Google Gemini 3.5 Flash Lite" /></span>Gemini 3.5 Flash Lite</span>
+          <span class="logo-chip"><span class="logo-chip__box"><img src="../assets/img/logos/gcal.svg" alt="Google Calendar" /></span>Google Calendar</span>
+          <span class="logo-chip"><span class="logo-chip__box"><img src="../assets/img/logos/calendly.svg" alt="Calendly" /></span>Calendly</span>
+          <span class="logo-chip"><span class="logo-chip__box"><img src="../assets/img/logos/hubspot.svg" alt="HubSpot CRM" /></span>HubSpot CRM</span>
+          <span class="logo-chip"><span class="logo-chip__box"><img src="../assets/img/logos/gmail.svg" alt="Gmail" /></span>Gmail + Vapi Voice AI</span>
+        </div>
+        <a class="intro__action" href="../#contact-footer" data-nav="contact">Deploy Custom 24/7 AI Receptionist →</a>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="stack">
+
+        <!-- Window 01: Live Video Walkthrough + Real-World Problem It Solves -->
+        <article class="card">
+          <div class="card__in">
+            <div class="card__info">
+              <div class="card__win"><span class="card__win-dots"><i></i><i></i><i></i></span>Window 01 · Live Video Demo &amp; Problem Solved</div>
+              <h2 class="card__h">Eliminating 35%–60% Missed Leads Across Calls &amp; WhatsApp</h2>
+              <p class="card__p">Businesses lose <strong>35%–60% of high-intent inquiries</strong> when calls go unanswered, WhatsApp voice notes sit unread for hours, or staff manually copy details into calendars and CRMs. Hiring a 24/7 bilingual receptionist typically costs <strong>$1,500–$3,500/month</strong> and still risks slow replies, missed follow-ups, and double-booked meetings.</p>
+              <ul class="card__points">
+                <li><strong>Instant 24/7 Coverage (&lt; 2s Response):</strong> Replaces manual front-desk hustle across both live phone/website voice calls and Official WhatsApp chat + voice notes.</li>
+                <li><strong>Both Text &amp; Voice Replies:</strong> Replies in crisp mobile text for typed messages and natural spoken WhatsApp voice audio when customers send voice notes.</li>
+                <li><strong>Conflict-Free Booking &amp; CRM Sync:</strong> Live Google Calendar verification, Calendly sync, HubSpot CRM updates, and instant owner/team WhatsApp alerts.</li>
+              </ul>
+              <div class="tags">
+                <span class="tag">n8n Cloud + Vapi Voice AI</span>
+                <span class="tag">Official WhatsApp Cloud API</span>
+                <span class="tag">Chat + Voice Replies</span>
+                <span class="tag">Zero Double-Bookings</span>
+              </div>
+              <div class="card__btns">
+                <button class="btn" type="button" data-play-voicewa>▶ Watch Video Walkthrough</button>
+                <a class="btn btn--ghost" href="../#contact-footer" data-nav="contact">Request Custom Setup →</a>
+              </div>
+            </div>
+            <div class="stage" data-scr-scope>
+              <div class="mon">
+                <div class="mon__body">
+                  <div class="mon__screen is-video">
+                    <div class="vid-wrap" id="voiceWaVidWrap">
+                      <video
+                        id="voiceWaVid"
+                        class="mon__vid"
+                        controls
+                        playsinline
+                        preload="metadata"
+                        poster="../assets/video/ai-voice-whatsapp-poster.jpg"
+                        data-poster-first="1"
+                        data-user-paused="1"
+                        aria-label="24/7 AI Voice Receptionist and Adaptive Bilingual WhatsApp Appointment Engine walkthrough video (2m 16s)"
+                      >
+                        <source src="../assets/video/ai-voice-whatsapp-demo.mp4" type="video/mp4" />
+                      </video>
+                      <div class="vid-play-ov">
+                        <button class="vid-play-btn" type="button" id="voiceWaPosterPlay" aria-label="Play walkthrough video with audio">
+                          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                          <span>Play Walkthrough (2:16)</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="mon__neck" aria-hidden="true"></div>
+                <div class="mon__foot" aria-hidden="true"></div>
+              </div>
+              <div class="scr-dock">
+                <span class="scr-pill"><i class="dot"></i>AI Voice + WhatsApp Walkthrough (2m 16s)</span>
+                <div class="scr-tabs">
+                  <button class="scr-tab" type="button" data-vid-toggle="play" aria-pressed="false">Play Video</button>
+                  <button class="scr-tab is-on" type="button" data-vid-toggle="mute" aria-pressed="true">Voice &amp; Music: On</button>
+                  <button class="scr-tab" type="button" id="voiceWaResetPoster">Thumbnail</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Window 02: 24/7 Real-Time AI Voice Call Agent & Dropped/Unbooked Call Recovery -->
+        <article class="card flip">
+          <div class="card__in">
+            <div class="card__info">
+              <div class="card__win"><span class="card__win-dots"><i></i><i></i><i></i></span>Window 02 · Voice Call Agent &amp; Auto-Recovery</div>
+              <h2 class="card__h">24/7 Real-Time AI Voice Agent (Sara) + Dropped-Call WhatsApp Recovery</h2>
+              <p class="card__p">Deployed directly on your website or business phone line, <strong>Sara</strong> greets callers naturally, answers business questions, checks live Google Calendar slots mid-call, and books appointments before the caller hangs up.</p>
+              <ul class="card__points">
+                <li><strong>Mid-Call Live Calendar Lookup:</strong> Queries real-time Google Calendar availability while speaking with the caller and locks confirmed appointments on the spot.</li>
+                <li><strong>Post-Call Transcript Analysis:</strong> The moment a call ends, the workflow analyzes the full transcript, logs the interaction, and updates <strong>HubSpot CRM</strong> when contact details are captured.</li>
+                <li><strong>Unbooked Caller WhatsApp Recovery:</strong> Sends a concise call summary to the business owner on WhatsApp and automatically messages unbooked/dropped callers on WhatsApp with a <strong>1-tap Calendly link</strong> to finish booking anytime.</li>
+              </ul>
+              <div class="tags">
+                <span class="tag">Vapi Voice AI</span>
+                <span class="tag">Mid-Call Calendar Webhook</span>
+                <span class="tag">Transcript CRM Sync</span>
+                <span class="tag">WhatsApp Call Recovery</span>
+              </div>
+            </div>
+            <div class="stage" data-tab-scope>
+              <div class="mon">
+                <div class="mon__body">
+                  <div class="mon__screen">
+                    <div class="scr-app">
+                      <div class="scr-bar">
+                        <div class="scr-dots"><span></span><span></span><span></span></div>
+                        <div class="scr-url">vapi-voice-engine · Sara 24/7 Receptionist</div>
+                        <span class="scr-badge">Voice Live</span>
+                      </div>
+                      <div class="scr-body">
+                        <div class="scr-view is-active" data-tab-panel="midcall">
+                          <div class="call-card is-live">
+                            <div class="call-top"><span>Sara — Live Website / Phone Call</span><span class="wave-pill">● Speaking (&lt; 2s)</span></div>
+                            <div class="call-sub">"Hi! Thank you for calling. Let me check tomorrow morning's live calendar slots for you right now..."</div>
+                          </div>
+                          <div class="call-card">
+                            <div class="call-top"><span>Mid-Call Webhook: check_calendar_availability</span><span class="wave-pill">2 Slots Open</span></div>
+                            <div class="call-sub">10:00 AM &amp; 11:30 AM PKT verified open on Google Calendar → collects Name, Email &amp; 1-line brief mid-call.</div>
+                          </div>
+                          <div class="call-card">
+                            <div class="call-top"><span>Instant Confirmation Dispatched</span><span class="wave-pill">Synced</span></div>
+                            <div class="call-sub">Google Calendar invite locked + WhatsApp &amp; Gmail confirmation sent while caller is on the line.</div>
+                          </div>
+                        </div>
+                        <div class="scr-view" data-tab-panel="recovery">
+                          <div class="call-card">
+                            <div class="call-top"><span>1. Call Ended Early / Unbooked</span><span class="warn-pill">Transcript Parsed</span></div>
+                            <div class="call-sub">Post-call engine extracts caller intent, questions asked, and any contact fields into n8n Data Tables + HubSpot CRM.</div>
+                          </div>
+                          <div class="call-card">
+                            <div class="call-top"><span>2. Owner WhatsApp Summary</span><span class="wave-pill">Owner Alerted</span></div>
+                            <div class="call-sub">Sends concise call digest &amp; lead status directly to business owner's WhatsApp in seconds.</div>
+                          </div>
+                          <div class="call-card is-live">
+                            <div class="call-top"><span>3. Caller WhatsApp Recovery Link</span><span class="wave-pill">1-Tap Calendly</span></div>
+                            <div class="call-sub">Automatically messages unbooked caller on WhatsApp with a 1-tap Calendly link so zero leads slip away.</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="mon__neck" aria-hidden="true"></div>
+                <div class="mon__foot" aria-hidden="true"></div>
+              </div>
+              <div class="scr-dock">
+                <div class="scr-tabs">
+                  <button class="scr-tab is-on" type="button" data-tab-btn="midcall" aria-pressed="true">Mid-Call Voice Booking</button>
+                  <button class="scr-tab" type="button" data-tab-btn="recovery" aria-pressed="false">Dropped-Call Recovery</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Window 03: Adaptive 3-Mode Language Matching & Voice-Note-In to Voice-Audio-Out (3D Phone) -->
+        <article class="card">
+          <div class="card__in">
+            <div class="card__info">
+              <div class="card__win"><span class="card__win-dots"><i></i><i></i><i></i></span>Window 03 · Bilingual AI &amp; Voice-to-Voice WhatsApp</div>
+              <h2 class="card__h">Adaptive 3-Mode Language Matching &amp; Voice-Note → Spoken Audio Replies</h2>
+              <p class="card__p">On both live calls and Official Meta WhatsApp, the receptionist adapts dynamically to the customer's exact language style on <strong>every single turn</strong>—and replies to voice notes with natural spoken voice audio.</p>
+              <ul class="card__points">
+                <li><strong>Pure English → 100% Clear English:</strong> Switches immediately on the very next turn even if earlier messages were in Urdu.</li>
+                <li><strong>Roman Urdu &amp; 50/50 Bilingual Mix:</strong> Replies in smooth, polite Roman Urdu (English alphabets) or mirrors the customer's exact 50/50 English + Roman Urdu mix; re-explains simply in that same style if asked for clarification.</li>
+                <li><strong>WhatsApp Voice-Note In → Spoken Voice-Audio Out:</strong> Listens to customer voice notes verbatim and replies with a spoken WhatsApp voice message—dropping any needed booking/handoff link cleanly right underneath the audio bubble.</li>
+              </ul>
+              <div class="tags">
+                <span class="tag">English · Roman Urdu · 50/50 Mix</span>
+                <span class="tag">Voice-In → Voice-Audio Out</span>
+                <span class="tag">Gemini 3.5 Flash Lite</span>
+                <span class="tag">Turn-by-Turn Switching</span>
+              </div>
+            </div>
+            <div class="stage" data-tab-scope>
+              <div class="phone">
+                <div class="phone__body">
+                  <span class="phone__btn phone__btn--p"></span>
+                  <span class="phone__btn phone__btn--v1"></span>
+                  <span class="phone__btn phone__btn--v2"></span>
+                  <div class="phone__screen">
+                    <div class="island" aria-hidden="true"></div>
+                    <div class="sbar" aria-hidden="true"><span>24/7</span><span>WHATSAPP</span></div>
+                    <div class="wa-app">
+                      <div class="wa-hdr">
+                        <b>Official WhatsApp AI</b>
+                        <span>Online 24/7</span>
+                      </div>
+                      <!-- Tab 1: 3-Mode Bilingual -->
+                      <div class="scr-view is-active" data-tab-panel="lang">
+                        <div class="wa-msg">
+                          <span class="wa-lbl">Customer · 50/50 Mix</span>
+                          "Mujhe clinic appointment automation set karwani hai, how does booking work?"
+                        </div>
+                        <div class="wa-msg is-bot">
+                          <span class="wa-lbl">AI · Matched 50/50 Mix</span>
+                          "Bilkul! Hum aapke live Google Calendar ke saath connect karte hain taake slots real-time check hon."
+                        </div>
+                        <div class="wa-msg">
+                          <span class="wa-lbl">Customer · Switches to Pure English</span>
+                          "Great, can we schedule a quick call tomorrow morning?"
+                        </div>
+                        <div class="wa-msg is-bot">
+                          <span class="wa-lbl">AI · Instant 100% English Switch</span>
+                          "Of course! Tomorrow at 10:00 AM and 11:30 AM are open. Please share your Full Name, Email, and a 1-line brief."
+                        </div>
+                      </div>
+                      <!-- Tab 2: Voice-Note In -> Voice-Audio Out -->
+                      <div class="scr-view" data-tab-panel="vnote">
+                        <div class="wa-msg">
+                          <span class="wa-lbl">Customer Voice Note (0:14)</span>
+                          <div class="wa-audio">▶ ılıllılılıllı 0:14 · Roman Urdu</div>
+                        </div>
+                        <div class="wa-msg is-bot">
+                          <span class="wa-lbl">AI Spoken Voice Reply (0:18)</span>
+                          <div class="wa-audio">▶ ılıllılılıllı 0:18 · Spoken Audio</div>
+                        </div>
+                        <div class="wa-msg is-bot">
+                          <span class="wa-lbl">Clean Link Underneath Audio</span>
+                          Booking / Handoff Form: https://booking.link/handoff
+                        </div>
+                      </div>
+                      <!-- Tab 3: Talk to a Real Person Form -->
+                      <div class="scr-view" data-tab-panel="human">
+                        <div class="wa-msg">
+                          <span class="wa-lbl">Customer</span>
+                          "I want to talk to a real person on your team."
+                        </div>
+                        <div class="wa-form">
+                          <b style="color:#5EEAD4">Talk to a Specialist (Auto-Linked WA #)</b>
+                          <div class="wa-field">1. Full Name: Sarah Khan</div>
+                          <div class="wa-field">2. Email: sarah@clinic.com</div>
+                          <div class="wa-field">3. Brief: Custom WhatsApp + Voice setup</div>
+                          <div style="color:#86EFAC;font-weight:700;">✓ Logged → HubSpot + Team WhatsApp Alert</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="scr-dock">
+                <div class="scr-tabs">
+                  <button class="scr-tab is-on" type="button" data-tab-btn="lang" aria-pressed="true">3-Mode Bilingual</button>
+                  <button class="scr-tab" type="button" data-tab-btn="vnote" aria-pressed="false">Voice → Voice</button>
+                  <button class="scr-tab" type="button" data-tab-btn="human" aria-pressed="false">Human Handoff</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Window 04: Smart 3-Field Pre-Booking Gate, Conflict Guard, Human Handoff & Audit Logs -->
+        <article class="card flip">
+          <div class="card__in">
+            <div class="card__info">
+              <div class="card__win"><span class="card__win-dots"><i></i><i></i><i></i></span>Window 04 · Booking Gate, Handoff &amp; Error Guard</div>
+              <h2 class="card__h">3-Field Conflict-Guarded Calendar Sync, Human Handoff &amp; Audit Monitoring</h2>
+              <p class="card__p">The receptionist never pushes meetings unprompted. When a prospect asks to book on a call or inside WhatsApp, it verifies live <strong>Google Calendar</strong> slots first and enforces strict backend validation before locking any event.</p>
+              <ul class="card__points">
+                <li><strong>Mandatory 3-Field Pre-Booking Gate:</strong> Strictly collects <strong>Full Name</strong>, <strong>Valid Email Address</strong>, and a <strong>short 1-line discussion description</strong>—with live double-booking prevention before sending Google Calendar, WhatsApp, and Email confirmations.</li>
+                <li><strong>"Talk to a Real Person" Mobile Handoff:</strong> Immediately shares an auto-linked 3-field mobile web form inside WhatsApp (phone number pre-linked), syncing HubSpot CRM and alerting the team on WhatsApp in seconds.</li>
+                <li><strong>Calendly Sync &amp; WhatsApp Error Monitor:</strong> Syncs direct Calendly self-bookings/cancellations into production Data Tables + HubSpot CRM while a dedicated WhatsApp &amp; fallback email error monitor catches any issue instantly.</li>
+              </ul>
+              <div class="tags">
+                <span class="tag">3-Field Validation Gate</span>
+                <span class="tag">Double-Booking Lock</span>
+                <span class="tag">Auto-Linked Handoff Form</span>
+                <span class="tag">Calendly + Error Monitor</span>
+              </div>
+            </div>
+            <div class="stage" data-tab-scope>
+              <div class="mon">
+                <div class="mon__body">
+                  <div class="mon__screen">
+                    <div class="scr-app">
+                      <div class="scr-bar">
+                        <div class="scr-dots"><span></span><span></span><span></span></div>
+                        <div class="scr-url">booking-guard · Google Calendar · Calendly · HubSpot</div>
+                        <span class="scr-badge">0 Conflicts</span>
+                      </div>
+                      <div class="scr-body">
+                        <div class="scr-view is-active" data-tab-panel="gate">
+                          <div class="gate-grid">
+                            <div class="gate-box"><small>Required 01</small><b>Full Name ✓</b></div>
+                            <div class="gate-box"><small>Required 02</small><b>Valid Email ✓</b></div>
+                            <div class="gate-box"><small>Required 03</small><b>1-Line Brief ✓</b></div>
+                          </div>
+                          <div class="call-card">
+                            <div class="call-top"><span>Backend Validation + Double-Booking Check</span><span class="wave-pill">Slot Free</span></div>
+                            <div class="call-sub">Blocks incomplete inputs or overlapping calendar requests across concurrent Voice + WhatsApp sessions.</div>
+                          </div>
+                          <div class="call-card is-live">
+                            <div class="call-top"><span>Google Calendar Event Created</span><span class="wave-pill">Confirmed</span></div>
+                            <div class="call-sub">Instant calendar invite + WhatsApp confirmation + Gmail receipt dispatched automatically.</div>
+                          </div>
+                        </div>
+                        <div class="scr-view" data-tab-panel="audit">
+                          <div class="call-card">
+                            <div class="call-top"><span>Calendly Booking &amp; Cancellation Sync</span><span class="wave-pill">2-Way CRM</span></div>
+                            <div class="call-sub">Direct Calendly self-bookings and cancellations sync alongside Voice &amp; WhatsApp bookings into Data Tables + HubSpot CRM.</div>
+                          </div>
+                          <div class="call-card is-live">
+                            <div class="call-top"><span>Centralized WhatsApp Error Monitor</span><span class="wave-pill">Armed 24/7</span></div>
+                            <div class="call-sub">Watches all 11 production workflows with instant WhatsApp incident alerts + fallback Gmail notifications—zero silent failures.</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="mon__neck" aria-hidden="true"></div>
+                <div class="mon__foot" aria-hidden="true"></div>
+              </div>
+              <div class="scr-dock">
+                <div class="scr-tabs">
+                  <button class="scr-tab is-on" type="button" data-tab-btn="gate" aria-pressed="true">3-Field Booking Gate</button>
+                  <button class="scr-tab" type="button" data-tab-btn="audit" aria-pressed="false">Calendly &amp; Error Monitor</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Window 05: 11-Workflow Production Suite & 100% Plug-and-Play Customization -->
+        <article class="card">
+          <div class="card__in">
+            <div class="card__info">
+              <div class="card__win"><span class="card__win-dots"><i></i><i></i><i></i></span>Window 05 · 11-Workflow Suite &amp; Custom Stack</div>
+              <h2 class="card__h">11-Workflow Production Suite — 100% Plug-and-Play &amp; Tailored to Your Business</h2>
+              <p class="card__p">Connect your website, official WhatsApp Business number, calendar, and CRM to run 24/7. Every call script, custom greeting, FAQ bank, intake rule, or CRM/sheet integration can be customized cleanly to your exact workflow.</p>
+              <div class="wf-impact">
+                <div class="wf-imp-card"><b>11 Workflows</b><span>End-to-End Production Suite</span></div>
+                <div class="wf-imp-card"><b>&lt; 2 Seconds</b><span>24/7 Voice &amp; WhatsApp Reply</span></div>
+                <div class="wf-imp-card"><b>3 Languages</b><span>English · Roman Urdu · 50/50 Mix</span></div>
+                <div class="wf-imp-card"><b>100% Tailored</b><span>Scripts, Sheets, Slack &amp; Any CRM</span></div>
+              </div>
+              <p class="wf-subh">Custom Integrations Available On Request</p>
+              <ul class="card__points">
+                <li><strong>Custom Call &amp; Chat Persona:</strong> Your exact greeting, service FAQs, pricing rules, and custom qualification fields.</li>
+                <li><strong>Flexible CRM &amp; Sheet Logs:</strong> HubSpot CRM out of the box, or tailored for <strong>Google Sheets, GoHighLevel, Pipedrive, Slack, or custom webhooks</strong>.</li>
+                <li><strong>One-Click Provisioning:</strong> Includes 1-click Vapi assistant setup/sync workflow and Meta WhatsApp Business live-mode endpoints.</li>
+              </ul>
+              <div class="tags">
+                <span class="tag">n8n Cloud</span>
+                <span class="tag">Vapi Voice AI</span>
+                <span class="tag">Meta WhatsApp Cloud API</span>
+                <span class="tag">Gemini 3.5 Flash Lite</span>
+                <span class="tag">Google Calendar</span>
+                <span class="tag">Calendly</span>
+                <span class="tag">HubSpot CRM</span>
+                <span class="tag">Gmail</span>
+              </div>
+              <div class="card__btns">
+                <a class="btn" href="../#contact-footer" data-nav="contact">Contact Me for Custom Setup →</a>
+                <a class="btn btn--ghost" href="../n8n-pipeline/" data-nav="door:2">See AI Speed-to-Lead (n8n) →</a>
+              </div>
+            </div>
+            <div class="stage">
+              <div class="mon">
+                <div class="mon__body">
+                  <div class="mon__screen">
+                    <div class="scr-app">
+                      <div class="scr-bar">
+                        <div class="scr-dots"><span></span><span></span><span></span></div>
+                        <div class="scr-url">n8n.cloud — 11_workflow_production_suite</div>
+                        <span class="scr-badge">Plug &amp; Play</span>
+                      </div>
+                      <div class="scr-body">
+                        <div style="overflow:hidden;flex:1;min-height:0;">
+                          <div class="scr-scroll" data-autoscroll data-speed="0.20">
+                            <div class="suite-row"><span class="suite-no">01</span><b>AI Voice Mid-Call Calendar Webhook &amp; Post-Call Transcript Recovery</b><span class="suite-tag">Vapi + WA</span></div>
+                            <div class="suite-row"><span class="suite-no">02</span><b>3-Mode Bilingual WhatsApp Text + Voice-Note-to-Audio Receptionist</b><span class="suite-tag">Meta API</span></div>
+                            <div class="suite-row"><span class="suite-no">03</span><b>Shared Live Slot-Lookup &amp; 3-Field Conflict-Guarded Booking Flows</b><span class="suite-tag">GCal Lock</span></div>
+                            <div class="suite-row"><span class="suite-no">04</span><b>Auto-Linked "Talk to a Real Person" 3-Field Mobile Handoff &amp; Alert</b><span class="suite-tag">Instant Alert</span></div>
+                            <div class="suite-row"><span class="suite-no">05</span><b>Calendly Direct Booking &amp; Cancellation 2-Way CRM + Table Sync</b><span class="suite-tag">HubSpot</span></div>
+                            <div class="suite-row"><span class="suite-no">06</span><b>Centralized WhatsApp Error Monitor &amp; Fallback Gmail Alerting</b><span class="suite-tag">24/7 Guard</span></div>
+                            <div class="suite-row"><span class="suite-no">07</span><b>1-Click Vapi Assistant Sync &amp; Meta WhatsApp Live-Mode Endpoints</b><span class="suite-tag">Ready</span></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="mon__neck" aria-hidden="true"></div>
+                <div class="mon__foot" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <div id="roomFooterMount"></div>
+  </main>
+
+  <script src="../js/room-stack.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var vid = document.getElementById('voiceWaVid');
+      var wrap = document.getElementById('voiceWaVidWrap');
+      var overlayBtn = document.getElementById('voiceWaPosterPlay');
+      var heroPlayBtn = document.querySelector('[data-play-voicewa]');
+      var resetBtn = document.getElementById('voiceWaResetPoster');
+
+      function startWalkthrough() {
+        if (!vid) return;
+        vid.dataset.userPaused = '0';
+        if (vid.dataset.userMuted !== '1') {
+          vid.muted = false;
+          vid.volume = 1;
+          vid.dataset.autoMuted = '0';
+        }
+        vid.play().catch(function () {});
+        if (wrap) wrap.classList.add('is-playing');
+      }
+
+      if (vid && wrap) {
+        vid.addEventListener('play', function () { wrap.classList.add('is-playing'); });
+        vid.addEventListener('pause', function () {
+          if (vid.currentTime < 0.25) wrap.classList.remove('is-playing');
+        });
+      }
+      if (overlayBtn) overlayBtn.addEventListener('click', startWalkthrough);
+      if (heroPlayBtn) heroPlayBtn.addEventListener('click', function () {
+        vid && vid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        startWalkthrough();
+      });
+      if (resetBtn && vid) {
+        resetBtn.addEventListener('click', function () {
+          vid.dataset.userPaused = '1';
+          vid.pause();
+          try { vid.currentTime = 0; } catch (e) {}
+          vid.load();
+          if (wrap) wrap.classList.remove('is-playing');
+        });
+      }
+
+      document.querySelectorAll('[data-tab-scope]').forEach(function (scope) {
+        var btns = scope.querySelectorAll('[data-tab-btn]');
+        var panels = scope.querySelectorAll('[data-tab-panel]');
+        btns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var target = btn.getAttribute('data-tab-btn');
+            btns.forEach(function (b) {
+              var on = b === btn;
+              b.classList.toggle('is-on', on);
+              b.setAttribute('aria-pressed', String(on));
+            });
+            panels.forEach(function (p) {
+              p.classList.toggle('is-active', p.getAttribute('data-tab-panel') === target);
+            });
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>
