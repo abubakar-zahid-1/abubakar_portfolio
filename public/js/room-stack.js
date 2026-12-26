@@ -8,7 +8,7 @@
     { slug: 'seo-b2b-wordpress', href: '../seo-b2b-wordpress/', label: 'SEO, B2B & WP',          door: 'door:0' },
     { slug: 'quora-ai-bot',      href: '../quora-ai-bot/',      label: 'Quora AI Bot',           door: 'door:1' },
     { slug: 'n8n-pipeline',      href: '../n8n-pipeline/',      label: 'AI Speed-to-Lead (n8n)', door: 'door:2' },
-    { slug: 'ai-voice-whatsapp', href: '../ai-voice-whatsapp/', label: '24/7 Voice & WhatsApp',  door: 'door:3' },
+    { slug: 'ai-voice-whatsapp', href: '../ai-voice-whatsapp/', label: '24/7 AI Receptionist',   door: 'door:3' },
     { slug: 'snake-game',        href: '../snake-game/',        label: 'Snake Game',             door: 'door:4' }
   ];
 

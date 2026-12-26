@@ -1531,14 +1531,14 @@ setTimeout(function() {
           </button>
         </li>
         <li class="unit" style="--i:3;--door:#0f4c5c;--door-dk:#072a33">
-          <button class="doorway" aria-label="Open the 24/7 AI Voice &amp; WhatsApp Chat and Voice Agent door">
+          <button class="doorway" aria-label="Open the 24/7 AI Receptionist on Calls and WhatsApp door">
             <span class="casing"></span>
             <span class="opening">
               <span class="room"></span>
               <span class="spill"></span>
               <span class="door">
                 <span class="door__flute"></span>
-                <span class="plate"><span style="white-space:nowrap">24/7 AI Voice</span> <span style="white-space:nowrap">&amp; WhatsApp</span></span>
+                <span class="plate" style="font-size:4.45cqi;line-height:1.18;letter-spacing:.04em">24/7 AI Receptionist on Calls and WhatsApp</span>
                 <span class="handle"><span class="handle__lever"></span><span class="handle__lock"></span></span>
                 <span class="door__shade"></span>
                 <span class="leak"></span>
@@ -1652,7 +1652,7 @@ setTimeout(function() {
         <li><a href="seo-b2b-wordpress/" data-door="0">SEO, B2B &amp; WordPress</a></li>
         <li><a href="quora-ai-bot/" data-door="1">Quora AI Bot</a></li>
         <li><a href="n8n-pipeline/" data-door="2">AI Speed-to-Lead (n8n)</a></li>
-        <li><a href="ai-voice-whatsapp/" data-door="3">24/7 AI Voice &amp; WhatsApp</a></li>
+        <li><a href="ai-voice-whatsapp/" data-door="3">24/7 AI Receptionist on Calls and WhatsApp</a></li>
         <li><a href="snake-game/" data-door="4">Snake Battle Royale</a></li>
       </ul></div>
       <div><h3>Navigate</h3><ul><li><a href="./" data-go="home">Home</a></li><li><a href="./#about" data-go="about">My story</a></li><li><button data-contact>Contact</button></li></ul></div>
@@ -2823,7 +2823,7 @@ const toggleMode = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
      Opening the door reveals that same live wall, so there is no page swap to glitch. */
   const wallv = $('#wallv');
   // every door has its own room, loaded inside this page, so stepping in and coming back never reloads anything
-  const frames = [], ready = [], TITLES = ['SEO, B2B & WordPress', 'Quora AI Bot', 'AI Speed-to-Lead (n8n)', '24/7 AI Voice & WhatsApp Agent', 'Snake Battle Royale Game'];
+  const frames = [], ready = [], TITLES = ['SEO, B2B & WordPress', 'Quora AI Bot', 'AI Speed-to-Lead (n8n)', '24/7 AI Receptionist on Calls and WhatsApp', 'Snake Battle Royale Game'];
   let frame = null, frameReady = false, cur = 0, inWall = false, pushed = false, savedGap = null;
   function loadRoom(i){
     if (frames[i]) return;
@@ -2867,7 +2867,7 @@ const toggleMode = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
     ['SEO, B2B & WordPress', 'Organic traffic scaling, B2B outbound pipelines & WordPress ops', ['Technical SEO audits with Ahrefs, Semrush & Screaming Frog (+40% traffic)', 'Search Console & GA4 tracking + Product & FAQ JSON-LD schema', 'B2B decision-maker sourcing via Sales Navigator, Apollo.io & SalesQL', 'DNS & bounce protection (>10% cut to <3%) + CRM qualification (+25% conv)', 'Structured 500+ page WordPress catalogues & editorial publishing SOPs']],
     ['Quora AI Bot', 'Coded Python & Playwright browser automation + Quora SERP growth', ['Built with Python & Playwright — activates on campaign & SERP triggers', 'Detects account login state and identifies logged-out login pop-ups cleanly', 'Triggers manual CAPTCHA resolution pause when verification appears', 'Dynamic Bezier mouse movement, inertial scrolling & feed actions + backoff recovery', 'Paired with SERP-indexed Quora answers (+90% reach in <60d, 100+ profiles automated)']],
     ['AI Speed-to-Lead (n8n)', 'No-code 4-workflow automation built visually on n8n + HubSpot (no custom bot code)', ['4-workflow system on n8n Cloud + HubSpot CRM + Slack approvals + Gmail', 'Enriches leads, scores 0–100 ICP fit & syncs priority deals in 40–46 seconds', 'Includes 2h Reddit buying-intent radar & 60-day cold HubSpot warm-up + Error Guard', 'Includes walkthrough video + cover thumbnail + swappable stack (Sheets, WhatsApp)']],
-    ['24/7 AI Voice & WhatsApp Agent', 'Real-time Voice Call Agent + Bilingual WhatsApp Chat & Voice Bot', ['24/7 AI Voice Call Agent (Sara) + live Google Calendar booking mid-call', 'Official Meta WhatsApp Bot: Text + Voice-Note In → Spoken Voice-Audio Out', 'Adaptive 3-mode language matching (English, Roman Urdu & 50/50 Mix)', 'Dropped-call WhatsApp recovery, 3-field conflict guard & human handoff form', '11-workflow n8n + Vapi + Gemini 3.5 + HubSpot + Calendly production suite']],
+    ['24/7 AI Receptionist on Calls and WhatsApp', 'Real-time Voice Call Agent + Bilingual WhatsApp Chat & Voice Bot', ['24/7 AI Voice Call Agent (Sara) + live Google Calendar booking mid-call', 'Official Meta WhatsApp Bot: Text + Voice-Note In → Spoken Voice-Audio Out', 'Adaptive 3-mode language matching (English, Roman Urdu & 50/50 Mix)', 'Dropped-call WhatsApp recovery, 3-field conflict guard & human handoff form', '11-workflow n8n + Vapi + Gemini 3.5 + HubSpot + Calendly production suite']],
     ['Snake Battle Royale', 'Real-time multiplayer web game built from scratch', ['Live playable web app at gameabubakar.netlify.app', 'HTML5 2D Canvas arena & smooth multiplayer sync', 'Ably Pub/Sub WebSocket 6-character room codes', 'Desktop Arrow keys + mobile on-screen D-pad', 'Interactive canvas preview & real gameplay captures']]
   ];
   const dinfo = $('#dinfo'), wallEl = $('.doors__wall', sec), MOB = matchMedia('(max-width: 639.98px)');
