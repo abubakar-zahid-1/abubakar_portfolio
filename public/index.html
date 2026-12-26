@@ -354,6 +354,7 @@ body.ready .fig{opacity:1;transform:translate(-50%,0)}
   .hero__content{gap:1.35rem;padding-top:5.75rem;padding-bottom:calc(var(--fig-h) + .85rem)}
   .hero__left{gap:1.25rem}
   .hero__left .eyebrow{font-size:.78rem;line-height:1.35;padding-right:2.75rem}
+  .hero__left .hero__tagline{font-size:.76rem;line-height:1.4;padding-right:2.75rem}
   .hero__left .h1{font-size:clamp(2.15rem,9.5vw,2.625rem)}
   .ctas{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem!important;width:100%}
   .ctas .pill{width:100%;display:block}
@@ -396,6 +397,8 @@ body.ready .fig{opacity:1;transform:translate(-50%,0)}
 
 .eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.875rem;font-weight:500;color:rgba(var(--fg-rgb),.7)}
 .eyebrow::before{content:"";width:.375rem;height:.375rem;border-radius:9999px;background:rgba(var(--fg-rgb),.5)}
+.hero__lead{display:flex;flex-direction:column;align-items:flex-start;gap:.35rem}
+.hero__tagline{margin:0;font-size:.875rem;line-height:1.45;font-weight:500;color:rgba(var(--fg-rgb),.62);max-width:54ch}
 .h1{font-size:2.625rem;font-weight:600;line-height:.98;letter-spacing:-.02em;text-wrap:balance}
 @media (min-width:640px){.h1{font-size:3.5rem}}
 @media (min-width:768px){.h1{font-size:4.25rem}}
@@ -1285,7 +1288,10 @@ setTimeout(function() {
 
     <div class="shell hero__content">
       <div class="hero__left">
-        <p class="eyebrow rv" style="--d:200ms">AI Automation (n8n · Make · Zapier · Python) · SEO &amp; B2B Sales</p>
+        <div class="hero__lead rv" style="--d:200ms">
+          <p class="eyebrow">Business Development Specialist</p>
+          <p class="hero__tagline">B2B Sales &amp; Lead Generation · Outbound Pipeline · SEO Growth · AI Automation (n8n, Make, Zapier)</p>
+        </div>
         <h1 class="h1">
           <span class="sr-only">Hi, I'm Abubakar. I build n8n &amp; AI Automation workflows, Python &amp; Playwright bots, SEO growth systems, B2B sales pipelines, and WordPress operations.</span>
           <span aria-hidden="true">
