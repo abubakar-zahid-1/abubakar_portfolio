@@ -671,26 +671,22 @@ html[data-mode="dark"] .hero{box-shadow:0 1px 0 rgba(232,228,224,.08),0 1.75rem 
   padding: 1rem 1.5rem 3.5rem;
   transition: transform .8s cubic-bezier(.65,0,.35,1);
 }
-@media (min-width: 1024px) {
-  /* Symmetrical 5-door showcase across a single horizontal wall */
+@media (min-width: 900px) {
+  /* Symmetrical 3 + 3 showcase across the corridor wall for all 6 doors */
   .doors__row {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 1.35rem;
-    max-width: 1260px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.2rem 2rem;
+    max-width: 940px;
   }
   .doors__row .unit { grid-column: auto; }
 }
-@media (max-width: 1023.98px) and (min-width: 640px) {
+@media (max-width: 899.98px) and (min-width: 640px) {
   .doors__row {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 2rem 1.35rem;
-    max-width: 780px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.4rem;
+    max-width: 600px;
   }
-  .doors__row .unit:nth-child(1) { grid-column: 1 / span 2; }
-  .doors__row .unit:nth-child(2) { grid-column: 3 / span 2; }
-  .doors__row .unit:nth-child(3) { grid-column: 5 / span 2; }
-  .doors__row .unit:nth-child(4) { grid-column: 2 / span 2; }
-  .doors__row .unit:nth-child(5) { grid-column: 4 / span 2; }
+  .doors__row .unit { grid-column: auto; }
 }
 /* the fifth door (Brand & Quora) waits just past the end of the wall */
 
@@ -893,13 +889,13 @@ html:not([data-mode="dark"]) .spill{mix-blend-mode:normal;background:linear-grad
 
 /* phones: the wall pins in place and scrolling walks you along it, one door at a time */
 @media (max-width:639.98px){
-  .doors{padding-top:0;overflow:clip;height:calc(100svh + 4 * 45svh)}
+  .doors{padding-top:0;overflow:clip;height:calc(100svh + 5 * 45svh)}
   .doors__pin{--uw:min(54vw,calc((100svh - 24rem) / 2.25));--ug:calc(50vw - var(--uw) / 2 + .75rem);position:sticky;top:0;height:100svh;padding-top:4.5rem;display:flex;flex-direction:column;justify-content:flex-start;background:inherit;overflow:clip}
   .doors__floor{height:3.25rem}
   .doors__wall{gap:.65rem;align-items:stretch}
   .doors__row{display:flex;gap:var(--ug);overflow:visible;padding-inline:calc(50% - var(--uw) / 2);margin-inline:-1.25rem;width:calc(100% + 2.5rem);
     padding-top:1.35rem;margin-top:-.65rem;transition:none;will-change:transform}
-  .doors__row::after{left:0;right:auto;width:600vw}
+  .doors__row::after{left:0;right:auto;width:700vw}
   .unit{flex:0 0 var(--uw);max-width:none}
   .unit::before{display:none}
   .dinfo{position:relative;left:auto!important;top:auto!important;width:100%!important;max-width:100%;margin:.3rem 0 0;padding:.7rem 0 0;
@@ -1474,7 +1470,7 @@ setTimeout(function() {
       <p class="paint" aria-hidden="true">Magic happens <br class="mbr">behind the doors</p>
       <p class="doors__hint" aria-hidden="true">Swipe along the wall</p>
       <div class="dinfo" id="dinfo" aria-live="polite"><h3 class="dinfo__h"></h3><p class="dinfo__t"></p><ul class="dinfo__p"></ul></div>
-      <p class="doors__dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></p>
+      <p class="doors__dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></p>
       <ul class="doors__row">
         <li class="unit" style="--i:0;--door:#1e293b;--door-dk:#0f172a">
           <button class="doorway" aria-label="Open the SEO, B2B &amp; WordPress door">
@@ -1557,6 +1553,24 @@ setTimeout(function() {
               <span class="door">
                 <span class="door__flute"></span>
                 <span class="plate">Snake Game</span>
+                <span class="handle"><span class="handle__lever"></span><span class="handle__lock"></span></span>
+                <span class="door__shade"></span>
+                <span class="leak"></span>
+              </span>
+              <span class="sill"></span>
+            </span>
+            <span class="pool"></span>
+          </button>
+        </li>
+        <li class="unit" style="--i:5;--door:#7f1d1d;--door-dk:#450a0a">
+          <button class="doorway" aria-label="Open the YT Video Downloader door">
+            <span class="casing"></span>
+            <span class="opening">
+              <span class="room"></span>
+              <span class="spill"></span>
+              <span class="door">
+                <span class="door__flute"></span>
+                <span class="plate">YT Video Downloader</span>
                 <span class="handle"><span class="handle__lever"></span><span class="handle__lock"></span></span>
                 <span class="door__shade"></span>
                 <span class="leak"></span>
@@ -1654,6 +1668,7 @@ setTimeout(function() {
         <li><a href="n8n-pipeline/" data-door="2">AI Speed-to-Lead (n8n)</a></li>
         <li><a href="ai-voice-whatsapp/" data-door="3">24/7 AI Receptionist on Calls and WhatsApp</a></li>
         <li><a href="snake-game/" data-door="4">Snake Battle Royale</a></li>
+        <li><a href="yt-video-downloader/" data-door="5">YT Video Downloader</a></li>
       </ul></div>
       <div><h3>Navigate</h3><ul><li><a href="./" data-go="home">Home</a></li><li><a href="./#about" data-go="about">My story</a></li><li><button data-contact>Contact</button></li></ul></div>
       <div><h3>Status</h3><ul><li class="st">Available for work</li><li class="st">Local time <span data-ftime>—</span></li></ul></div>
@@ -2762,8 +2777,8 @@ const toggleMode = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
 /* ---------- Doors: hover cracks a door open; click swings it open and carries you through it ---------- */
 (function doors(){
   // each door is its own page
-  const ROUTES = ['seo-b2b-wordpress/', 'quora-ai-bot/', 'n8n-pipeline/', 'ai-voice-whatsapp/', 'snake-game/'];
-  const SLUGS = ['seo-b2b-wordpress', 'quora-ai-bot', 'n8n-pipeline', 'ai-voice-whatsapp', 'snake-game'];
+  const ROUTES = ['seo-b2b-wordpress/', 'quora-ai-bot/', 'n8n-pipeline/', 'ai-voice-whatsapp/', 'snake-game/', 'yt-video-downloader/'];
+  const SLUGS = ['seo-b2b-wordpress', 'quora-ai-bot', 'n8n-pipeline', 'ai-voice-whatsapp', 'snake-game', 'yt-video-downloader'];
   // a link landing directly at the doors and walks straight through that one
   const HASH_DOOR = SLUGS.indexOf(decodeURIComponent(location.hash.slice(1)));
   if (HASH_DOOR >= 0){
@@ -2823,7 +2838,7 @@ const toggleMode = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
      Opening the door reveals that same live wall, so there is no page swap to glitch. */
   const wallv = $('#wallv');
   // every door has its own room, loaded inside this page, so stepping in and coming back never reloads anything
-  const frames = [], ready = [], TITLES = ['SEO, B2B & WordPress', 'Quora AI Bot', 'AI Speed-to-Lead (n8n)', '24/7 AI Receptionist on Calls and WhatsApp', 'Snake Battle Royale Game'];
+  const frames = [], ready = [], TITLES = ['SEO, B2B & WordPress', 'Quora AI Bot', 'AI Speed-to-Lead (n8n)', '24/7 AI Receptionist on Calls and WhatsApp', 'Snake Battle Royale Game', 'YT Video Downloader'];
   let frame = null, frameReady = false, cur = 0, inWall = false, pushed = false, savedGap = null;
   function loadRoom(i){
     if (frames[i]) return;
@@ -2838,7 +2853,7 @@ const toggleMode = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
   const toWall = msg => { try { frame?.contentWindow?.postMessage(msg, location.origin === 'null' ? '*' : location.origin); } catch (e) {} };
   // start fetching the wall once the doors are near, so a click never waits
   if ('IntersectionObserver' in window){
-    const near = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)){ near.disconnect(); setTimeout(() => { warm(0); setTimeout(() => [1, 2, 3, 4].forEach(warm), 1500); }, 600); } }, { rootMargin: '200px' });
+    const near = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)){ near.disconnect(); setTimeout(() => { warm(0); setTimeout(() => [1, 2, 3, 4, 5].forEach(warm), 1500); }, 600); } }, { rootMargin: '200px' });
     near.observe(sec);
   }
 
@@ -2868,7 +2883,8 @@ const toggleMode = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
     ['Quora AI Bot', 'Coded Python & Playwright browser automation + Quora SERP growth', ['Built with Python & Playwright — activates on campaign & SERP triggers', 'Detects account login state and identifies logged-out login pop-ups cleanly', 'Triggers manual CAPTCHA resolution pause when verification appears', 'Dynamic Bezier mouse movement, inertial scrolling & feed actions + backoff recovery', 'Paired with SERP-indexed Quora answers (+90% reach in <60d, 100+ profiles automated)']],
     ['AI Speed-to-Lead (n8n)', 'No-code 4-workflow automation built visually on n8n + HubSpot (no custom bot code)', ['4-workflow system on n8n Cloud + HubSpot CRM + Slack approvals + Gmail', 'Enriches leads, scores 0–100 ICP fit & syncs priority deals in 40–46 seconds', 'Includes 2h Reddit buying-intent radar & 60-day cold HubSpot warm-up + Error Guard', 'Includes walkthrough video + cover thumbnail + swappable stack (Sheets, WhatsApp)']],
     ['24/7 AI Receptionist on Calls and WhatsApp', 'Real-time Voice Call Agent + Bilingual WhatsApp Chat & Voice Bot', ['24/7 AI Voice Call Agent (Sara) + live Google Calendar booking mid-call', 'Official Meta WhatsApp Bot: Text + Voice-Note In → Spoken Voice-Audio Out', 'Adaptive 3-mode language matching (English, Roman Urdu & 50/50 Mix)', 'Dropped-call WhatsApp recovery, 3-field conflict guard & human handoff form', '11-workflow n8n + Vapi + Gemini 3.5 + HubSpot + Calendly production suite']],
-    ['Snake Battle Royale', 'Real-time multiplayer web game built from scratch', ['Live playable web app at gameabubakar.netlify.app', 'HTML5 2D Canvas arena & smooth multiplayer sync', 'Ably Pub/Sub WebSocket 6-character room codes', 'Desktop Arrow keys + mobile on-screen D-pad', 'Interactive canvas preview & real gameplay captures']]
+    ['Snake Battle Royale', 'Real-time multiplayer web game built from scratch', ['Live playable web app at gameabubakar.netlify.app', 'HTML5 2D Canvas arena & smooth multiplayer sync', 'Ably Pub/Sub WebSocket 6-character room codes', 'Desktop Arrow keys + mobile on-screen D-pad', 'Interactive canvas preview & real gameplay captures']],
+    ['YT Video Downloader', 'Lossless 4K engine across Web, Windows .exe & Android .apk', ['Zero re-encoding FFmpeg (-c copy) pipeline for 720p, 1080p, 1440p & 4K', 'Universal MP4 + Pure Original MKV (VP9 + Opus) for Videos, Shorts & 60FPS', '15+ parallel batch automation with live telemetry & 1-click Refresh recovery', 'Web Dashboard (Flask + SSE), Windows .exe (35.1 MB) & Android .apk (97.8 MB)', 'Zero-flicker in-place row updates & fast ~3–5s stream analysis']]
   ];
   const dinfo = $('#dinfo'), wallEl = $('.doors__wall', sec), MOB = matchMedia('(max-width: 639.98px)');
   units.forEach((u, i) => {
@@ -2933,7 +2949,7 @@ const toggleMode = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
   const mRow = $('.doors__row', sec);
   let mIdx = 0, mForce = -1, mShown = -1;
   const mSpan = () => Math.max(1, sec.offsetHeight - innerHeight);
-  const TOTAL_DOORS = units.length || 5;
+  const TOTAL_DOORS = units.length || 6;
   const MAX_D = TOTAL_DOORS - 1;
   const mobY = i => sec.getBoundingClientRect().top + pageYOffset + (Math.min(MAX_D, Math.max(0, i)) / MAX_D) * mSpan();
   const mDots = $('.doors__dots', sec);
